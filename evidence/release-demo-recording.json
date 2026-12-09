@@ -1,0 +1,37 @@
+{
+  "recordedAt": "2026-12-09T15:18:28.931Z",
+  "base": "http://localhost:3001",
+  "silent": true,
+  "size": "1440×900",
+  "source": "Actual browser recording with live CMC/DeepSeek calls; no provider replay or fabricated frames",
+  "steps": [
+    {
+      "name": "Actual initialized quantity portfolio and immediate comparison",
+      "at": "2026-12-09T15:17:27.591Z"
+    },
+    {
+      "name": "Actual DeepSeek state: generated",
+      "at": "2026-12-09T15:17:43.347Z"
+    },
+    {
+      "name": "Gold scenario: real relationships and local 80% result",
+      "at": "2026-12-09T15:17:52.474Z"
+    },
+    {
+      "name": "Edit quantities and Undo without resetting saved positions",
+      "at": "2026-12-09T15:18:04.395Z"
+    },
+    {
+      "name": "Explorer uses actual token identity to prepopulate simulation",
+      "at": "2026-12-09T15:18:13.378Z"
+    },
+    {
+      "name": "Actual CMC HTTP/status/timestamps and limited response evidence",
+      "at": "2026-12-09T15:18:18.826Z"
+    },
+    {
+      "name": "Finished actual workflow; no trade or public publishing action",
+      "at": "2026-12-09T15:18:26.762Z"
+    }
+  ]
+}

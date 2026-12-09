@@ -1,13 +1,16 @@
 import 'server-only';
 import { RequestCache } from './cache';
+import { CatalogSnapshots } from './snapshots';
 import { cmcRequest, CmcError } from './client';
 import { normalizeQuotes } from './normalizers';
-import { mapSchema } from './schemas';
+import { mapSchema, quotesSchema } from './schemas';
 import type { Catalog } from '@/lib/exposure/types';
 import { requireRealCatalog, MAX_CATALOG_AGE_MS } from './catalog';
 
 export const approvedRwaIds = [1, 2, 3, 7, 14, 86];
 const cache = new RequestCache();
+const snapshots = new CatalogSnapshots();
+export const getQuoteSnapshot = (timestamp: string) => snapshots.get(timestamp);
 let cooldownUntil = 0;
 let requestsThisHour = 0;
 let hourStart = Date.now();
@@ -44,18 +47,63 @@ export async function getQuotes(): Promise<Catalog> {
           requested.add(asset.rwaId);
         }
         budget();
-        const response = await cmcRequest('/v5/real-world-assets/quotes/latest', {
-          rwa_id: [...requested].join(','),
-          convert: 'USD',
-          skip_invalid: 'true',
+        const params = { rwa_id: [...requested].join(','), convert: 'USD', skip_invalid: 'true' };
+        const response = await cmcRequest('/v5/real-world-assets/quotes/latest', params);
+        const raw = quotesSchema.parse(response.body);
+        const excerpt = {
+          status: { timestamp: raw.status.timestamp, error_code: raw.status.error_code },
+          data: {
+            rwa_assets: raw.data.rwa_assets.slice(0, 3).map((a) => ({
+              rwa_id: a.rwa_id,
+              name: a.name,
+              symbol: a.symbol,
+              asset_type: a.asset_type,
+              tokens: a.tokens.slice(0, 2).map((t) => ({
+                crypto_id: t.crypto_id,
+                name: t.name,
+                symbol: t.symbol,
+                issuer_id: t.issuer_id,
+                issuer_name: t.issuer_name,
+                price: t.price,
+                market_cap: t.market_cap,
+                volume_24h: t.volume_24h,
+              })),
+            })),
+          },
+        };
+        return requireRealCatalog({
+          ...normalizeQuotes(response.body, response.retrievedAt),
+          provenance: {
+            httpStatus: response.httpStatus,
+            errorCode: raw.status.error_code,
+            params,
+            excerpt,
+          },
         });
-        return requireRealCatalog(normalizeQuotes(response.body, response.retrievedAt));
       },
     );
-    return requireRealCatalog({ ...result.value, state: result.cached ? 'cached' : 'live' });
+    const catalog = requireRealCatalog({
+      ...result.value,
+      state: result.cached ? 'cached' : 'live',
+    });
+    snapshots.remember(catalog);
+    return catalog;
   } catch (error) {
     cooldownUntil = Date.now() + 60000;
     const code = error instanceof CmcError ? error.code : 'INVALID_RESPONSE';
+    const last = cache.peek<Catalog>('quotes');
+    if (last) {
+      try {
+        return requireRealCatalog({
+          ...last.value,
+          state: 'cached',
+          message:
+            'The latest refresh failed. Showing the last successful CMC snapshot with its original timestamp.',
+        });
+      } catch {
+        /* Expired snapshots cannot stand in for current quotes. */
+      }
+    }
     throw new CmcError(code, 503);
   }
 }
@@ -65,7 +113,7 @@ export async function getAssetMap() {
       { limit: '250', sort: 'rwa_rank' },
       { asset_type: 'etf', limit: '100', sort: 'rwa_rank' },
       {
-        symbol: 'SPY,QQQ,IWM,VOO,IVV,TLT,GLD,IAU,SLV,SGOV,USFR,SHV,HYG,VTI,TQQQ,SQQQ',
+        symbol: 'CRCL,SPY,QQQ,IWM,VOO,IVV,TLT,GLD,IAU,SLV,SGOV,USFR,SHV,HYG,VTI,TQQQ,SQQQ',
         limit: '100',
       },
     ];

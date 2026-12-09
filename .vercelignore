@@ -1,0 +1,15 @@
+.env
+.env.*
+node_modules/
+.next/
+.cmc-cache/
+.impeccable/
+.taste-skill/
+test-results/
+playwright-report/
+coverage/
+evidence/
+docs/
+tests/
+scripts/
+*.tsbuildinfo

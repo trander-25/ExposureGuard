@@ -11,5 +11,9 @@ playwright-report/
 .cmc-cache/
 .impeccable/
 .taste-skill/
+.vercel/
 docs/demo-recording/*.webm
 docs/demo-recording/*.mp4
+
+.vercel
+.env*

@@ -4,9 +4,10 @@ import { analystRequestSchema } from '@/lib/ai/contracts';
 import { buildEvidenceBundle } from '@/lib/ai/bundle';
 import { generateAnalysis } from '@/lib/ai/analyst';
 import { AnalystStore } from '@/lib/ai/store';
-import { getQuotes } from '@/lib/cmc/service';
+import { getQuotes, getQuoteSnapshot } from '@/lib/cmc/service';
 import { requireRealCatalog } from '@/lib/cmc/catalog';
 import { CmcError } from '@/lib/cmc/client';
+import { requestOriginAllowed } from '@/lib/http/origin';
 export const runtime = 'nodejs';
 export const maxDuration = 60;
 const store = new AnalystStore();
@@ -30,30 +31,7 @@ async function limitedJson(request: NextRequest) {
   return JSON.parse(Buffer.concat(chunks).toString('utf8'));
 }
 export async function POST(request: NextRequest) {
-  const origin = request.headers.get('origin');
-  const allowed = [
-    request.nextUrl.origin,
-    ...(process.env.APP_ORIGINS || '')
-      .split(',')
-      .map((s) => s.trim())
-      .filter(Boolean),
-  ];
-  // Next's listener URL can be 0.0.0.0 behind a local bind or a reverse proxy.
-  // The browser origin follows the incoming Host and trusted proxy protocol instead.
-  const host = request.headers.get('host');
-  const forwardedProtocol = request.headers.get('x-forwarded-proto')?.split(',')[0]?.trim();
-  if (host && !/[\s/@\\]/.test(host)) {
-    const protocol =
-      forwardedProtocol === 'https' || forwardedProtocol === 'http'
-        ? `${forwardedProtocol}:`
-        : request.nextUrl.protocol;
-    try {
-      allowed.push(new URL(`${protocol}//${host}`).origin);
-    } catch {
-      /* Invalid hosts do not extend the allowlist. */
-    }
-  }
-  if (origin && !allowed.includes(origin))
+  if (!requestOriginAllowed(request))
     return NextResponse.json({ error: 'Origin is not allowed.' }, { status: 403 });
   let input;
   try {
@@ -77,10 +55,25 @@ export async function POST(request: NextRequest) {
     let catalog;
     try {
       catalog = requireRealCatalog(await getQuotes());
+      if (input.marketTimestamp && input.marketTimestamp !== catalog.responseTimestamp) {
+        const matched = getQuoteSnapshot(input.marketTimestamp);
+        if (!matched)
+          return NextResponse.json(
+            { error: 'Market data changed. Refresh CMC data and simulate again.' },
+            { status: 409, headers: { 'Cache-Control': 'no-store' } },
+          );
+        catalog = matched;
+      }
     } catch {
       throw new CmcError('REAL_DATA_REQUIRED', 503);
     }
-    const bundle = buildEvidenceBundle(input.positions, input.trade, catalog);
+    const bundle = buildEvidenceBundle(
+      input.positions,
+      input.trade,
+      catalog,
+      Date.now(),
+      input.exposureMode,
+    );
     const generated = await store.run(
       session,
       ip,

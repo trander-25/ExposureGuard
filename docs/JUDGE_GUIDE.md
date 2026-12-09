@@ -1,3 +1,5 @@
+> Historical build record. Current product behavior and verification are documented in [RELEASE-REPORT.md](RELEASE-REPORT.md), [METHODOLOGY.md](METHODOLOGY.md) and [HACKATHON-SUBMISSION.md](HACKATHON-SUBMISSION.md). Earlier screenshots, figures, controls and video paths below are retained as history.
+
 # Judge ExposureGuard AI in 60 seconds.
 
 1. Open the supplied deployed link, or run `npm ci` then `npm run dev` and open http://localhost:3000.

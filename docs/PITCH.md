@@ -1,3 +1,5 @@
+> Historical build record. Current product behavior and verification are documented in [RELEASE-REPORT.md](RELEASE-REPORT.md), [METHODOLOGY.md](METHODOLOGY.md) and [HACKATHON-SUBMISSION.md](HACKATHON-SUBMISSION.md). Earlier screenshots, figures, controls and video paths below are retained as history.
+
 # ExposureGuard AI — short pitch
 
 Different tokens do not necessarily mean different financial exposure. ExposureGuard AI reveals hidden dependencies across tokenized real-world assets before users make their next trade.

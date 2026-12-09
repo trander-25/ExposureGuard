@@ -1,122 +1,261 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { spySnapshot } from '@/lib/etf/registry';
+import { DocumentNav } from '@/components/document-nav';
+import { AppShell } from '@/components/app-shell';
+export const metadata: Metadata = { title: 'Methodology — Exposure Guard' };
 export default function Methodology() {
   return (
-    <main id="main-content" className="document-page">
-      <Link href="/">← Back to ExposureGuard AI</Link>
-      <h1>How exposure is calculated.</h1>
-      <p className="document-lead">
-        An estimate of underlying economic sensitivity, with every assumption visible.
-      </p>
-      <h2>One portfolio, separate dimensions</h2>
-      <p>
-        Token allocation groups entered USD values by CMC crypto_id. Underlying exposure groups
-        reviewed products by rwa_id, with partial look-through for SPYon. Issuer allocation groups
-        each token’s full position value by issuer_id. Reference asset categories use CMC
-        asset_type. These dimensions must never be added together.
-      </p>
-      <h2>USD values and token quantities</h2>
-      <p>
-        USD notionals are explicit hypothetical inputs. Quantity mode uses quantity × the individual
-        token’s positive USD quote, with both source and retrieval times within fifteen minutes.
-        Missing or stale quotes leave quantity positions explicitly unvalued and outside known USD
-        totals. The calculation uses the individual token quote.
-      </p>
-      <h2>Direct and indirect exposure</h2>
-      <p>
-        For a supported token, direct exposure equals entered USD position value. For SPYon, each
-        disclosed constituent receives position value × constituent weight. When a constituent also
-        appears as a direct holding, its verified CMC rwa_id combines both paths. Share classes stay
-        separate.
-      </p>
-      <pre>
-        E(asset) = direct USD + Σ(ETF USD × holding weight){'\n'}W(asset) = E(asset) / portfolio USD
-        × 100
-      </pre>
-      <h2>Partial data stays partial</h2>
-      <p>
-        SPY’s fund top holdings snapshot dated {spySnapshot.asOfDate} discloses 35.79%. The
-        remaining 64.21% stays in “Other undisclosed SPY holdings.” Another 3.88% has named fund
-        constituents without a verified CMC mapping here, so those contributions remain isolated and
-        unresolved. Resolved SPY constituent coverage is 31.91%. No missing value becomes zero.
-      </p>
-      <h2>The hypothetical example</h2>
-      <p>
-        $4,000 NVDAx + $4,000 SPYon + $2,000 PAXG = $10,000. NVIDIA exposure is $4,000 + ($4,000 ×
-        5.07%) = $4,202.80, or 42.028%. Adding $2,000 NVDAon gives $6,202.80 / $12,000 = 51.69%, a
-        +9.66 percentage-point change. Ondo allocation moves from 40% to 50%.
-      </p>
-      <p>
-        Replacing $2,000 NVDAx with NVDAon instead leaves NVIDIA exposure and total value unchanged,
-        while Ondo allocation moves from 40% to 60%.
-      </p>
-      <h2>Simulation boundaries</h2>
-      <p>
-        Add capital increases portfolio value by the proposed amount. Replacement subtracts the
-        amount from the selected position and adds the same amount to the destination. We
-        recalculate the complete portfolio, excluding fees, taxes, slippage and currency changes.
-      </p>
-      <p>
-        Ten reviewed token IDs covering NVIDIA, Tesla, SPY, gold, Apple and Microsoft use an
-        approximate proportional unleveraged reference sensitivity model. Other
-        instruments—including derivative wrappers—remain unresolved. A CMC token-to-asset mapping
-        alone does not establish identical units, backing, redemption rights, legal ownership, or a
-        linear payoff. This is not a legal or credit analysis.
-      </p>
-      <h2>Freshness and provenance</h2>
-      <p>
-        Quotes are cached for at least five minutes. Metadata is cached for 24 hours. The
-        application requires real CMC responses and distinguishes live retrievals, cached responses
-        and unavailable data. Analysis pauses if current CMC data is unavailable. Catalog retrieval
-        and response times must be within fifteen minutes; the interface refreshes every five
-        minutes. CMC source-update timestamps and retrieval timestamps are separate. A recent fetch
-        does not guarantee the underlying quote has updated. Market prices are references; quantity
-        calculations require a fresh individual token quote.
-      </p>
-      <h2>Counts and concentration</h2>
-      <p>
-        Reference counts use distinct verified parent rwa_id values; issuer counts use known
-        issuer_id values. HHI sums squared fractional portfolio weights. Known underlying, issuer
-        and category HHI exclude unresolved groups without renormalizing their weights. These
-        partial concentration measures are not total risk scores.
-      </p>
-      <h2>AI interpretation and privacy</h2>
-      <p>
-        DeepSeek Flash receives the relevant hypothetical scenario when you select Analyze impact.
-        Figures come from the exposure calculations. Report metric and evidence IDs must belong to
-        the current snapshot; invalid output is rejected. Optional investigation permits at most
-        four scoped read-only tool calls. AI failure leaves the deterministic analysis usable. Valid
-        citations do not prove every interpretation is correct. No wallet or trading access is
-        requested.
-      </p>
-      <h2>Sources</h2>
-      <ul>
-        <li>
-          <a href={spySnapshot.sourceUrl}>State Street SPY fund and holdings</a>
-        </li>
-        <li>
-          <a href="https://ondo.finance/ondo-stocks">Ondo Stocks and SPYon</a>
-        </li>
-        <li>
-          <a href="https://coinmarketcap.com/api/documentation/pro-api-reference/real-world-assets/">
-            CoinMarketCap RWA API
-          </a>
-        </li>
-        <li>
-          <a href="https://syndication.finra.org/content/concentrate-concentration-risk-0">
-            FINRA concentration risk
-          </a>
-        </li>
-        <li>
-          <a href="https://www.morningstar.com/help-center/portfolio/stock-intersection">
-            Morningstar Stock Intersection
-          </a>
-        </li>
-      </ul>
-      <p className="disclaimer">
-        Exposure Guard provides informational estimates of economic exposure. It does not establish
-        legal ownership, evaluate every investment risk, or provide personalized investment advice.
-      </p>
-    </main>
+    <AppShell>
+      <main id="main-content" className="documentation-shell">
+        <header className="page-heading">
+          <div>
+            <h1>Calculation methodology</h1>
+            <p>What the numbers measure, and what they leave unknown.</p>
+          </div>
+        </header>
+        <div className="documentation-grid">
+          <DocumentNav
+            sections={[
+              { id: 'dimensions', label: 'Exposure dimensions' },
+              { id: 'valuation', label: 'Position valuation' },
+              { id: 'simulation', label: 'Investment simulation' },
+              { id: 'concentration', label: 'Concentration' },
+              { id: 'coverage', label: 'Data coverage' },
+              { id: 'initial', label: 'Initial portfolio' },
+              { id: 'limitations', label: 'Limitations' },
+            ]}
+          />
+          <article className="document-content">
+            <section id="dimensions">
+              <h2>What Exposure Guard measures</h2>
+              <p>
+                A portfolio can contain different tokens that track the same asset. Exposure Guard
+                groups the value of those positions to show the concentration behind the token
+                count.
+              </p>
+              <ul>
+                <li>
+                  <strong>Underlying asset:</strong> the canonical CMC <code>rwa_id</code>. PAX Gold
+                  and Tether Gold share the gold reference asset.
+                </li>
+                <li>
+                  <strong>Issuer:</strong> the token’s CMC <code>issuer_id</code>. The same issuer
+                  may appear across different underlying assets. CMC issuer names are metadata, not
+                  an independent legal-entity assessment.
+                </li>
+                <li>
+                  <strong>Asset class:</strong> the reference <code>asset_type</code>, such as
+                  equities, commodities or ETFs. A fund remains in the ETF class; its holdings are
+                  not silently treated as equities.
+                </li>
+              </ul>
+              <p>
+                These are separate views of the same capital. Their amounts must not be added
+                together. The primary dashboard groups ETFs by their reference fund, without
+                constituent look-through. An ETF’s relationship to stocks you hold directly may
+                therefore remain undiscovered.
+              </p>
+            </section>
+            <section id="valuation">
+              <h2>How position values are calculated</h2>
+              <div className="formula">
+                Position value = token quantity × individual token USD price
+              </div>
+              <p>
+                The price belongs to the selected <code>crypto_id</code>. An aggregate underlying or
+                tokenized market price is never substituted. Initial quantities and new USD-valued
+                additions are calculated using the available individual quote and then saved.
+                Refreshing a price changes the position value, not the saved quantity. Use displayed
+                tradable units matching the quote; raw on-chain balances can require scaling that
+                this application does not normalize.
+              </p>
+              <p>
+                Existing portfolios that contain manually entered USD values remain supported and
+                are labeled as entered values. The application does not silently replace saved data.
+              </p>
+              <div className="formula">
+                Portfolio value = sum of valued positions
+                <br />
+                Group exposure (%) = group position value ÷ known portfolio value × 100
+              </div>
+              <p>
+                Both the token’s update timestamp and catalog retrieval must be within fifteen
+                minutes, with limited allowance for clock skew. A missing, nonpositive or stale
+                price leaves a quantity holding unvalued. Known totals exclude it and the interface
+                reports this explicitly.
+              </p>
+            </section>
+            <section id="simulation">
+              <h2>Adding a proposed investment</h2>
+              <p>
+                Simulation adds new capital to the portfolio. It assumes no sale of existing
+                holdings, no trade execution, and no fees, taxes or slippage. Actual saved holdings
+                stay unchanged.
+              </p>
+              <div className="formula">
+                Projected total = current value + investment amount
+                <br />
+                Projected group value = current group value + investment amount, if the token
+                belongs to that group
+                <br />
+                Projected weight = projected group value ÷ projected total
+                <br />
+                Change (pp) = projected percentage − current percentage
+              </div>
+              <h3>Worked example</h3>
+              <p>
+                Consider hypothetical allocations of $4,000 PAX Gold, $3,000 Tether Gold, $2,000
+                NVIDIA and $1,000 in another equity. The two gold tokens share one underlying asset.
+              </p>
+              <div
+                className="table-scroll"
+                role="region"
+                tabIndex={0}
+                aria-label="Worked investment example"
+              >
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Measure</th>
+                      <th>Before</th>
+                      <th>Add $5,000 NVIDIA</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Portfolio value</td>
+                      <td>$10,000</td>
+                      <td>$15,000</td>
+                    </tr>
+                    <tr>
+                      <td>Gold</td>
+                      <td>70.00%</td>
+                      <td>46.67%</td>
+                    </tr>
+                    <tr>
+                      <td>NVIDIA</td>
+                      <td>20.00%</td>
+                      <td>46.67% (+26.67 pp)</td>
+                    </tr>
+                    <tr>
+                      <td>Other equity</td>
+                      <td>10.00%</td>
+                      <td>6.67%</td>
+                    </tr>
+                    <tr>
+                      <td>Equities</td>
+                      <td>30.00%</td>
+                      <td>53.33%</td>
+                    </tr>
+                    <tr>
+                      <td>Largest underlying allocation</td>
+                      <td>70.00%</td>
+                      <td>46.67%</td>
+                    </tr>
+                    <tr>
+                      <td>Underlying HHI</td>
+                      <td>0.5400</td>
+                      <td>0.4400</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>
+                NVIDIA exposure increases, while the largest underlying concentration decreases.
+                Overlap is not automatically harmful. Adding $5,000 to gold instead would raise gold
+                exposure to 80.00%. A zero investment leaves the weights unchanged.
+              </p>
+              <p>
+                Internally, values keep full numerical precision. Rounding is applied for display
+                only. A percentage-point change is not a relative percentage return.
+              </p>
+            </section>
+            <section id="concentration">
+              <h2>Largest exposure and HHI</h2>
+              <p>
+                Largest underlying exposure is the highest identified asset allocation in the
+                current portfolio. The Herfindahl–Hirschman Index (HHI) describes how values are
+                distributed within one dimension.
+              </p>
+              <div className="formula">
+                HHI = sum of squared group weights, using weights from 0 to 1
+              </div>
+              <p>
+                We calculate underlying, issuer and asset-class HHI separately. Unknown or
+                unreviewed groups are excluded from known HHI without redistributing their weights.
+                Coverage must accompany a partial HHI. A lower known HHI does not prove that overall
+                financial risk has fallen.
+              </p>
+            </section>
+            <section id="coverage">
+              <h2>Unknown data remains visible</h2>
+              <p>
+                Unknown issuers and unclassified assets retain their position value in a labeled
+                group. Unreviewed payoffs, including unsupported derivatives, remain unresolved in
+                the underlying view. A shared ticker never proves shared identity, and duplicate or
+                conflicting canonical IDs are rejected.
+              </p>
+              <p>
+                Reviewed xStocks and Ondo stock families, the pinned NVIDIA/Circle bStocks and gold
+                identities, and supported tokenized ETFs use an approximate proportional
+                reference-sensitivity model. This does not establish identical units, redemption
+                rights or legal backing. Funds are counted as reference assets rather than expanded
+                into a fabricated constituent portfolio.
+              </p>
+              <p>
+                Chain-specific contracts, bridges, custody and platform relationships are
+                unavailable in the consumed response. They are not inferred. The application cannot
+                identify all hidden relationships or complete look-through exposure.
+              </p>
+              <p>
+                Recent CMC responses are reused from a server cache. A failed refresh can retain a
+                still-valid, genuinely retrieved snapshot with its timestamp. Expired data is never
+                marked live or used as a current quote.{' '}
+                <Link href="/data">Inspect data sources and actual API evidence</Link>.
+              </p>
+            </section>
+            <section id="initial">
+              <h2>Initial portfolio and local storage</h2>
+              <p>
+                On a first visit, real CMC identities and available quotes initialize approximate
+                allocations of $4,000 PAX Gold, $3,000 Tether Gold, $2,000 NVIDIA and $1,000 in
+                another tokenized equity. Circle bStocks is preferred where a supported quote is
+                available; another verified equity is used otherwise. NVIDIA bStocks, or a supported
+                alternative, is preselected for the $5,000 simulation.
+              </p>
+              <p>
+                These amounts are preconfigured hypothetical holdings, not imported or verified
+                personal investments. The quantities are derived once and saved in this browser.
+                Existing saved portfolios, including deliberately empty portfolios, are preserved.
+                Reset is an explicit user action. No wallet or account is connected.
+              </p>
+            </section>
+            <section id="limitations">
+              <h2>What this analysis cannot verify</h2>
+              <ul>
+                <li>Legal ownership of underlying assets or proof of reserves.</li>
+                <li>Issuer solvency, custodian safety or redemption guarantees.</li>
+                <li>Complete fund holdings, chain-specific risks or cross-asset correlations.</li>
+                <li>
+                  Market liquidity, execution prices, regulatory compliance or investment
+                  suitability.
+                </li>
+                <li>Future prices, returns, default probability or expected loss.</li>
+              </ul>
+              <p>
+                Exposure insight is generated deterministically from the comparison. Selecting
+                Simulate investment also requests additional DeepSeek interpretation using verified
+                calculation outputs. The deterministic result remains usable if AI is unavailable;
+                no canned AI report is substituted.
+              </p>
+              <p>
+                For educational and informational use. Concentration analysis does not establish
+                that an investment is safe, profitable, recommended or suitable.
+              </p>
+            </section>
+          </article>
+        </div>
+      </main>
+    </AppShell>
   );
 }

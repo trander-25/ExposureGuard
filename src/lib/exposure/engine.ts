@@ -15,8 +15,14 @@ export function analyzePortfolio(
   tokens: RwaToken[],
   assets: UnderlyingAsset[],
   etfs: ETFComposition[],
+  exposureMode: 'look-through' | 'reference' = 'look-through',
 ): ExposureReport {
   portfolioSchema.parse(positions);
+  if (
+    new Set(tokens.map((t) => t.cryptoId)).size !== tokens.length ||
+    new Set(assets.map((a) => a.rwaId)).size !== assets.length
+  )
+    throw new Error('Conflicting duplicate CMC identities.');
   const tokenIndex = new Map(tokens.map((t) => [t.cryptoId, t]));
   const assetIndex = new Map(assets.map((a) => [a.rwaId, a]));
   const underlying = new Map<string, Allocation>();
@@ -126,7 +132,7 @@ export function analyzePortfolio(
     } else if (token.exposureSupportStatus === 'unsupported') {
       unresolved(`unsupported:${token.cryptoId}`, `Unsupported instrument: ${token.symbol}`);
       warnings.add(token.supportReason);
-    } else if (token.exposureSupportStatus === 'etf') {
+    } else if (token.exposureSupportStatus === 'etf' && exposureMode === 'look-through') {
       const composition = etfs.find((e) => e.rwaId === token.rwaId);
       if (!composition) {
         unresolved(`etf:${token.rwaId}`, `Unknown ETF composition: ${asset.symbol}`);
@@ -170,6 +176,10 @@ export function analyzePortfolio(
         );
       }
     } else {
+      if (token.exposureSupportStatus === 'etf')
+        warnings.add(
+          'ETF reference exposure is grouped by the fund itself; constituent look-through is not included in this view.',
+        );
       const id = `rwa:${asset.rwaId}`;
       put(
         underlying,

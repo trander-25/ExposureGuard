@@ -1,38 +1,26 @@
-# Feedback from the actual integration
+# Feedback from the actual CMC integration
 
-## AI upgrade observations
+## What CMC made possible
 
-Tesla xStock (crypto_id 37004) and Tesla Ondo (38029) were verified by an additional successful CMC quotes request for rwa_id 14. The live AI scenario uses these relationships together with the previously verified NVIDIA and gold identities. The endpoint shape and string status code were consistent; the targeted response reported one credit. The application now batches six curated reference assets, not the complete RWA universe.
+Canonical rwa_id values revealed that PAX Gold and Tether Gold share gold exposure, and that NVIDIA tokens from different issuers share a reference asset. Nested issuer_id metadata supports a separate issuer-concentration dimension. Individual token prices let saved quantities revalue without substituting one underlying price.
 
-DeepSeek Flash also authenticated successfully. JSON Output produced JSON, but early reports exceeded the application's per-finding metric/citation limits. Those reports were rejected. Explicit maximums in the system/repair prompts fixed the observed issue, and real native read-only tools plus a validated final report succeeded. The context/model was not silently substituted. See AI_INTEGRATION.md and the actual AI evidence. Provider token counts shown are for particular responses, not total billing.
+## Limitations actually encountered
 
-## What the API made possible
+- Ranked discovery omitted Circle. A successful CRCL lookup found rwa_id 115 at a lower rank, so discovery combines ranking with bounded symbol resolution.
+- Prices, market caps, volume and issuer metadata can be null. Some records lack names or symbols; incomplete labels are excluded and missing numbers stay unavailable.
+- Quotes contain aggregate tokenized values beside individual tokens. Only token-level price values quantity holdings.
+- Different crypto IDs can share symbols. Wrapped, derivative and security-linked products occur under the same reference. Shared rwa_id does not establish identical payoff or legal rights.
+- Parent last_updated is available, but no independent per-token price-update timestamp is consumed.
+- Fund constituent weights and chain/platform risks are absent. Primary ETF exposure remains at the fund reference rather than fabricated look-through.
+- The overview states seven endpoints while the detailed reference lists eight. The implementation follows exact paths and validated fields.
+- Live status error_code values required accepting both string and numeric representations.
 
-The map established stable underlying IDs. A single batched quote response connected NVDAx and NVDAon to the same NVIDIA RWA while giving each its own token and issuer identity. That relationship is the foundation of the pre-trade comparison. Issuer IDs also allow stocks and ETFs to share an issuer allocation without confusing it with asset allocation.
+## Useful improvements
 
-## Useful relationships
+Explicit payoff/leverage and unit metadata, token-specific update timestamps and missing-data reasons, and dated fund mappings would improve coverage. Clearer agreement between overview, examples and detailed schemas would reduce ambiguity.
 
-`rwa_id → tokens[].crypto_id → tokens[].issuer_id` directly supports the three portfolio dimensions. Prices are useful reference context, but the USD-valued engine intentionally does not require unit conversions.
+## Observed availability and testing
 
-## Missing fields actually observed
+Authenticated map and quote requests succeeded. Both paths are published as Basic-compatible; no actual account downgrade was performed. Missing-credential production tests are separate from service incidents. Isolated fixtures test transport failures; actual-provider browser verification uses real CMC and DeepSeek responses.
 
-Some returned tokens, such as SPY.D in the recorded response, have null price, market cap and volume. Token rows do not include a separate per-token update timestamp; the application labels the parent asset's source-update time. There are no fund constituent weights in the used response, so SPY look-through requires a dated first-party fund snapshot.
-
-## Ambiguities actually observed
-
-The same asset response includes derivative/synthetic-style wrappers alongside security-linked tokens. Their presence under the same rwa_id does not establish the same payoff model. Repeated symbols also occur across different crypto IDs. `error_code` was a string in live output; robust parsers must allow that. The targeted map request returned Alphabet Class A but no GOOG entry; Class C was left unmapped rather than merged.
-
-## Errors and plan restrictions
-
-No CMC HTTP failure or plan restriction occurred in the successful initial map/quotes integration. Both endpoints returned HTTP 200 and CMC status `"0"`. Documentation marks them Basic-compatible; the current account tier was not queried. HTTP, status, rate-limit and timeout failure modes were tested using deterministic transport mocks, not represented as production incidents.
-
-## Suggested improvements
-
-- Document instrument-level payoff support, leverage/inverse status and token-unit semantics alongside relationships.
-- Include token-specific update times and missing-data reasons.
-- Provide dated fund constituent compositions with identifiers and coverage.
-- Make share-class coverage and response status types explicit in examples.
-
-## Reproduction
-
-Run `npm run cmc:smoke` with your own credential. Inspect the two small sanitized evidence files, especially repeated token symbols, null fields, string error_code and the absent GOOG mapping. None of these observations asserts that a listed instrument is unsafe.
+See [integration details](API_INTEGRATION.md) and /data for limited genuine evidence. No complaint is inferred solely from an example JSON response.

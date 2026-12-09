@@ -1,44 +1,36 @@
 # CoinMarketCap integration
 
-## AI upgrade delta
+## Implemented endpoints
 
-The application now uses a fixed six-ID batch: 1,2,3,7,14,86, adding verified Tesla identities. The additional actual targeted request used rwa_id=14,convert=USD, returned HTTP 200 / status string zero and reported one credit; see evidence/cmc-tesla.json. The earlier five-asset evidence below is preserved as the original capture. Public quote requests accept at most six allowlisted IDs; supported wrappers expand to ten.
+| Method | Exact path | Purpose | Availability |
+|---|---|---|---|
+| GET | `/v5/real-world-assets/map` | Ranked assets, ETFs, canonical IDs and a bounded symbol lookup including CRCL | Documented Basic and above; zero map credits |
+| GET | `/v5/real-world-assets/quotes/latest` | Token/asset/issuer relationships and individual token market data | Documented Basic and above; one USD credit per 250 returned assets |
 
-POST /api/analyst is a bounded application-specific endpoint, not a CMC or LLM proxy. It reuses the CMC catalog and recomputes every financial result before sending relevant evidence to DeepSeek. See AI_INTEGRATION.md for the separate provider integration. No issuer/list/info or historical CMC endpoint was added or claimed merely to increase an endpoint count.
+No historical, issuer-list/detail, assets/list or premium market-pair endpoint is required by the product.
 
-Actual endpoints called:
+Official references: [RWA reference](https://coinmarketcap.com/api/documentation/pro-api-reference/real-world-assets), [overview](https://coinmarketcap.com/api/real-world-assets-api/), [API docs](https://coinmarketcap.com/api/documentation/v1), [pricing](https://coinmarketcap.com/api/pricing), [FAQ](https://coinmarketcap.com/api/documentation/faq/).
 
-| Endpoint | Purpose | Observed smoke HTTP / CMC status | Credits |
-|---|---|---|---:|
-| GET /v5/real-world-assets/map | Verify identifiers for demo assets and disclosed fund constituents | 200 / string `"0"` | 0 |
-| GET /v5/real-world-assets/quotes/latest | Resolve token → RWA → issuer relationships and reference prices | 200 / string `"0"` | 1 |
+## Actual mapping and discovery
 
-See [actual request parameters, timestamps and sanitized responses](../evidence/README.md). Both endpoints are listed for Basic access in the [official RWA reference](https://coinmarketcap.com/api/documentation/pro-api-reference/real-world-assets/). The supplied account's plan was not independently queried. No plan restriction was encountered; availability on future accounts is not guaranteed by this test.
+A ranked map page of 250 assets is combined with an ETF page and selected symbols. Circle was found by CRCL at actual rwa_id 115 after ranked discovery omitted it. Up to 250 tokenized reference IDs share one quote batch with convert=USD and skip_invalid=true. Search and simulations use the retrieved catalog locally.
 
-## Requests and authentication
+Consumed quote fields: data.rwa_assets[].rwa_id, asset_type, last_updated, tokens[].crypto_id, name, symbol, issuer_id, issuer_name, price, market_cap and volume_24h. Individual token prices are separate from aggregate tokenized/reference prices. The consumed response lacks a separate token-level quote timestamp; the parent asset’s last_updated is retained as source time.
 
-Server-only `CMC_API_KEY`, sent as X-CMC_PRO_API_KEY. `COINMARKETCAP_API_KEY` is accepted as a migration alias. `CMC_BASE_URL` defaults to, and is restricted to, https://pro-api.coinmarketcap.com. Keys never enter URLs or client code. `.env.example` contains no credential.
+Actual responses include PAX Gold 4705 and Tether Gold 5176 sharing gold rwa_id 1; NVIDIA xStock 36992 and Ondo 38093 sharing rwa_id 2; and Circle xStock 37005 under rwa_id 115. Circle bStocks 40213 and NVIDIA bStocks 40215 were found and reviewed for proportional reference sensitivity, using [official bStocks documentation](https://docs.bstocker.finance/docs/introduction). They power the preferred starter/proposal when quotes are available. CMC’s Tether issuer metadata is preserved rather than replaced with an inferred legal entity.
 
-Smoke map symbols: NVDA,GOLD,SPY,AAPL,MSFT,AMZN,GOOGL,AVGO,META,GOOG,TSLA,LLY; limit 30. GOOG was not returned. Quotes batch uses verified IDs `1,2,3,7,86`, convert USD. No market-pairs endpoint, plan-gated endpoint or generic proxy is used. Metadata/issuer/list endpoints were not called because quotes already supplied the relationships needed by the MVP.
+Normalization retains null numerical fields, excludes incomplete labels, rejects conflicting IDs and makes unknown issuer/class metadata explicit. Reviewed xStocks/Ondo families and pinned gold identities use approximate proportional reference sensitivity. Sources: [xStocks FAQ](https://docs.xstocks.fi/docs/frequently-asked-questions), [Ondo Stocks](https://ondo.finance/ondo-stocks), [official Tether Gold description](https://support.wallet.tether.io/hc/en-us/articles/26232335411996-XAU). This is not independent verification of ownership or reserves.
 
-Observed schema: `data.rwa_assets[]` with numeric rwa_id, name, symbol, slug, asset_type, last_updated and `tokens[]`; each token includes numeric crypto_id, symbol, name, nullable price, issuer_id/name, market_cap and volume_24h. `status` includes response timestamp, error_code (observed string), credit_count and elapsed. Zod accepts numeric or numeric-string status codes and rejects malformed identities/nonfinite values. Missing token arrays normalize to empty, not invented tokens. Normalization strips extra fields and rejects ambiguous duplicate identities.
+## Security and reliability
 
-## Public application routes
+Source: src/lib/cmc/client.ts, service.ts, schemas.ts, normalizers.ts and cache.ts. Only the official CMC host and two paths are accepted. Credentials stay in ignored server environment files. Eight-second timeouts, up to three transient attempts, status validation, a cooldown and a sixteen-operation/hour process budget bound requests.
 
-- `/api/quotes?ids=2,86`: zero to six allowlisted IDs; always shares a fixed six-asset upstream batch, then filters locally. Unknown IDs/parameters and duplicated query keys are rejected.
-- `/api/assets?q=NVIDIA`: bounded 80-character search over a cached, fixed six-underlying map. No unrestricted user-controlled CMC parameters.
-- `/api/health`: application/configuration presence only; it does not make a CMC request or assert connectivity.
+Maps cache for 24 hours and quotes for five minutes. Concurrent loaders deduplicate work. A failed refresh may retain a successful response only while it passes the fifteen-minute catalog rule, with original timestamps and cached/failure labeling. Missing credentials and expired data fail closed; fixtures never become current data.
 
-Search in the UI filters the already loaded catalog, including issuer names, without network requests. Simulations, position edits and amount changes never call CMC. The initial eight reviewed wrappers covered five underlying assets; the upgraded catalog covers ten wrappers across six assets. Additional returned wrappers can be inspected as unreviewed and remain unresolved.
+## Evidence, licensing and entitlement
 
-## Credits and resilience
+The /data viewer shows actual upstream HTTP status, CMC error code, timestamps, sanitized parameters and an excerpt of at most three assets/two tokens each. It is read-only and not an arbitrary proxy. evidence/release-cmc-evidence.json records an independent authenticated check with selected relevant fields, not complete raw response bytes.
 
-Quote TTL: 300 seconds minimum and 900 seconds maximum; metadata TTL: 86,400 seconds by default. Configurable environment values are bounded. Identical in-flight requests are deduplicated. A warm process permits at most 16 upstream operations per hour. Errors activate a 60-second cooldown. Successful cached data retains its original timestamps; a failed refresh returns HTTP 503 instead of stale or demo data. Both the frontend and analyst route require real catalog provenance with response/retrieval times no older than fifteen minutes. The interface refreshes every five minutes and offers an explicit retry after failure.
+[CMC commercial API terms](https://coinmarketcap.com/legal/pro-api-terms-commercial/) and current account terms govern publication. Public excerpts should stay limited to relevant product evidence. Archived research responses need redistribution review before publishing a repository.
 
-Timeout is 8 seconds per attempt; at most three attempts with exponential backoff and jitter for network/transient server failures or per-minute limits. HTTP 400/401/403, malformed responses, credential errors, daily/monthly-credit exhaustion and plan restrictions are not retried. Raw upstream messages are not returned to users.
-
-The in-memory cache and budget are process-local. Multiple cold serverless instances can each use their budget. Before high-traffic public use, configure platform rate limiting and an upstream account credit alert; see deployment instructions. This MVP does not claim distributed quota enforcement.
-
-## Reproduce
-
-Set your own server credential; run `npm run cmc:smoke`, inspect the recorded changes, then intentionally regenerate hashes with `npm run verify:evidence -- --update-integrity`. Ordinary `npm run verify:evidence` checks against the saved hashes. Smoke consumes one quote credit plus any provider-account-specific charges. Unit/integration tests use recorded fixtures; normal UI tests mock the browser response. `npm run test:e2e:live` verifies the real local server and may make a cached/fresh API request. No live account data is required for deterministic tests. Product attribution links to CoinMarketCap per its [API commercial terms](https://coinmarketcap.com/legal/pro-api-terms-commercial/).
+Both implemented paths have succeeded with the supplied credential. Basic compatibility follows the official endpoint reference; an actual account downgrade after temporary hackathon access has not been performed.

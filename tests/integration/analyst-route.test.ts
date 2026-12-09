@@ -2,7 +2,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 import { catalogFixture, aiExamplePositions } from '../fixtures/catalog';
 import { validReport } from '../fixtures/ai-report';
-vi.mock('@/lib/cmc/service', () => ({ getQuotes: vi.fn(async () => catalogFixture()) }));
+vi.mock('@/lib/cmc/service', () => ({
+  getQuotes: vi.fn(async () => catalogFixture()),
+  getQuoteSnapshot: vi.fn(() => null),
+}));
 vi.mock('@/lib/ai/analyst', () => ({
   generateAnalysis: vi.fn(async () => ({
     state: 'generated',
@@ -79,4 +82,10 @@ describe('Analyst server boundary', () => {
     expect(cached.cached).toBe(true);
     expect(generateAnalysis).toHaveBeenCalledTimes(1);
   });
+});
+
+it('rejects an unknown requested market snapshot before starting AI', async () => {
+  const response = await POST(request({ ...input(), marketTimestamp: '2026-01-01T00:00:00.000Z' }));
+  expect(response.status).toBe(409);
+  expect(generateAnalysis).not.toHaveBeenCalled();
 });

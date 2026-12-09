@@ -99,6 +99,12 @@ export interface Catalog {
   creditCount: number | null;
   endpoint: string;
   message: string | null;
+  provenance?: {
+    httpStatus: number;
+    errorCode: number;
+    params: Record<string, string>;
+    excerpt: unknown;
+  };
 }
 export interface AllocationChange {
   id: string;

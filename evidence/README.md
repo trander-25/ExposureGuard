@@ -1,3 +1,5 @@
+> Current release evidence: [release-verification.json](release-verification.json), [release-cmc-evidence.json](release-cmc-evidence.json), [release-deepseek-report.json](release-deepseek-report.json), and [release-demo-recording.json](release-demo-recording.json). Earlier evidence below belongs to historical builds. See [current report](../docs/RELEASE-REPORT.md).
+
 # Actual API and browser evidence
 
 Latest strict real-data audit: [real-system-verification.json](real-system-verification.json) records fifteen successful checks without request interception or response fixtures. [real-system-ai.json](real-system-ai.json) and [real-system-apple.json](real-system-apple.json) contain genuine Flash reports from the production app. The audit includes independent live CMC identity comparison, real-token quantity valuation, desktop/mobile flows and genuinely absent-credential production failure servers. Runtime demo fallback has been removed. See [reproduction and limits](../docs/REAL_DATA_VERIFICATION.md).

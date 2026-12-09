@@ -1,0 +1,156 @@
+{
+  "passed": true,
+  "verifiedAt": "2026-12-09T15:26:10.204Z",
+  "base": "http://localhost:3001",
+  "uiOnly": false,
+  "scope": "Actual production app, actual CMC and DeepSeek; no fulfilled routes, replayed quotes or canned AI reports",
+  "wireframeComparison": "Blocked: no wireframe image was attached; layout follows the written brief",
+  "checks": [
+    {
+      "name": "Actual CMC catalog, upstream evidence and independent required token/issuer mappings",
+      "detail": {
+        "assets": 231,
+        "tokens": 754,
+        "supported": 215,
+        "missingPrices": 253,
+        "sourceTimestamp": "2026-12-09T15:24:57.890Z"
+      }
+    },
+    {
+      "name": "First visit has four saved quantities, canonical gold 70% and an immediate NVIDIA comparison without an AI dependency",
+      "detail": true
+    },
+    {
+      "name": "Unknown market snapshot rejected before AI; no client prices are accepted",
+      "detail": true
+    },
+    {
+      "name": "Six responsive sizes; simulator and all four impact rows fit 1440×900 and 1366×768",
+      "detail": [
+        {
+          "width": 1440,
+          "height": 900,
+          "overflow": false
+        },
+        {
+          "width": 1366,
+          "height": 768,
+          "overflow": false
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "overflow": false
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "height": 844,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "name": "Underlying, issuer and asset-class views use calculated values and valid accessible tabs",
+      "detail": true
+    },
+    {
+      "name": "Gold, zero and repeated previews calculate locally, use percentage points and never change holdings",
+      "detail": true
+    },
+    {
+      "name": "Automatic real DeepSeek report validates against canonical calculations; edits remove it without another paid request",
+      "detail": {
+        "snapshot": "d63eec6c4489be0148bf",
+        "usage": {
+          "promptTokens": 4920,
+          "completionTokens": 634,
+          "totalTokens": 5554
+        }
+      }
+    },
+    {
+      "name": "Nested mobile search fits its dialog and focused input; keyboard focus and dismissal work",
+      "detail": [
+        {
+          "x": 16,
+          "y": 164.90625,
+          "width": 288,
+          "height": 514.1875,
+          "top": 164.90625,
+          "right": 304,
+          "bottom": 679.09375,
+          "left": 16
+        },
+        {
+          "x": 16,
+          "y": 112,
+          "width": 288,
+          "height": 620,
+          "top": 112,
+          "right": 304,
+          "bottom": 732,
+          "left": 16
+        },
+        {
+          "x": 17,
+          "y": 157,
+          "width": 286,
+          "height": 48,
+          "top": 157,
+          "right": 303,
+          "bottom": 205,
+          "left": 17
+        },
+        {
+          "x": 53,
+          "y": 158.5,
+          "width": 238,
+          "height": 44,
+          "top": 158.5,
+          "right": 291,
+          "bottom": 202.5,
+          "left": 53
+        }
+      ]
+    },
+    {
+      "name": "Explorer searches and filters genuine tokens, paginates locally and prepopulates the simulator",
+      "detail": true
+    },
+    {
+      "name": "Direct navigation, actual API evidence and readable documentation work on desktop and mobile",
+      "detail": true
+    },
+    {
+      "name": "80 real token identities and large hypothetical values fit a bounded keyboard-scrollable holdings list",
+      "detail": true
+    },
+    {
+      "name": "Saved empty and malformed portfolios are not silently replaced",
+      "detail": true
+    },
+    {
+      "name": "Genuine missing CMC credentials fail closed without invented data or a fake starter",
+      "detail": true
+    },
+    {
+      "name": "Genuine missing DeepSeek credentials retain the complete deterministic comparison and insight",
+      "detail": true
+    },
+    {
+      "name": "No uncaught browser errors",
+      "detail": []
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,145 @@
+{
+  "errors": [],
+  "results": [
+    {
+      "width": 1440,
+      "height": 900,
+      "overflow": 0,
+      "holdings": 4,
+      "total": "$10,000",
+      "simulation": "NVIDIA exposure20.0%  46.7%+26.67 pp",
+      "button": {
+        "x": 749,
+        "y": 437.3125,
+        "width": 638,
+        "height": 44,
+        "top": 437.3125,
+        "right": 1387,
+        "bottom": 481.3125,
+        "left": 749
+      },
+      "impact": {
+        "x": 749,
+        "y": 516.25,
+        "width": 638,
+        "height": 280.6875,
+        "top": 516.25,
+        "right": 1387,
+        "bottom": 796.9375,
+        "left": 749
+      }
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "overflow": 0,
+      "holdings": 4,
+      "total": "$10,000",
+      "simulation": "NVIDIA exposure20.0%  46.7%+26.67 pp",
+      "button": {
+        "x": 712,
+        "y": 437.3125,
+        "width": 601,
+        "height": 44,
+        "top": 437.3125,
+        "right": 1313,
+        "bottom": 481.3125,
+        "left": 712
+      },
+      "impact": {
+        "x": 712,
+        "y": 516.25,
+        "width": 601,
+        "height": 280.6875,
+        "top": 516.25,
+        "right": 1313,
+        "bottom": 796.9375,
+        "left": 712
+      }
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "overflow": 0,
+      "holdings": 4,
+      "total": "$10,000",
+      "simulation": "NVIDIA exposure20.0%  46.7%+26.67 pp",
+      "button": {
+        "x": 537,
+        "y": 433.8125,
+        "width": 446,
+        "height": 44,
+        "top": 433.8125,
+        "right": 983,
+        "bottom": 477.8125,
+        "left": 537
+      },
+      "impact": {
+        "x": 537,
+        "y": 528.6875,
+        "width": 446,
+        "height": 275.0625,
+        "top": 528.6875,
+        "right": 983,
+        "bottom": 803.75,
+        "left": 537
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "overflow": 0,
+      "holdings": 4,
+      "total": "$10,000",
+      "simulation": "NVIDIA exposure20.0%  46.7%+26.67 pp",
+      "button": {
+        "x": 33,
+        "y": 1068.546875,
+        "width": 324,
+        "height": 44,
+        "top": 1068.546875,
+        "right": 357,
+        "bottom": 1112.546875,
+        "left": 33
+      },
+      "impact": {
+        "x": 33,
+        "y": 1168.421875,
+        "width": 324,
+        "height": 312.078125,
+        "top": 1168.421875,
+        "right": 357,
+        "bottom": 1480.5,
+        "left": 33
+      }
+    },
+    {
+      "width": 320,
+      "height": 844,
+      "overflow": 0,
+      "holdings": 4,
+      "total": "$10,000",
+      "simulation": "NVIDIA exposure20.0%  46.7%+26.67 pp",
+      "button": {
+        "x": 31,
+        "y": 1235.140625,
+        "width": 258,
+        "height": 44,
+        "top": 1235.140625,
+        "right": 289,
+        "bottom": 1279.140625,
+        "left": 31
+      },
+      "impact": {
+        "x": 31,
+        "y": 1335.015625,
+        "width": 258,
+        "height": 371.875,
+        "top": 1335.015625,
+        "right": 289,
+        "bottom": 1706.890625,
+        "left": 31
+      }
+    }
+  ]
+}

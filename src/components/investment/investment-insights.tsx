@@ -43,10 +43,12 @@ export function InvestmentInsights({
   positions,
   trade,
   autoRequestId,
+  marketTimestamp,
 }: {
   positions: PortfolioPosition[];
   trade: Trade;
   autoRequestId?: number;
+  marketTimestamp?: string;
 }) {
   const objective = 'trade-offs';
   const investigate = false;
@@ -68,10 +70,23 @@ export function InvestmentInsights({
         const response = await fetch('/api/analyst', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ positions, trade, objective, investigate, consent: true }),
+          body: JSON.stringify({
+            positions,
+            trade,
+            objective,
+            investigate,
+            consent: true,
+            exposureMode: 'reference',
+            marketTimestamp,
+          }),
           signal: AbortSignal.any([request.signal, AbortSignal.timeout(60000)]),
         });
         const body = await response.json();
+        if (request.signal.aborted || controller.current !== request) return;
+        if (response.status === 409) {
+          setError('Market data changed. Refresh CMC data and simulate again.');
+          return;
+        }
         if (!response.ok) throw new Error('Insights could not be generated. Please try again.');
         if (!request.signal.aborted && controller.current === request) setResult(body);
       } catch {
@@ -81,7 +96,7 @@ export function InvestmentInsights({
         if (!request.signal.aborted && controller.current === request) setLoading(false);
       }
     },
-    [positions, trade, objective, investigate],
+    [positions, trade, objective, investigate, marketTimestamp],
   );
   useEffect(() => () => controller.current?.abort(), []);
   useEffect(() => {
@@ -146,7 +161,10 @@ export function InvestmentInsights({
         </div>
       ) : unavailable ? (
         <div className="insights-failure" role="status">
-          <p>Investment insights are unavailable. Your exposure comparison is still ready.</p>
+          <p>
+            {error ||
+              'Investment insights are unavailable. Your exposure comparison is still ready.'}
+          </p>
           <Button variant="ghost" onClick={() => void run(true)}>
             Retry insights
           </Button>

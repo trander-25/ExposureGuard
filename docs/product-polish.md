@@ -1,3 +1,5 @@
+> Historical build record. Current product behavior and verification are documented in [RELEASE-REPORT.md](RELEASE-REPORT.md), [METHODOLOGY.md](METHODOLOGY.md) and [HACKATHON-SUBMISSION.md](HACKATHON-SUBMISSION.md). Earlier screenshots, figures, controls and video paths below are retained as history.
+
 # Product clarity, real data and responsive polish
 
 The current interface compares a proposed investment in tokenized stocks, funds or gold with an entered portfolio. It identifies repeated reference assets and changes in token issuer exposure. Selecting **Analyze impact** calculates the comparison and automatically requests DeepSeek insights. Editing inputs updates the deterministic preview, removes old insights and aborts the old browser request. No AI checkbox or additional research settings remain in the product flow.

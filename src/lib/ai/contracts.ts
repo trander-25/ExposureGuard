@@ -22,6 +22,8 @@ export const analystRequestSchema = z
       })
       .strict(),
     objective: z.enum(objectives).default('trade-offs'),
+    exposureMode: z.enum(['reference', 'look-through']).default('reference'),
+    marketTimestamp: z.string().datetime({ offset: true }).optional(),
     consent: z.literal(true),
     investigate: z.boolean().default(false),
   })

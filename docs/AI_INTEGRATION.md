@@ -1,3 +1,5 @@
+> Historical build record. Current product behavior and verification are documented in [RELEASE-REPORT.md](RELEASE-REPORT.md), [METHODOLOGY.md](METHODOLOGY.md) and [HACKATHON-SUBMISSION.md](HACKATHON-SUBMISSION.md). Earlier screenshots, figures, controls and video paths below are retained as history.
+
 # DeepSeek Exposure Analyst
 
 The existing Next.js backend performs valuation, identity resolution and all financial calculations before contacting DeepSeek. Client-supplied exposure reports, prices, model names and arbitrary URLs are never accepted as authoritative input.

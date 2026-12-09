@@ -1,19 +1,19 @@
-# ExposureGuard AI
+# Exposure Guard
 
-Web application for people comparing tokenized real-world assets before a hypothetical purchase.
-See the exposure behind every token.
+RWA Portfolio Risk Intelligence for comparing the asset and issuer exposure behind a proposed investment.
 
 ## Product truth
-- The core question is whether a purchase changes underlying economic exposure or issuer concentration.
-- Inputs use explicit USD notionals or token quantities with fresh individual token quotes. No accounts, wallets or trading.
-- CMC resolves stable RWA, token and issuer identifiers; quantity valuation requires a fresh individual token price.
-- Optional DeepSeek Flash reports interpret backend metrics and cite request-owned evidence after explicit consent. A failed or rejected response leaves the deterministic report usable.
-- Optional investigation exposes at most four scoped read-only tools; no model can execute trades or access secrets.
-- ETF holdings are partial dated external snapshots, and residuals remain unresolved.
-- Research supports overlap as an established analytics problem; demand for this specific product has not been validated with users.
+- Token diversification does not necessarily mean risk diversification.
+- CMC establishes canonical token, reference asset, issuer and asset-class relationships. A deterministic engine calculates values, exposure, percentage-point changes and concentration.
+- Primary underlying grouping uses canonical rwa_id, with funds represented as funds. It does not claim complete fund constituent look-through.
+- The first visit uses hypothetical $4,000 PAX Gold, $3,000 Tether Gold, $2,000 NVIDIA and $1,000 another equity, preferring Circle bStocks where supported. Quantities are derived once from individual token quotes and persist in this browser. Existing user data is preserved.
+- Simulation adds new money and never edits actual holdings. The initial result is meaningful immediately. Zero leaves weights unchanged.
+- Selecting Simulate investment also requests grounded DeepSeek Flash interpretation; deterministic insight is always available and does not depend on AI.
+- All runtime market data comes from actual authenticated CMC responses. Missing quotes remain unavailable, unreviewed payoffs remain unresolved, and expired data is not marked live.
+- There is no wallet, authentication, execution, price prediction, KYC, chatbot or independent verification of ownership, reserves or solvency.
 
-## Direction pinned by the user brief
-Premium financial research aesthetic: graphite/navy background, neutral surfaces, teal actions, amber concentration warnings, restrained motion. First screen introduces the problem and leads directly into a portfolio, proposed trade and before/after analysis. No login gate.
+## Surface and users
+English interface for international users; Vietnamese implementation reports. Light financial dashboard with compact four-card summary and two-column workspace; Explorer and professional public documentation share the navigation. The written release brief controls layout. No wireframe image was attached, so direct image comparison remains unverified.
 
-## Working assumptions
-English product interface for international judges; Vietnamese delivery report. Desktop comparison workspace that stacks on mobile. Local persistence belongs to this browser only. All examples are hypothetical. User explicitly authorized ordinary product/design decisions without additional approval.
+## Boundaries
+RWA hackathon track. Core endpoints are documented Basic-compatible. Cache and quotas are process-local. No public repository, deployed URL, uploaded video, social post or submission is invented or published without owner authorization. Product usefulness and first-use comprehension have not been established by a user study.

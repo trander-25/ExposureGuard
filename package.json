@@ -21,8 +21,9 @@
     "verify:live": "tsx scripts/verify-real-system.ts",
     "verify:ux": "node scripts/verify-product-ux.mjs",
     "verify:commercial": "tsx scripts/verify-commercial-ui.ts",
-    "verify:polish": "tsx scripts/verify-polish.ts",
-    "verify:frontend": "tsx scripts/verify-bright-frontend.ts"
+    "verify:polish": "tsx scripts/verify-release.ts",
+    "verify:release": "tsx scripts/verify-release.ts",
+    "verify:frontend": "tsx scripts/verify-release.ts"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.1",
@@ -30,7 +31,6 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
-    "cn": "^0.5.2",
     "lucide-react": "^1.89.0",
     "next": "^16.5.1",
     "radix-ui": "^1.8.4",
@@ -58,6 +58,6 @@
   },
   "type": "module",
   "engines": {
-    "node": ">=22.9.0"
+    "node": "24.x"
   }
 }

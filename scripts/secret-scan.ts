@@ -3,9 +3,12 @@ import { execFileSync } from 'node:child_process';
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 nextEnv.loadEnvConfig(process.cwd());
+const deployEnv = await readFile('.env.deploy.local', 'utf8').catch(() => '');
 const secrets = [
   process.env.CMC_API_KEY || process.env.COINMARKETCAP_API_KEY,
   process.env.DEEPSEEK_API_KEY,
+  process.env.VERCEL_OIDC_TOKEN,
+  deployEnv.match(/^RENDER_API_KEY=(.+)$/m)?.[1]?.trim(),
 ].filter((v): v is string => !!v);
 const secret = secrets[0];
 if (!secret)
@@ -66,5 +69,5 @@ if (process.env.SECURITY_SCAN_URL) {
 if (leaks) process.exitCode = 1;
 else
   console.log(
-    `Secret scan passed: ${files.size} source/build artifacts, ${commits.length} Git commits, .env ignored. Both configured provider keys checked; no credential printed.`,
+    `Secret scan passed: ${files.size} source/build artifacts, ${commits.length} Git commits, .env ignored. Configured provider and deployment keys checked; no credential printed.`,
   );

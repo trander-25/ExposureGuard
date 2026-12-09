@@ -22,7 +22,10 @@ export const assetSchema = z.object({
   name: z.string().min(1),
   symbol: z.string().min(1),
   slug: z.string(),
-  asset_type: z.string(),
+  asset_type: z
+    .string()
+    .nullish()
+    .transform((v) => v || 'unknown'),
   last_updated: z
     .string()
     .datetime({ offset: true })

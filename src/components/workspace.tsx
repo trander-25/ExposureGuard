@@ -1,133 +1,96 @@
 'use client';
-import { useState } from 'react';
-import { CircleHelp, Database, ShieldCheck, Undo2 } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { AppShell, MarketNotice } from './app-shell';
 import { useInvestmentWorkspace } from '@/hooks/use-investment-workspace';
-import { Button } from '@/components/ui/button';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Sheet, SheetTrigger } from '@/components/ui/sheet';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { PortfolioCard } from './investment/portfolio-card';
-import { InvestmentForm } from './investment/investment-form';
-import { ImpactPanel } from './investment/impact-panel';
-import { SupportingEvidence } from './investment/supporting-evidence';
-import { dateTime } from '@/lib/formatting';
-
+import { CurrentExposure } from './portfolio/current-exposure';
+import { Holdings } from './portfolio/holdings';
+import { Simulator } from './portfolio/simulator';
+import { FinancialValue } from './investment/financial-value';
+import { assetName } from '@/lib/exposure/labels';
+import { percent } from '@/lib/formatting';
 export function Workspace() {
   const w = useInvestmentWorkspace();
-  const [sources, setSources] = useState(false);
-  const stale = w.catalog.tokens.some(
-    (t) => t.sourceTimestamp && w.clock - Date.parse(t.sourceTimestamp) > 900000,
-  );
+  const applied = useRef(false);
+  const [addToken, setAddToken] = useState<number>();
+  useEffect(() => {
+    if (!w.marketReady || applied.current) return;
+    const params = new URLSearchParams(window.location.search);
+    const id = Number(params.get('token'));
+    let active = true;
+    queueMicrotask(() => {
+      if (active && id && w.catalog.tokens.some((t) => t.cryptoId === id)) {
+        applied.current = true;
+        w.changeToken(id);
+        if (params.get('action') === 'add') setAddToken(id);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [w]);
+  const top = w.report.underlyingAllocation.find((r) => !r.unresolved);
+  const valued = w.marketReady && (w.positions.length === 0 || w.valuation.positions.length > 0);
   return (
-    <Sheet open={sources} onOpenChange={setSources}>
-      <header className="app-header">
-        <a className="brand" href="#workspace" aria-label="ExposureGuard home">
-          <span className="brand-symbol">
-            <ShieldCheck size={22} />
-          </span>
-          ExposureGuard
-        </a>
-        <nav aria-label="Main navigation">
-          <a href="#workspace" aria-current="page">
-            Workspace
-          </a>
-          <SheetTrigger asChild>
-            <Button variant="ghost" aria-label="Data sources">
-              <Database size={16} /> <span className="nav-source-label">Data sources</span>
-            </Button>
-          </SheetTrigger>
-        </nav>
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button variant="ghost" size="icon" asChild>
-              <a href="/guide" target="_blank" rel="noreferrer" aria-label="Help">
-                <CircleHelp size={20} />
-              </a>
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent>How to use ExposureGuard</TooltipContent>
-        </Tooltip>
-      </header>
-      <main className="workspace-shell" id="main-content">
-        <div className="workspace-intro">
+    <AppShell>
+      <main id="main-content" className="dashboard-shell">
+        <header className="page-heading">
           <div>
-            <h1>See what your next token adds</h1>
-            <p>
-              Different tokens can track the same asset. Compare tokenized stocks, funds and gold
-              before you invest.
-            </p>
+            <h1>Portfolio overview</h1>
+            <p>Understand your exposure before you invest.</p>
           </div>
-          <div className="market-status" role="status">
-            <span className={`market-dot ${!w.marketReady ? 'pending' : ''}`} />
-            <span>
-              {w.loading
-                ? 'Checking market data'
-                : w.marketReady
-                  ? 'CoinMarketCap data'
-                  : 'Market data unavailable'}
-              <small>
-                {w.marketReady ? dateTime(w.catalog.retrievedAt) : 'Current data is required'}
-              </small>
-            </span>
-          </div>
-        </div>
-        {!w.loading && !w.marketReady && (
-          <Alert className="market-alert">
-            <AlertTitle>We couldn’t verify current market data.</AlertTitle>
-            <AlertDescription>
-              Your saved holdings are preserved. Retry to continue.
-              <Button variant="outline" onClick={w.refresh}>
-                Retry market data
-              </Button>
-            </AlertDescription>
-          </Alert>
-        )}
+        </header>
+        <MarketNotice />
         {w.notice && (
-          <Alert className="market-alert">
-            <AlertDescription>{w.notice}</AlertDescription>
-          </Alert>
-        )}
-        {stale && w.marketReady && (
-          <Alert className="market-alert">
-            <AlertDescription>
-              Some token prices are over fifteen minutes old. Quantity holdings require a current
-              quote.
-            </AlertDescription>
-          </Alert>
+          <p className="market-notice" role="status">
+            {w.notice}
+          </p>
         )}
         {w.valuation.unresolved.length > 0 && (
-          <Alert className="market-alert">
-            <AlertDescription>
-              {w.valuation.unresolved.length} quantity holding(s) cannot be valued with a current
-              token quote. Known portfolio totals exclude these holdings.
-            </AlertDescription>
-          </Alert>
+          <p className="market-notice" role="status">
+            {w.valuation.unresolved.length} holding(s) lack valid current prices. Known totals
+            exclude them; saved quantities are preserved.
+          </p>
         )}
-        <div className="split-workspace" id="workspace">
-          <div className="input-workspace">
-            <PortfolioCard workspace={w} />
-            <InvestmentForm workspace={w} />
-            {w.message && (
-              <div className="portfolio-feedback" role="status">
-                <span>{w.message}</span>
-                {w.canUndo && (
-                  <Button variant="ghost" onClick={w.undo}>
-                    <Undo2 size={15} /> Undo
-                  </Button>
-                )}
-              </div>
-            )}
+        <dl className="summary-grid">
+          <div>
+            <dt>Portfolio value</dt>
+            <dd data-testid="portfolio-total">
+              {valued ? (
+                <FinancialValue value={w.report.totalValueUsd} />
+              ) : w.loading ? (
+                'Loading…'
+              ) : (
+                'Unavailable'
+              )}
+            </dd>
+            <dd className="summary-note">
+              {w.valuation.unresolved.length ? 'Known positions only' : 'Individual token quotes'}
+            </dd>
           </div>
-          <ImpactPanel workspace={w} onSources={() => setSources(true)} />
+          <div>
+            <dt>Token holdings</dt>
+            <dd>{w.positions.length}</dd>
+            <dd className="summary-note">Positions in your portfolio</dd>
+          </div>
+          <div>
+            <dt>Unique underlying assets</dt>
+            <dd>{valued ? w.report.uniqueUnderlyingCount : '—'}</dd>
+            <dd className="summary-note">Assets behind your tokens</dd>
+          </div>
+          <div>
+            <dt>Largest underlying exposure</dt>
+            <dd>{valued && top ? percent(top.weightPercent, 1) : '—'}</dd>
+            <dd className="summary-note">
+              {top ? assetName(top.symbol, top.name) : 'No known underlying exposure'}
+            </dd>
+          </div>
+        </dl>
+        <div className="portfolio-workspace" id="workspace">
+          <CurrentExposure report={w.report} ready={valued} />
+          <Simulator workspace={w} />
+          <Holdings key={addToken || 'holdings'} workspace={w} addToken={addToken} />
         </div>
-        <footer className="workspace-footer">
-          <span>Informational estimates, not investment advice. No trades are executed.</span>
-          <a href="https://coinmarketcap.com/" target="_blank" rel="noreferrer">
-            Data provided by CoinMarketCap
-          </a>
-        </footer>
       </main>
-      <SupportingEvidence workspace={w} onClose={() => setSources(false)} />
-    </Sheet>
+    </AppShell>
   );
 }

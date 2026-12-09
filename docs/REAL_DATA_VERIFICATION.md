@@ -1,3 +1,5 @@
+> Historical build record. Current product behavior and verification are documented in [RELEASE-REPORT.md](RELEASE-REPORT.md), [METHODOLOGY.md](METHODOLOGY.md) and [HACKATHON-SUBMISSION.md](HACKATHON-SUBMISSION.md). Earlier screenshots, figures, controls and video paths below are retained as history.
+
 # Production verification with actual providers
 
 First verified on 9 December 2026 at 18:30 Vietnam time, then re-run successfully after the guided product UX update. The latest exact timestamp is recorded in evidence/real-system-verification.json. The application has a real-only market-data policy. Previous automatic demo-catalog initialization and the analyst route's demo fallback were removed. Market-data fixtures live under tests/fixtures and have no application import path.

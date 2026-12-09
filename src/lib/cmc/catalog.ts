@@ -11,6 +11,14 @@ const realCatalogSchema = z.object({
   responseTimestamp: z.string().datetime(),
   creditCount: numberOrNull,
   message: z.string().nullable(),
+  provenance: z
+    .object({
+      httpStatus: z.number().int(),
+      errorCode: z.number().int(),
+      params: z.record(z.string(), z.string()),
+      excerpt: z.unknown(),
+    })
+    .optional(),
   assets: z
     .array(
       z.object({

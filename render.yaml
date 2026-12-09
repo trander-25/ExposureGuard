@@ -1,7 +1,10 @@
 services:
   - type: web
-    name: exposureguard-ai
+    name: exposure-guard-api
     runtime: node
+    plan: free
+    branch: main
+    region: singapore
     buildCommand: npm ci && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
@@ -18,3 +21,5 @@ services:
         value: https://api.deepseek.com
       - key: DEEPSEEK_MODEL
         value: deepseek-flash
+      - key: APP_ORIGINS
+        sync: false

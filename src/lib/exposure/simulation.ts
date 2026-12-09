@@ -47,12 +47,12 @@ export function simulateTrade(
   tokens: RwaToken[],
   assets: UnderlyingAsset[],
   etfs: ETFComposition[],
+  exposureMode: 'look-through' | 'reference' = 'look-through',
 ): SimulationResult {
   valueSchema.parse(trade.amountUsd);
-  if (trade.amountUsd <= 0) throw new Error('Enter an amount greater than zero.');
   const token = tokens.find((t) => t.cryptoId === trade.cryptoId);
   if (!token) throw new Error('Select a token from the verified catalog.');
-  const before = analyzePortfolio(positions, tokens, assets, etfs);
+  const before = analyzePortfolio(positions, tokens, assets, etfs, exposureMode);
   // Resulting hypothetical positions are USD notionals, not executed token quantities.
   const next = positions.map((p): PortfolioPosition => ({
     positionId: p.positionId,
@@ -70,7 +70,7 @@ export function simulateTrade(
   }
   const destination = next.find((p) => p.cryptoId === token.cryptoId && p.rwaId === token.rwaId);
   if (destination) destination.valueUsd += trade.amountUsd;
-  else {
+  else if (trade.amountUsd > 0) {
     let positionId = `trade-${token.cryptoId}`;
     while (next.some((p) => p.positionId === positionId)) positionId += '-new';
     next.push({
@@ -81,7 +81,7 @@ export function simulateTrade(
     });
   }
   const resultingPositions = next.filter((p) => p.valueUsd > 0);
-  const after = analyzePortfolio(resultingPositions, tokens, assets, etfs);
+  const after = analyzePortfolio(resultingPositions, tokens, assets, etfs, exposureMode);
   const underlyingChanges = compareAllocations(
     before.underlyingAllocation,
     after.underlyingAllocation,

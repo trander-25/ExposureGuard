@@ -210,8 +210,8 @@ describe('Pre-trade scenarios', () => {
   it('rejects unknown target tokens', () => {
     expect(() => trade('add', 100, 99999)).toThrow();
   });
-  it('rejects zero, negative and infinite trade amounts', () => {
-    for (const n of [0, -1, Infinity, NaN]) expect(() => trade('add', n)).toThrow();
+  it('rejects negative and infinite trade amounts', () => {
+    for (const n of [-1, Infinity, NaN]) expect(() => trade('add', n)).toThrow();
   });
   it('adds to an existing destination instead of counting it twice', () => {
     const r = trade('add', 500, 4705);

@@ -1,3 +1,5 @@
+> Historical implementation record. The current release status, executed checks and remaining manual actions are in [docs/RELEASE-REPORT.md](docs/RELEASE-REPORT.md).
+
 # ExposureGuard AI implementation status
 
 ## Current phase

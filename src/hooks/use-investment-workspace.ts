@@ -1,10 +1,9 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { usePortfolio, type PortfolioName } from './use-portfolio';
-import { requireRealCatalog, unavailableCatalog } from '@/lib/cmc/catalog';
-import type { Catalog, PortfolioPosition } from '@/lib/exposure/types';
+import { useMarketCatalog } from '@/components/market-provider';
+import type { PortfolioPosition } from '@/lib/exposure/types';
 import { resolveStarterPortfolio } from '@/data/starter';
-import { examplePositions } from '@/data/examples';
 import { valuePositions } from '@/lib/exposure/valuation';
 import { analyzePortfolio } from '@/lib/exposure/engine';
 import { simulateTrade, type Trade } from '@/lib/exposure/simulation';
@@ -14,15 +13,12 @@ import { compositions } from '@/lib/etf/registry';
 export function useInvestmentWorkspace() {
   const portfolio = usePortfolio();
   const { positions, setPositions, portfolioName, setPortfolioName, initializeStarter } = portfolio;
-  const [catalog, setCatalog] = useState<Catalog>(unavailableCatalog);
-  const [loading, setLoading] = useState(true);
-  const [refresh, setRefresh] = useState(0);
-  const [clock, setClock] = useState(0);
+  const { catalog, loading, marketReady, clock, refresh } = useMarketCatalog();
   const [selectedToken, setSelectedToken] = useState(38093);
-  const [amount, setAmount] = useState('2000');
+  const [amount, setAmount] = useState('5000');
   const [mode, setMode] = useState<'add' | 'replace'>('add');
   const [sourceId, setSourceId] = useState('');
-  const [analyzed, setAnalyzed] = useState(false);
+  const [analyzed, setAnalyzed] = useState(true);
   const [submission, setSubmission] = useState<{
     key: string;
     id: number;
@@ -34,72 +30,43 @@ export function useInvestmentWorkspace() {
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
-    const controller = new AbortController();
-    let pending = false;
-    async function load() {
-      if (pending) return;
-      pending = true;
-      setLoading(true);
-      setSubmission(null);
-      try {
-        const response = await fetch('/api/quotes', {
-          cache: 'no-store',
-          signal: AbortSignal.any([controller.signal, AbortSignal.timeout(35000)]),
-        });
-        const data = await response.json();
-        if (!response.ok) throw new Error('Market data unavailable');
-        const verified = requireRealCatalog(data);
-        if (controller.signal.aborted) return;
-        const starter = resolveStarterPortfolio(verified);
-        if (starter && initializeStarter(starter.positions)) {
-          setSelectedToken(starter.proposedCryptoId);
-          setSourceId(starter.sourcePositionId);
-        }
-        setCatalog(verified);
-      } catch {
-        if (!controller.signal.aborted) setCatalog(unavailableCatalog);
-      } finally {
-        pending = false;
-        if (!controller.signal.aborted) {
-          setClock(Date.now());
-          setLoading(false);
-        }
+    if (!marketReady) return;
+    let active = true;
+    queueMicrotask(() => {
+      if (!active) return;
+      const starter = resolveStarterPortfolio(catalog);
+      if (starter && initializeStarter(starter.positions)) {
+        setSelectedToken(starter.proposedCryptoId);
+        setSourceId(starter.sourcePositionId);
       }
-    }
-    void load();
-    const timer = setInterval(() => void load(), 300000);
-    const ticker = setInterval(() => setClock(Date.now()), 60000);
+    });
     return () => {
-      controller.abort();
-      clearInterval(timer);
-      clearInterval(ticker);
+      active = false;
     };
-  }, [refresh, initializeStarter]);
-  const marketReady = useMemo(() => {
-    if (loading || !clock) return false;
-    try {
-      requireRealCatalog(catalog, clock);
-      return true;
-    } catch {
-      return false;
-    }
-  }, [catalog, loading, clock]);
+  }, [marketReady, catalog, initializeStarter]);
   const valuation = useMemo(
     () => valuePositions(positions, catalog, clock),
     [positions, catalog, clock],
   );
   const report = useMemo(
-    () => analyzePortfolio(valuation.positions, catalog.tokens, catalog.assets, compositions),
+    () =>
+      analyzePortfolio(
+        valuation.positions,
+        catalog.tokens,
+        catalog.assets,
+        compositions,
+        'reference',
+      ),
     [valuation, catalog],
   );
   const proposal = useMemo(() => {
-    if (!marketReady || !valuation.positions.length)
+    if (!marketReady || (positions.length > 0 && !valuation.positions.length))
       return { trade: null, result: null, error: null };
     try {
       const trade: Trade = {
         mode,
         cryptoId: selectedToken,
-        amountUsd: readUsd(amount, true),
+        amountUsd: readUsd(amount, false),
         ...(mode === 'replace'
           ? {
               sourcePositionId: valuation.positions.some((p) => p.positionId === sourceId)
@@ -116,6 +83,7 @@ export function useInvestmentWorkspace() {
           catalog.tokens,
           catalog.assets,
           compositions,
+          'reference',
         ),
         error: null,
       };
@@ -129,7 +97,7 @@ export function useInvestmentWorkspace() {
             : 'Enter a valid investment amount.',
       };
     }
-  }, [amount, selectedToken, mode, sourceId, marketReady, valuation, catalog]);
+  }, [amount, selectedToken, mode, sourceId, marketReady, valuation, catalog, positions.length]);
   const scenarioKey = JSON.stringify({
     positions,
     trade: proposal.trade,
@@ -163,10 +131,10 @@ export function useInvestmentWorkspace() {
     setMessage(feedback);
     invalidate();
   }
-  function reset(kind: 'starter' | 'etf' = 'starter') {
+  function reset() {
     if (!marketReady) return;
     const starter = resolveStarterPortfolio(catalog);
-    const next = kind === 'starter' ? starter?.positions : examplePositions;
+    const next = starter?.positions;
     if (
       !next?.length ||
       next.some(
@@ -178,14 +146,14 @@ export function useInvestmentWorkspace() {
     }
     commit(
       next.map((p) => ({ ...p })),
-      kind === 'starter' ? 'Starter portfolio' : 'ETF portfolio',
+      'Starter portfolio',
       'Portfolio reset.',
     );
     setSelectedToken(starter?.proposedCryptoId || 38093);
-    setAmount('2000');
+    setAmount('5000');
     setMode('add');
     setSourceId(next[0].positionId);
-    setAnalyzed(false);
+    setAnalyzed(true);
   }
   function edit(positionId: string, input: string) {
     try {
@@ -211,13 +179,18 @@ export function useInvestmentWorkspace() {
     const token = catalog.tokens.find((t) => t.cryptoId === cryptoId);
     if (!token) throw new Error('Choose an available token.');
     const value = readUsd(input, true);
+    const quote = token.marketPriceUsd;
+    if (!quote || quote <= 0)
+      throw new Error(
+        'A current individual token price is required. Choose another token or retry market data.',
+      );
     const next: PortfolioPosition = {
       positionId: crypto.randomUUID(),
       cryptoId,
       rwaId: token.rwaId,
-      valueUsd: inputMode === 'usd' ? value : 0,
-      inputMode,
-      ...(inputMode === 'quantity' ? { quantity: value } : {}),
+      valueUsd: 0,
+      inputMode: 'quantity',
+      quantity: inputMode === 'usd' ? value / quote : value,
     };
     const resolved = valuePositions([next], catalog);
     if (resolved.unresolved.length) throw new Error(resolved.unresolved[0].reason);
@@ -248,7 +221,7 @@ export function useInvestmentWorkspace() {
     reset,
     edit,
     add,
-    refresh: () => setRefresh((n) => n + 1),
+    refresh,
     remove: (id: string) =>
       commit(
         positions.filter((p) => p.positionId !== id),

@@ -1,2 +1,2 @@
-// Current production verification; older evidence files remain historical.
-import './verify-bright-frontend';
+// Current release verification. Historical reports remain under docs and evidence.
+import './verify-release';

@@ -12,6 +12,7 @@ export function buildEvidenceBundle(
   trade: Trade,
   catalog: Catalog,
   now = Date.now(),
+  exposureMode: 'reference' | 'look-through' = 'look-through',
 ) {
   const valuation = valuePositions(positions, catalog, now);
   if (!valuation.positions.some((p) => p.valueUsd > 0))
@@ -22,6 +23,7 @@ export function buildEvidenceBundle(
     catalog.tokens,
     catalog.assets,
     compositions,
+    exposureMode,
   );
   const snapshotId = createHash('sha256')
     .update(
@@ -30,7 +32,8 @@ export function buildEvidenceBundle(
         unresolved: valuation.unresolved.map((p) => p.position.cryptoId),
         trade,
         timestamp: catalog.responseTimestamp,
-        version: 'analyst-v1',
+        version: 'analyst-v2',
+        exposureMode,
       }),
     )
     .digest('hex')
@@ -97,9 +100,11 @@ export function buildEvidenceBundle(
     },
   });
   sourceIds.push('input-values');
-  const hasEtf = catalog.tokens.some(
-    (t) => relevantIds.has(t.cryptoId) && compositions.some((c) => c.rwaId === t.rwaId),
-  );
+  const hasEtf =
+    exposureMode === 'look-through' &&
+    catalog.tokens.some(
+      (t) => relevantIds.has(t.cryptoId) && compositions.some((c) => c.rwaId === t.rwaId),
+    );
   const etfSources = hasEtf ? ['etf-source'] : [];
   if (hasEtf)
     evidence.push({
@@ -345,6 +350,7 @@ export function buildEvidenceBundle(
     context: {
       snapshotId,
       objectiveScope: 'Hypothetical pre-trade RWA exposure only',
+      exposureMode,
       portfolio: portfolioInputs,
       proposedCryptoId: trade.cryptoId,
       proposedRwaId: catalog.tokens.find((t) => t.cryptoId === trade.cryptoId)!.rwaId,

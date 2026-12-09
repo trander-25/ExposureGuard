@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { validateAiReport } from '../../src/lib/ai/validate';
-test('analysis automatically requests insights; preview edits do not repeat the request', async ({
+test('one simulation automatically requests insights and editing invalidates them', async ({
   page,
 }) => {
   let count = 0;
@@ -9,23 +9,28 @@ test('analysis automatically requests insights; preview edits do not repeat the 
   });
   await page.goto('/');
   await expect(page.getByTestId('compare-trade')).toBeEnabled({ timeout: 40000 });
+  expect(count).toBe(0);
   await expect(page.getByRole('checkbox')).toHaveCount(0);
   await page.getByTestId('compare-trade').click();
   await expect.poll(() => count).toBe(1);
   await page.getByLabel('Investment amount (USD)').fill('1000');
-  await expect(page.getByTestId('asset-impact-value')).toContainText('36.4%');
-  await expect(page.locator('.result-state')).toHaveText('Live preview');
+  await expect(page.getByTestId('impact-underlying')).toContainText('27.3%');
   expect(count).toBe(1);
+  await expect(page.getByTestId('ai-summary')).toHaveCount(0);
 });
-test('@live automatic actual DeepSeek report validates', async ({ page }) => {
+test('@live actual DeepSeek report uses the same canonical reference calculations', async ({
+  page,
+}) => {
   await page.goto('/');
   await expect(page.getByTestId('compare-trade')).toBeEnabled({ timeout: 40000 });
-  const completed = page.waitForResponse((r) => r.url().endsWith('/api/analyst'), {
-    timeout: 65000,
-  });
+  const done = page.waitForResponse((r) => r.url().endsWith('/api/analyst'), { timeout: 65000 });
   await page.getByTestId('compare-trade').click();
-  const result = await (await completed).json();
+  const response = await done;
+  const result = await response.json();
+  expect(response.status()).toBe(200);
   expect(result.ai.state).toBe('generated');
   validateAiReport(result.ai.report, result);
+  expect(result.result.after.totalValueUsd).toBeCloseTo(15000);
+  expect(result.result.after.concentration.knownUnderlyingHhi).toBeCloseTo(0.44);
   await expect(page.getByTestId('ai-summary')).toBeVisible();
 });
