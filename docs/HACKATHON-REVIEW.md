@@ -61,9 +61,19 @@ The server accepts only the official CMC host and two approved endpoints. Authen
 | Startup recovery | Deliberately interrupted two browser connections, then continued to the real backend; desktop and 320px mobile recovered automatically |
 | Real direct CMC calls | Map HTTP 200 in 1,007ms, zero credits; quotes HTTP 200 in 766ms, one credit; actual timestamps/parameters/selected fields saved |
 | Source/build/history scan | Final pre-publication scan passed 462 artifacts and all 10 pre-release commits; four local HTML/API responses also passed |
-| New release CI/deployment | Verification is recorded below after publication; do not infer success from the earlier baseline |
+| Published release | Both services live on `df67024`; GitHub CI, all 26 public browser cases, the actual minute-refresh case and seven deployment checks passed |
 
 The connection-failure check is deliberate network fault injection, not an observed CMC outage. It fabricates no market response. Live checks consume the configured accounts' ordinary API usage; no paid plan or capacity upgrade was enabled.
+
+### Public release verification
+
+Application commit: [`df67024`](https://github.com/trander-25/ExposureGuard/commit/df67024306229fa0eb644e198b2bdb7768518a34). The [actual GitHub Actions run](https://github.com/trander-25/ExposureGuard/actions/runs/48349636942) completed successfully, including the previously failing evidence verifier and production build.
+
+Vercel deployment `dpl_DNmdLTUD7Rhr2DoSS5R2KXgbUhqW` reached READY; Render deployment `dep-dcco3mp42hec73espgsg` reached live on the same source commit. Render's deployed quote TTL was verified as 60 seconds. Both deployments were triggered automatically by the authorized main-branch push.
+
+The public regression suite passed **26/26 in 1.5 minutes**. The separate public minute-refresh case passed in about one minute, receiving a newer genuine CMC response while preserving stored quantities. The seven-check deployment verifier passed with actual CMC and DeepSeek, exact-origin allowed/denied preflights, secure session cookies, all public routes, mobile overflow and public credential-absence checks. [Executed public evidence](../evidence/deployment/public-verification.json) · [Updated desktop/mobile captures](screenshots/deployment/).
+
+These results verify the application commit above. A subsequent documentation/evidence-only commit records the findings without changing application behavior. A clean temporary installation was retained after automatic approval review blocked its optional deletion; it is outside the repository and contains no private environment files.
 
 ## Security review scope
 
@@ -90,7 +100,7 @@ These estimates apply the organizer's published 30/25/20/15/10 rubric, not an un
 | Does it work | 26/30 | Real-provider core, reproducible calculations and responsive checks; free-host startup and provider dependency remain | High: verify deployed release and record the working example |
 | Usefulness | 19/25 | Concrete shared-exposure decision; manual portfolio entry and no independent first-user study | Medium: user validation after submission |
 | Interesting API use | 16/20 | Canonical reference/issuer joins plus token valuation ground the simulator and AI; no complete fund constituents or broader risk model | Medium: show the actual identity relationship in the video |
-| Code/documentation | 12/15 | Typed validation, 151 tests, bounded requests, reproducible evidence and docs; process-local quotas and limited browser matrix | High: confirm the repaired GitHub CI run |
+| Code/documentation | 12/15 | Typed validation, 151 tests, passing GitHub CI, bounded requests, reproducible evidence and docs; process-local quotas and limited browser matrix | Medium: preserve CI and add shared quotas before scaling |
 | Presentation | 5/10 | Working app, screenshots, README and narration; public video/social/entry links still missing | Highest: finish required submission assets |
 | Total | **78/100** | Engineering estimate, not an official score or eligibility decision | Finish the entry before optional features |
 

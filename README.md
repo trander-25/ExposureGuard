@@ -211,7 +211,7 @@ $env:SECURITY_SCAN_URL='http://localhost:3001'
 npm run security:scan
 ```
 
-The suite includes 151 unit/integration tests, the A–E financial acceptance cases, snapshot validation, CORS and split-deployment configuration. Browser checks cover initialization, ordinary/gold/zero scenarios, edits, quantities, empty/malformed storage, Explorer, export, selected axe accessibility checks, mobile/short-height chooser, source freshness and all Methodology anchors. See the dated audit for the exact executed results rather than assuming a passing CI run.
+The suite includes 151 unit/integration tests, the A–E financial acceptance cases, snapshot validation, CORS and split-deployment configuration. All 26 ordinary browser cases passed locally and against production. Browser checks cover initialization, ordinary/gold/zero scenarios, edits, quantities, empty/malformed storage, Explorer, export, selected axe accessibility checks, mobile/short-height chooser, startup recovery, source freshness and all Methodology anchors. The separate real-provider minute-refresh case and GitHub CI also passed. See the dated audit for the exact executed results.
 
 Browser tests use an installed Google Chrome browser (`channel: 'chrome'`). Unit tests and a production build can run without provider credentials; live browser and API checks require a configured key. To capture a fresh, sanitized two-endpoint response record using about one quote credit, run `node scripts/capture-cmc-evidence.mjs`. Output: [submission API evidence](evidence/submission-api.json). [Judge reproduction instructions](docs/API_INTEGRATION.md#judge-verification).
 
