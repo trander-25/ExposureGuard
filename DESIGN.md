@@ -1,28 +1,27 @@
-# ExposureGuard AI design system
+# ExposureGuard design system
 
-Mode: Operate. Kind: software / financial exposure analysis.
+Mode: Operate. Light-only investment-impact calculator for international users. The new brief replaces the preceding dark presentation; it is recoverable at branch `backup/frontend-before-bright-rebuild` / commit `0cdcde1`.
 
-Current refinement: the main view is the compact two-column workspace, with no marketing hero or mandatory tutorial. src/app/design-system.css owns the rem-based typography, semantic spacing and control tokens. Body/inputs 1rem, labels/buttons/tables .9375rem, secondary .875rem, component titles 1.125rem, section titles 1.5rem, page title 2.125rem and the principal financial value 2.25rem. The original dark neutral/teal brand remains; no light-theme migration was necessary. Radix Popover + cmdk own searchable selection behavior. Advanced views and all evidence remain behind secondary disclosures.
+## Mechanism and first viewport
 
-The user's explicit financial research brief controls palette and experience. A compact top bar, typographic opening, two-column portfolio/trade work area and a wide comparison report support investment analysis. Avoid marketing templates and decorative market charts.
+A proposed token investment is compared against existing underlying assets and token issuers. One input workspace on the left and one answer workspace on the right keep that relationship visible. Changing a validated investment updates the adjacent preview; explicitly submitting controls AI. At 1280×720, the three-position starter, token selector, amount, Analyze impact, main finding and key metrics share the viewport. Desktop submissions do not scroll. Mobile stacks and moves to the result after explicit submission.
 
 ## Tokens
-- Background #0b1015; surfaces #111a21 and #16222c; border #2b3944.
-- Text #edf3f4; secondary #a7b6bf; teal #65d9c0; amber #f0bb70; error #ff9696.
-- IBM Plex Sans for interface; IBM Plex Mono for figures and identifiers, self hosted.
-- 8px spacing rhythm; 12px panel radius; 44px minimum interactive target.
-- Charts use labels and exact values in addition to color. Current exposure slate; proposed exposure teal; overlap warnings amber.
 
-## Signature
-Before/after horizontal exposure tracks, with direct and ETF contributions explained immediately underneath. Numbers use tabular alignment. One restrained entrance on the opening, plus bar transitions after analysis; reduced motion disables these.
+Canvas #F4F7FC, white surface, ink #14213D, secondary #475569, primary #2563EB, hover #1D4ED8, tint #EFF6FF, border #DFE6EF. Stable asset colors: NVIDIA blue, Tesla violet, Gold amber, Apple emerald, Microsoft cyan. Categories are identities, not performance judgments. Before slate #8494AC; After blue #2563EB.
 
-## Responsive and accessible behavior
-Equal outer edges at 1440, 1024, 768 and 390. Work columns stack below 1000px. Portfolio rows become labelled compact blocks on mobile. Native inputs/selects and semantic forms, focus rings, skip link, live result announcements, explicit loading/empty/error states. Evidence uses native details disclosures.
+Inter, self-hosted under SIL OFL. Central rem scale in src/app/globals.css: page 32px, section 20px, main value 36px, result 30px, body and inputs 16px, buttons/table 15px, secondary labels 14px. 12–13px only for metadata. Tabular numerical figures. No decorative animation or dark-mode toggle.
 
-## AI report extension
+Spacing follows 4/8px increments. Desktop page padding 32px, 24px column gap, 38/62 split, maximum width 1440px, 56px header. Inputs 48px and main action 46px. Shared Button defaults are at least 44px, including when Radix triggers change data-slot attributes. Rounded surfaces use 12px; controls 8px. Three holdings preview as rows, with all holdings in an accessible management dialog.
 
-Retain the same financial research palette and type system. The guided analyst follows the deterministic comparison, with explicit consent, optional read-only investigation and visible backend metric chips. Evidence and execution disclosures show actual records. The identity map uses accessible buttons for real token/reference/issuer links; unsupported chain metadata stays unknown.
+## Component foundation
 
-## Guided workflow
+Official shadcn registry source, Radix and cmdk: Button, Table, Input, Label, Tabs, Dialog, Sheet, Popover, Command, Skeleton, Alert, Tooltip and Chart. Imports are normalized to @/lib/utils. Source-owned adjustments enforce local sizing/type. No competing UI framework, commercial template or copied product identity. Licenses are in licenses/.
 
-English for international users. First use shows a subtle Starter portfolio, populated only from verified current CMC identities, with a proposed investment ready to analyze. Existing saved portfolios are preserved, including explicit empty portfolios. No tutorial or step navigator gates use. Contextual input help, a trade preview, reversible portfolio changes and plain-language result takeaways lead the experience. Counts/HHI, raw fields and processing details use native expandable sections. Help is replayable and never gates the task. The full guide opens separately to preserve the working comparison.
+Horizontal Recharts comparison composes the official shadcn horizontal/multiple bar patterns. Both series share a 0–100% domain, exact labels, names and an accessible exact-value table. No duplicate donut. Source details, calculations, relationships, category allocation and exports live in a sheet.
+
+## Interaction and accessibility
+
+Native validated amount fields, explicit labels, grouped searchable assets, keyboard tabs, Escape dismissal, focus restoration to the actual management trigger, real pending/unavailable states and normal page scrolling. Returning an old input value cannot revive old authorization. Browser cancellation prevents stale reports from replacing current previews. A separate reserved insights area keeps loading away from deterministic figures. Default insights display whole validated statements with a four-sentence budget; full findings and qualifications stay in the details sheet.
+
+Research and actual browser verification: docs/frontend-redesign.md. This is not a claim of a user study or complete WCAG certification.

@@ -1,140 +1,132 @@
 'use client';
-import { useId, useMemo, useState } from 'react';
-import * as Popover from '@radix-ui/react-popover';
-import { Command } from 'cmdk';
-import { Check, ChevronsUpDown, Search } from 'lucide-react';
+import { useId, useState } from 'react';
+import { Check, ChevronsUpDown } from 'lucide-react';
+import { Popover, PopoverContent, PopoverTrigger } from './popover';
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from './command';
+import { Button } from './button';
+import { Label } from './label';
 import type { Catalog } from '@/lib/exposure/types';
+import { assetName } from '@/components/investment/asset-identity';
 
-interface Props {
+export function TokenPicker({
+  catalog,
+  value,
+  onChange,
+  label,
+}: {
   catalog: Catalog;
   value: number;
   onChange: (id: number) => void;
   label: string;
-}
-// Radix Popover + cmdk composition follows the shadcn Command/Popover approach.
-// Primitives own focus, keyboard navigation, dismissal and listbox behavior.
-export function TokenPicker({ catalog, value, onChange, label }: Props) {
-  const id = useId();
+}) {
   const [open, setOpen] = useState(false);
-  const [query, setQuery] = useState('');
-  const [unreviewed, setUnreviewed] = useState(false);
-  const selected = catalog.tokens.find((t) => t.cryptoId === value);
-  const selectedAsset = catalog.assets.find((a) => a.rwaId === selected?.rwaId);
-  const rows = useMemo(
-    () => catalog.tokens.filter((t) => unreviewed || t.exposureSupportStatus !== 'unsupported'),
-    [catalog.tokens, unreviewed],
-  );
+  const [all, setAll] = useState(false);
+  const id = useId();
+  const token = catalog.tokens.find((t) => t.cryptoId === value);
+  const asset = catalog.assets.find((a) => a.rwaId === token?.rwaId);
+  const rows = catalog.tokens.filter((t) => all || t.exposureSupportStatus !== 'unsupported');
   return (
     <div className="token-picker">
-      <label id={`${id}-label`} htmlFor={id}>
+      <Label htmlFor={id} id={`${id}-label`}>
         {label}
-      </label>
-      <Popover.Root
-        open={open}
-        onOpenChange={(next) => {
-          setOpen(next);
-          if (!next) setQuery('');
-        }}
-      >
-        <Popover.Trigger asChild>
-          <button
+      </Label>
+      <Popover open={open} onOpenChange={setOpen}>
+        <PopoverTrigger asChild>
+          <Button
             id={id}
-            type="button"
-            className="token-combobox"
+            variant="outline"
             role="combobox"
             aria-expanded={open}
-            aria-controls={`${id}-popover`}
+            aria-controls={`${id}-options`}
             aria-haspopup="dialog"
             aria-labelledby={`${id}-label`}
-            disabled={!catalog.tokens.length}
+            disabled={!rows.length}
+            className="token-combobox"
           >
             <span>
-              {selected ? (
+              {token ? (
                 <>
-                  <strong>{selected.symbol}</strong>
+                  <strong>{asset ? assetName(asset.symbol, asset.name) : token.name}</strong>
                   <small>
-                    {selectedAsset?.name} · {selected.issuerName || 'Unknown issuer'}
+                    {token.symbol} · {token.issuerName?.replace(/ Assets$/, '') || 'Unknown issuer'}
                   </small>
                 </>
               ) : (
-                'Choose a token'
-              )}{' '}
+                'Choose an asset or token'
+              )}
             </span>
-            <ChevronsUpDown size={18} />
-          </button>
-        </Popover.Trigger>
-        <Popover.Portal>
-          <Popover.Content
-            id={`${id}-popover`}
-            aria-label={`${label} selection`}
-            className="token-popover"
-            align="start"
-            sideOffset={6}
-            collisionPadding={16}
-          >
-            <Command label={`Choose ${label.toLowerCase()}`} loop>
-              <div className="token-search">
-                <Search size={18} />
-                <Command.Input
-                  aria-label="Search underlying asset or token"
-                  placeholder="Search token, asset or issuer…"
-                  value={query}
-                  onValueChange={setQuery}
-                  maxLength={80}
-                />
-              </div>
-              <Command.List className="token-results" aria-label="Matching tokens">
-                <Command.Empty>
-                  No matches. Try NVIDIA, Tesla, Apple, Microsoft, SPY or gold.
-                </Command.Empty>
-                <Command.Group heading={unreviewed ? 'CMC instruments' : 'Reviewed tokens'}>
-                  {rows.map((token) => {
-                    const asset = catalog.assets.find((a) => a.rwaId === token.rwaId);
-                    return (
-                      <Command.Item
-                        key={token.cryptoId}
-                        value={`${token.symbol} ${token.name} ${asset?.name} ${asset?.symbol} ${token.issuerName} ${token.cryptoId}`}
-                        onSelect={() => {
-                          onChange(token.cryptoId);
-                          setOpen(false);
-                          setQuery('');
-                        }}
-                      >
-                        <Check
-                          size={17}
-                          aria-hidden="true"
-                          style={{ opacity: value === token.cryptoId ? 1 : 0 }}
-                        />
-                        <span>
-                          <strong>{token.symbol}</strong>
-                          <small>
-                            {asset?.name} · {token.issuerName || 'Unknown issuer'}
-                          </small>
-                          {token.exposureSupportStatus === 'unsupported' && (
-                            <small>Unreviewed exposure</small>
-                          )}
-                        </span>
-                      </Command.Item>
-                    );
-                  })}
-                </Command.Group>
-              </Command.List>
-              <details className="token-options">
-                <summary>More instruments</summary>
-                <label className="checkbox-label">
-                  <input
-                    type="checkbox"
-                    checked={unreviewed}
-                    onChange={(e) => setUnreviewed(e.target.checked)}
-                  />
-                  Include unreviewed instruments
-                </label>
-                <p>These are real CMC instruments whose underlying exposure remains unresolved.</p>
-              </details>
-            </Command>
-          </Popover.Content>
-        </Popover.Portal>
-      </Popover.Root>
+            <ChevronsUpDown aria-hidden="true" size={16} />
+          </Button>
+        </PopoverTrigger>
+        <PopoverContent
+          id={`${id}-options`}
+          className="asset-popover p-0"
+          align="start"
+          collisionPadding={12}
+          aria-label={`${label} selection`}
+        >
+          <Command loop>
+            <CommandInput
+              placeholder="Search token, asset or issuer…"
+              aria-label="Search asset or token"
+              maxLength={80}
+            />
+            <CommandList aria-label="Matching tokens">
+              <CommandEmpty>
+                No matches. Try NVIDIA, Tesla, Apple, Microsoft, SPY or gold.
+              </CommandEmpty>
+              {catalog.assets
+                .filter((a) => rows.some((t) => t.rwaId === a.rwaId))
+                .map((a) => (
+                  <CommandGroup key={a.rwaId} heading={assetName(a.symbol, a.name)}>
+                    {rows
+                      .filter((t) => t.rwaId === a.rwaId)
+                      .map((t) => (
+                        <CommandItem
+                          key={t.cryptoId}
+                          value={`${t.symbol} ${t.name} ${a.name} ${assetName(a.symbol, a.name)} ${t.issuerName}`}
+                          onSelect={() => {
+                            onChange(t.cryptoId);
+                            setOpen(false);
+                          }}
+                        >
+                          <span className="token-option">
+                            <strong>{t.symbol}</strong>
+                            <small>
+                              {t.issuerName || 'Unknown issuer'}
+                              {t.exposureSupportStatus === 'unsupported'
+                                ? ' · Unresolved exposure'
+                                : ''}
+                            </small>
+                          </span>
+                          <Check
+                            className="ml-auto"
+                            size={16}
+                            aria-hidden="true"
+                            style={{ opacity: t.cryptoId === value ? 1 : 0 }}
+                          />
+                        </CommandItem>
+                      ))}
+                  </CommandGroup>
+                ))}
+            </CommandList>
+            <details className="other-instruments">
+              <summary>More instruments</summary>
+              <label>
+                <input type="checkbox" checked={all} onChange={(e) => setAll(e.target.checked)} />{' '}
+                Include instruments with unresolved exposure
+              </label>
+            </details>
+          </Command>
+        </PopoverContent>
+      </Popover>
     </div>
   );
 }

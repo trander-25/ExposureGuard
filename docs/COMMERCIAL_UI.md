@@ -1,5 +1,7 @@
 # Focused fintech workspace
 
+Historical presentation stage. The replacement light frontend and current verification are documented in [Frontend redesign](frontend-redesign.md).
+
 This records the preceding commercial refinement. The final first-visit behavior, public copy and updated verification are documented in [Final product polish](FINAL_PRODUCT_POLISH.md).
 
 The primary experience is one workspace: existing holdings on the left, proposed transaction on the right, results below. The oversized introductory hero and always-visible tutorial were removed. The header contains Workspace and Data Sources; help remains secondary. No registration or wallet connection is required.

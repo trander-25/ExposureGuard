@@ -40,9 +40,9 @@ export default function Guide() {
         </li>
       </ul>
       <p>
-        Repeat for each holding. Your entries are saved in this browser. Use <strong>Undo</strong>{' '}
-        after adding, editing, removing, clearing or resetting the portfolio to restore the previous
-        holdings.
+        Repeat for each holding. Your entries are saved in this browser. Use <strong>Edit</strong>{' '}
+        to manage existing positions. Use <strong>Undo</strong> after adding, editing, removing,
+        clearing or resetting the portfolio to restore the previous holdings.
       </p>
       <h2>Your next investment</h2>
       <ul>
@@ -57,8 +57,8 @@ export default function Guide() {
         </li>
       </ul>
       <p>
-        Read the preview, then choose <strong>Analyze investment</strong>. Nothing is bought or
-        sold. Fees, tax and slippage are not included.
+        Read the preview, then choose <strong>Analyze impact</strong>. Nothing is bought or sold.
+        Fees, tax and slippage are not included.
       </p>
       <h2>Reading the analysis</h2>
       <p>
@@ -75,14 +75,14 @@ export default function Guide() {
       <p>
         Coverage tells you how much underlying exposure the app can explain. Missing mappings and
         undisclosed ETF holdings stay unresolved. Advanced counts and concentration measures are
-        available in the expandable sections.
+        available in Data sources → Calculations.
       </p>
       <h2>Investment insights</h2>
       <p>
         Before analyzing, select <strong>Include investment insights</strong> and review the
-        disclosure. Choosing <strong>Analyze investment</strong> then sends this hypothetical
-        portfolio and comparison to DeepSeek. The calculated results appear immediately while AI is
-        pending. No wallet is connected.
+        disclosure. Choosing <strong>Analyze impact</strong> then sends this hypothetical portfolio
+        and comparison to DeepSeek. The calculated results appear immediately while AI is pending.
+        No wallet is connected.
       </p>
       <p>
         You can also choose <strong>Generate insights</strong> from the results. The default
@@ -92,13 +92,15 @@ export default function Guide() {
       </p>
       <p>
         The explanation discusses trade-offs and uncertainties. Its figures come from the calculated
-        exposure analysis. Choose <strong>View sources</strong> to follow a finding to its sources.
-        A source reference does not guarantee every AI interpretation is correct.
+        exposure analysis. Choose <strong>View sources &amp; insight details</strong> to follow a
+        finding to its sources. A source reference does not guarantee every AI interpretation is
+        correct.
       </p>
       <p>
         AI is optional. If an explanation is unavailable, the verified comparison remains usable.
-        Editing a trade does not make another AI request; update the comparison and explicitly ask
-        again.
+        Editing an investment updates the calculated preview immediately and removes previous
+        insights. Select Analyze impact to request new insights; edits never make an automatic AI
+        request.
       </p>
       <h2>Common questions</h2>
       <details>
@@ -144,9 +146,9 @@ export default function Guide() {
       <details>
         <summary>Can I save the result?</summary>
         <p>
-          Choose <strong>Download report</strong> to save the comparison as a JSON file, including
-          calculation results, assumptions and source provenance. This is a report download; there
-          is no portfolio import feature.
+          In <strong>Data sources → Calculations</strong>, choose <strong>Download report</strong>{' '}
+          to save the comparison as a JSON file, including calculation results, assumptions and
+          source provenance. This is a report download; there is no portfolio import feature.
         </p>
       </details>
       <p className="disclaimer">

@@ -1,13 +1,11 @@
 # ExposureGuard AI implementation status
 
 ## Current phase
-Local AI upgrade and production verification complete. External publication remains outstanding.
+Bright replacement frontend implemented and verified locally. Public deployment remains outstanding.
 
-Final product refinement: automatic CMC-verified Starter portfolio on first visit, preserved saved portfolios (including empty), Analyze investment, concise Investment insights, secondary Data sources and no public development/hackathon language. **12 product UX + 12 commercial UI + 15 real-system checks pass** against production with real providers. See docs/FINAL_PRODUCT_POLISH.md. Financial calculations and evidence validation were preserved; analyst prompt/repair instructions now enforce a more concise report after an observed provider schema rejection.
+Current implementation: shadcn/Radix components, Inter, a light-only split calculator, grouped familiar-asset selection, adjacent live preview/results, compact grounded insights and sources/management sheets. **30 real-provider frontend checks and 14 actual-data E2E checks pass**. See docs/frontend-redesign.md. Server routes, CMC/DeepSeek clients, calculations, evidence validation and portfolio storage are unchanged. The old presentation is recoverable at backup/frontend-before-bright-rebuild / 0cdcde1.
 
-Latest audit: **15 real-system checks passed** with actual CMC/DeepSeek requests and production browsers; no response mocking or request interception. Automatic demo fallback was removed from both frontend and analyst API. See docs/REAL_DATA_VERIFICATION.md and evidence/real-system-verification.json. Historical automated counts below describe the prior AI upgrade, not this live audit.
-
-Earlier product UX update: English guided workflow, contextual forms, reversible portfolio changes, plain-language takeaways, expandable advanced details and /guide implemented. **Eight actual-provider UX checks pass**, followed by another successful full fifteen-check real-system run. See docs/PRODUCT_UX.md and evidence/product-usability-verification.json.
+Earlier phase counts below are historical. Current browser verification does not use provider mocks or request interception.
 
 ## Completed
 - Upgrade baseline: existing 64 tests passed before changes; prior production build was verified.

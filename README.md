@@ -4,17 +4,19 @@
 
 A portfolio-aware RWA pre-trade research application. CoinMarketCap establishes token → underlying → issuer relationships. A deterministic engine calculates exposure; DeepSeek Flash investigates and explains the actual scenario with traceable evidence. No wallet, account login or trade execution.
 
-![ExposureGuard focused analysis workspace](docs/screenshots/final-starter-1440.png)
+![ExposureGuard focused analysis workspace](docs/screenshots/bright-result-1440.png)
 
 ## Start a comparison
 
-On the first visit, current CMC data verifies the editable **Starter portfolio**: $3,000 NVIDIA xStock, $2,000 Tesla xStock and $5,000 PAX Gold. The proposed investment is already NVDAon for $2,000. Select **Analyze investment** to see its effect. Existing saved portfolios, including deliberately cleared empty portfolios, are never initialized again.
+On the first visit, current CMC data verifies the editable **Starter portfolio**: $3,000 NVIDIA xStock, $2,000 Tesla xStock and $5,000 PAX Gold. The proposed investment is already NVDAon for $2,000. Select **Analyze impact** to see its effect. Existing saved portfolios, including deliberately cleared empty portfolios, are never initialized again.
 
-Use **Add holding**, edit values, remove positions, clear or **Reset portfolio**. Changes are saved in this browser; **Undo** restores the previous holdings and portfolio name. Starter positions are hypothetical inputs, not verified personal investments or imported wallet balances.
+Use **Add holding** or **Edit** to manage positions, clear or **Reset portfolio** in the management dialog. Changes are saved in this browser; **Undo** restores the previous holdings and portfolio name. Starter positions are hypothetical inputs, not verified personal investments or imported wallet balances.
 
-AI is optional: select **Include investment insights** before **Analyze investment**, or consent and choose **Generate insights** from the results. Calculations appear immediately while DeepSeek works. The concise explanation covers what changes, why it matters and what remains unknown. Edits and reloads never silently make a paid AI request.
+AI is optional: select **Include investment insights** before **Analyze impact**, or consent and choose **Generate insights** from the results. Calculations appear immediately while DeepSeek works. The concise explanation covers what changes, why it matters and what remains unknown. Edits and reloads never silently make a paid AI request.
 
-Graphs, concentration, calculation formulas and provider fields remain under **View details** or **Data sources**. **Help** opens the English guide separately. [Final product refinement](docs/FINAL_PRODUCT_POLISH.md) records the actual browser review and verification. The latest production checks comprise 12 product UX, 12 commercial UI and 15 real-system checks with actual providers.
+Inputs and results share a bright split workspace. Changing inputs updates the deterministic preview immediately; previous insights are removed until explicitly requested again. **By asset** and **By issuer** switch the same comparison chart. **Data sources** opens a sheet with formulas, identities, allocation, relationships and export. **Help** remains separate.
+
+The complete replacement frontend uses official shadcn/ui registry source, Radix, Recharts, Inter and Lucide. [Redesign research and verification](docs/frontend-redesign.md) records the sources, actual browser results, before/after screenshots and limits. The previous dark version remains recoverable at `backup/frontend-before-bright-rebuild` / `0cdcde1`.
 
 ## A focused problem
 
@@ -77,7 +79,7 @@ Open http://localhost:3000. Missing AI credentials produce an honest unavailable
 
 ## Architecture and actual APIs
 
-Next.js App Router, React, strict TypeScript, Tailwind CSS, Recharts, Zod and Lucide; self-hosted IBM Plex. Existing server routes are retained; no second backend or database is introduced.
+Next.js App Router, React, strict TypeScript, Tailwind CSS, shadcn/ui/Radix, Recharts, Zod and Lucide; self-hosted Inter. Existing server routes are retained; no second backend or database is introduced.
 
 ```
 CMC server client → validated normalized identities → deterministic valuations/snapshots
@@ -108,9 +110,9 @@ npm run verify:evidence
 npm run security:scan
 ```
 
-Ordinary tests use deterministic fixtures, not paid provider calls. Browser tests use installed Chrome. `npm run test:e2e:live` explicitly tests the real CMC-backed server. `npm run deepseek:smoke` and `npm run ai:smoke` explicitly consume provider requests; the latter requires the local server. Append `-- --investigate` for optional tool investigation. See [verification](docs/VERIFICATION.md) and [current status](IMPLEMENTATION_STATUS.md) for actual results.
+The current browser E2E suite uses the actual CMC-backed app and installed Chrome. The `@live` AI test is separate because it consumes provider requests. Isolated engine/transport unit fixtures remain under tests; they are not used by the application or presented as real-provider proof.
 
-For the complete **real-provider production verification**, start the production app on port 3001 and run `npm run verify:live`. It uses no request interception, response fixtures or provider mocks. It independently contacts CMC, runs actual desktop/mobile browser workflows and DeepSeek reports, and starts isolated production servers with genuinely missing credentials to check failure handling. It consumes real provider requests. The latest run passed all **15 checks**; see [real-data verification](docs/REAL_DATA_VERIFICATION.md).
+For complete production verification, start the built app on port 3001 and run `npm run verify:frontend`. It independently contacts CMC, tests the six viewport layouts, runs real DeepSeek scenarios and starts genuine missing-credential production servers. The latest run passed **30 checks**, alongside **14 actual-data E2E checks**. `verify:live` and `verify:commercial` run the same full verifier; `verify:ux` runs the 24-check path without generating AI. See [research and current verification](docs/frontend-redesign.md). Full checks consume real provider requests.
 
 ## Methodology and limits
 

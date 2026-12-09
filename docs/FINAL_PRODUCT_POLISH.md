@@ -1,5 +1,7 @@
 # Final product polish
 
+Historical presentation stage. The replacement light frontend and current verification are documented in [Frontend redesign](frontend-redesign.md).
+
 Implemented and reviewed locally on 2026-12-09. The product opens directly into one English workspace, with the portfolio and proposed investment above the results. Public pages contain no hackathon, prototype, development-phase or judge instructions. Submission material remains in repository documentation.
 
 ## First visit and saved portfolios

@@ -40,7 +40,7 @@ The original ETF example also remains available. Its SPY look-through is deliber
 
 ## Recording assets
 
-The existing recording predates the compact commercial workspace. Current screenshots are in docs/screenshots/final-*.png and commercial-ai-*.png; the capture script has been updated for the new components and disclosure controls. Run it again when preparing a new video upload.
+The existing recording predates the bright split workspace. Current screenshots are in docs/screenshots/bright-*.png; the capture script has been updated for the new components and disclosure controls. Run it again when preparing a new video upload.
 
 The production AI walkthrough is docs/demo-recording/exposureguard-ai-walkthrough.mp4 (129.72 seconds, also saved as WebM). It shows an actual CMC/DeepSeek browser workflow without provider mocks. The original deterministic walkthrough remains in docs/demo-recording/exposure-guard-walkthrough.* (143.8 seconds). The AI capture script is scripts/capture-ai-demo.mjs; run with --record for paced recording, otherwise it captures screenshots and live evidence quickly. Recordings are local and ignored by Git; no video URL is fabricated. The scripts produce silent video; add/review narration using this script before publishing.
 

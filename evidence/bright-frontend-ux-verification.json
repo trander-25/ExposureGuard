@@ -1,0 +1,319 @@
+{
+  "verifiedAt": "2026-12-09T13:19:50.683Z",
+  "base": "http://localhost:3001",
+  "mode": "Actual production browser and real CMC/DeepSeek. No route fulfillment, provider mocks, response replay or invented quotes.",
+  "noAi": true,
+  "checks": [
+    {
+      "name": "Production real-only backend and current CMC data",
+      "detail": {
+        "state": "cached",
+        "retrievedAt": "2026-12-09T13:17:03.239Z"
+      }
+    },
+    {
+      "name": "Ten reviewed token, asset and issuer mappings match an independent actual CMC request",
+      "detail": true
+    },
+    {
+      "name": "First visit initializes the real-verified starter; familiar assets lead; dark OS preference still gets light mode",
+      "detail": true
+    },
+    {
+      "name": "Centralized readable Inter typography measured in the actual browser",
+      "detail": {
+        "body": "16px",
+        "heading": "32px",
+        "value": "36px",
+        "input": "16px",
+        "button": "15px",
+        "font": "Inter, sans-serif"
+      }
+    },
+    {
+      "name": "Six viewports: default controls and result share the desktop fold, no desktop auto-scroll, normal mobile reflow",
+      "detail": [
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "boxes": {
+            "h1": {
+              "x": 32,
+              "y": 72,
+              "width": 381.046875,
+              "height": 40
+            },
+            "[data-testid=\"portfolio-total\"]": {
+              "x": 53,
+              "y": 203,
+              "width": 136.9375,
+              "height": 45
+            },
+            "[data-testid=\"holding-row\"]:last-child": {
+              "x": 53,
+              "y": 391.59375,
+              "width": 471.75,
+              "height": 58.546875
+            },
+            ".investment-fields .token-combobox": {
+              "x": 53,
+              "y": 532.734375,
+              "width": 259.84375,
+              "height": 48
+            },
+            "#trade-amount": {
+              "x": 324.84375,
+              "y": 532.734375,
+              "width": 199.90625,
+              "height": 48
+            },
+            "[data-testid=\"compare-trade\"]": {
+              "x": 53,
+              "y": 621.734375,
+              "width": 471.75,
+              "height": 46
+            },
+            "finding": {
+              "x": 642.75,
+              "y": 238,
+              "width": 686.375,
+              "height": 32.390625
+            },
+            "metrics": {
+              "x": 594.75,
+              "y": 324.390625,
+              "width": 788.25,
+              "height": 131
+            }
+          },
+          "overflow": false
+        },
+        {
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          },
+          "boxes": {
+            "h1": {
+              "x": 32,
+              "y": 72,
+              "width": 381.046875,
+              "height": 40
+            },
+            "[data-testid=\"portfolio-total\"]": {
+              "x": 53,
+              "y": 203,
+              "width": 136.9375,
+              "height": 45
+            },
+            "[data-testid=\"holding-row\"]:last-child": {
+              "x": 53,
+              "y": 391.59375,
+              "width": 443.625,
+              "height": 58.546875
+            },
+            ".investment-fields .token-combobox": {
+              "x": 53,
+              "y": 532.734375,
+              "width": 243.953125,
+              "height": 48
+            },
+            "#trade-amount": {
+              "x": 308.953125,
+              "y": 532.734375,
+              "width": 187.65625,
+              "height": 48
+            },
+            "[data-testid=\"compare-trade\"]": {
+              "x": 53,
+              "y": 621.734375,
+              "width": 443.625,
+              "height": 46
+            },
+            "finding": {
+              "x": 614.625,
+              "y": 238,
+              "width": 686.375,
+              "height": 32.390625
+            },
+            "metrics": {
+              "x": 566.625,
+              "y": 324.390625,
+              "width": 742.375,
+              "height": 131
+            }
+          },
+          "overflow": false
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "boxes": {
+            "h1": {
+              "x": 32,
+              "y": 72,
+              "width": 381.046875,
+              "height": 40
+            },
+            "[data-testid=\"portfolio-total\"]": {
+              "x": 53,
+              "y": 203,
+              "width": 136.9375,
+              "height": 45
+            },
+            "[data-testid=\"holding-row\"]:last-child": {
+              "x": 53,
+              "y": 391.59375,
+              "width": 410.953125,
+              "height": 58.546875
+            },
+            ".investment-fields .token-combobox": {
+              "x": 53,
+              "y": 532.734375,
+              "width": 225.484375,
+              "height": 48
+            },
+            "#trade-amount": {
+              "x": 290.484375,
+              "y": 532.734375,
+              "width": 173.46875,
+              "height": 48
+            },
+            "[data-testid=\"compare-trade\"]": {
+              "x": 53,
+              "y": 621.734375,
+              "width": 410.953125,
+              "height": 46
+            },
+            "finding": {
+              "x": 581.953125,
+              "y": 238,
+              "width": 641.046875,
+              "height": 32.390625
+            },
+            "metrics": {
+              "x": 533.953125,
+              "y": 324.390625,
+              "width": 689.046875,
+              "height": 131
+            }
+          },
+          "overflow": false
+        },
+        {
+          "viewport": {
+            "width": 768,
+            "height": 1024
+          },
+          "boxes": {},
+          "overflow": false
+        },
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "boxes": {},
+          "overflow": false
+        },
+        {
+          "viewport": {
+            "width": 320,
+            "height": 844
+          },
+          "boxes": {},
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "name": "Desktop and mobile axe WCAG 2/2.1/2.2 checks pass on actual current comparison",
+      "detail": true
+    },
+    {
+      "name": "Accessible asset/issuer tabs, keyboard navigation, exact-value table and consistent percentage charts",
+      "detail": true
+    },
+    {
+      "name": "Grouped asset/token/issuer search, keyboard selection, no-results recovery and focus restoration without CMC calls per search",
+      "detail": true
+    },
+    {
+      "name": "Validated deterministic preview updates immediately on edits without submission, stale insights or AI requests",
+      "detail": true
+    },
+    {
+      "name": "Edit dialog, focus restoration, actual saved portfolio persistence and no automatic reinitialization",
+      "detail": true
+    },
+    {
+      "name": "Deliberately empty saved portfolio remains empty after refresh",
+      "detail": true
+    },
+    {
+      "name": "Manual quantity holding uses its actual individual CMC quote and survives refresh",
+      "detail": {
+        "price": 3755.468922766703,
+        "timestamp": "2026-12-09T13:16:11.473Z"
+      }
+    },
+    {
+      "name": "Add, reset and removal are reversible with portfolio name preserved",
+      "detail": true
+    },
+    {
+      "name": "Older storage and malformed saved content are protected until an explicit user reset",
+      "detail": true
+    },
+    {
+      "name": "Professional sources sheet preserves relationships, category allocation, concentration, actual source IDs and exported provenance",
+      "detail": true
+    },
+    {
+      "name": "Replacement uses the original financial engine and preserves same-asset allocation",
+      "detail": true
+    },
+    {
+      "name": "Partial dated SPY look-through remains explicit rather than inventing missing exposure",
+      "detail": true
+    },
+    {
+      "name": "Preferred-wrapper fallback uses only available same-underlying tokens from actual CMC",
+      "detail": true
+    },
+    {
+      "name": "Many holdings use a three-row preview and working full management dialog while the main action remains visible",
+      "detail": true
+    },
+    {
+      "name": "200% zoom-equivalent reflow retains controls and readable results",
+      "detail": {
+        "physical": "1280x720",
+        "css": "640x360",
+        "density": 2,
+        "method": "Reflow equivalent, not manual browser toolbar zoom"
+      }
+    },
+    {
+      "name": "Working English help and methodology stay secondary and contain no development/pitch language",
+      "detail": true
+    },
+    {
+      "name": "All ordinary actions above made zero AI requests",
+      "detail": true
+    },
+    {
+      "name": "Genuinely missing CMC key: real production server blocks analysis with 503 and never writes a fake starter or empty portfolio",
+      "detail": true
+    },
+    {
+      "name": "No uncaught runtime errors",
+      "detail": true
+    }
+  ],
+  "errors": []
+}

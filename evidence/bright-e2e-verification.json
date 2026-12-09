@@ -1,0 +1,15 @@
+{
+  "verifiedAt": "2026-12-09T13:30:30.589329+00:00",
+  "command": "PLAYWRIGHT_BASE_URL=http://localhost:3001 npm run test:e2e",
+  "observedResult": "14 passed (19.2s)",
+  "projects": [
+    "desktop",
+    "mobile"
+  ],
+  "providerMocks": false,
+  "aiRequests": 0,
+  "lastRun": {
+    "status": "passed",
+    "failedTests": []
+  }
+}

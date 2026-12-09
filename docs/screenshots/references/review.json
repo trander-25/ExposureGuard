@@ -1,0 +1,98 @@
+[
+  {
+    "id": "untitled",
+    "url": "https://www.untitledui.com/react/application-ui",
+    "status": 200,
+    "title": "React application UI components and example pages | Untitled UI",
+    "headings": [
+      "Untitled UI React application UI components",
+      "Application UI components",
+      "Application UI examples",
+      "Shared page examples"
+    ],
+    "iframes": 0
+  },
+  {
+    "id": "shadcn-blocks",
+    "url": "https://ui.shadcn.com/blocks",
+    "status": 200,
+    "title": "Building Blocks for the Web - shadcn/ui",
+    "headings": [
+      "Building Blocks for the Web"
+    ],
+    "iframes": 5
+  },
+  {
+    "id": "shadcn-charts",
+    "url": "https://ui.shadcn.com/charts/bar",
+    "status": 200,
+    "title": "Bar Charts",
+    "headings": [
+      "Beautiful Charts & Graphs",
+      "Bar Charts"
+    ],
+    "iframes": 10
+  },
+  {
+    "id": "tremor-bars",
+    "url": "https://www.tremor.so/docs/visualizations/bar-chart",
+    "status": 200,
+    "title": "Bar Chart - Tremor",
+    "headings": [
+      "Bar Chart",
+      "Installation",
+      "Example with Axis Labels",
+      "Example with different types",
+      "Example with vertical layout",
+      "Example with onValueChange",
+      "Example with startEndOnly, custom yAxisWidth, no legend, and no tooltip",
+      "Example with grouped data",
+      "Special Example with conditional RenderShape color",
+      "Example with tooltipCallback",
+      "Example with customTooltip",
+      "API Reference: BarChart"
+    ],
+    "iframes": 0
+  },
+  {
+    "id": "tremor-barlist",
+    "url": "https://www.tremor.so/docs/visualizations/barlist",
+    "status": 200,
+    "title": "BarList - Tremor",
+    "headings": [
+      "BarList",
+      "Installation",
+      "Example",
+      "Example with sortOrder",
+      "Example with href and valueFormatter",
+      "Example with onValueChange",
+      "Example with onValueChange and href",
+      "API Reference: BarList"
+    ],
+    "iframes": 0
+  },
+  {
+    "id": "portfolio",
+    "url": "https://portfoliocharts.com/user-guide/instructions/",
+    "status": 200,
+    "title": "Instructions – Portfolio Charts",
+    "headings": [
+      "Instructions",
+      "Table of Contents",
+      "Where to Start",
+      "No Tickers Required",
+      "The Asset Allocation Grid",
+      "Chart Settings & Interactivity",
+      "Portfolio & Chart Presets",
+      "Saving & Sharing",
+      "Advanced Features for Members",
+      "Interpreting the Charts"
+    ],
+    "iframes": 0
+  },
+  {
+    "id": "ibkr",
+    "url": "https://www.interactivebrokers.com/en/trading/risk-navigator.php",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at https://www.interactivebrokers.com/en/trading/risk-navigator.php\nCall log:\n\u001b[2m  - navigating to \"https://www.interactivebrokers.com/en/trading/risk-navigator.php\", waiting until \"domcontentloaded\"\u001b[22m\n"
+  }
+]
