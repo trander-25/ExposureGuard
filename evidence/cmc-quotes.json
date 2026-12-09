@@ -1,0 +1,181 @@
+{
+  "method": "GET",
+  "endpoint": "/v5/real-world-assets/quotes/latest",
+  "params": {
+    "rwa_id": "1,2,3,7,86",
+    "convert": "USD"
+  },
+  "httpStatus": 200,
+  "retrievedAt": "2026-12-09T09:18:18.709Z",
+  "status": {
+    "timestamp": "2026-12-09T09:18:19.017Z",
+    "error_code": "0",
+    "elapsed": 9,
+    "credit_count": 1
+  },
+  "data": {
+    "rwa_assets": [
+      {
+        "rwa_id": 1,
+        "name": "Gold",
+        "symbol": "GOLD",
+        "slug": "gold",
+        "asset_type": "commodity",
+        "last_updated": "2026-12-09T09:18:11.570Z",
+        "tokens": [
+          {
+            "crypto_id": 4705,
+            "symbol": "PAXG",
+            "name": "PAX Gold",
+            "issuer_id": "68904c24abae9b5b9fb35815",
+            "issuer_name": "Paxos",
+            "price": 3756.458511975516,
+            "market_cap": 1658986700.9214768,
+            "volume_24h": 103681029.6493608
+          }
+        ]
+      },
+      {
+        "rwa_id": 2,
+        "name": "Nvidia Corp",
+        "symbol": "NVDA",
+        "slug": "nvidia",
+        "asset_type": "stock",
+        "last_updated": "2026-12-09T09:18:11.575Z",
+        "tokens": [
+          {
+            "crypto_id": 36992,
+            "symbol": "NVDAX",
+            "name": "NVIDIA tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 129.5000934196144,
+            "market_cap": 122041044.0732727,
+            "volume_24h": 36771436.85971301
+          },
+          {
+            "crypto_id": 38093,
+            "symbol": "NVDAon",
+            "name": "NVIDIA Tokenized Stock (Ondo)",
+            "issuer_id": "688ca4ccabae9b5b9fb3167a",
+            "issuer_name": "Ondo Assets",
+            "price": 129.4018540058302,
+            "market_cap": 32403658.723935854,
+            "volume_24h": 9542228.566132743
+          },
+          {
+            "crypto_id": 38153,
+            "symbol": "NVDA",
+            "name": "NVIDIA (Derivatives)",
+            "issuer_id": "695e11f774b54210f3b95dc3",
+            "issuer_name": "NA (Derivatives)",
+            "price": 129.21434489157664,
+            "market_cap": 0,
+            "volume_24h": 0
+          }
+        ]
+      },
+      {
+        "rwa_id": 3,
+        "name": "Apple Inc.",
+        "symbol": "AAPL",
+        "slug": "apple",
+        "asset_type": "stock",
+        "last_updated": "2026-12-09T09:18:11.579Z",
+        "tokens": [
+          {
+            "crypto_id": 36994,
+            "symbol": "AAPLX",
+            "name": "Apple tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 353.33195106332704,
+            "market_cap": 12755889.2782347,
+            "volume_24h": 7578312.0520282
+          },
+          {
+            "crypto_id": 38037,
+            "symbol": "AAPLon",
+            "name": "Apple Tokenized Stock (Ondo)",
+            "issuer_id": "688ca4ccabae9b5b9fb3167a",
+            "issuer_name": "Ondo Assets",
+            "price": 353.14216762870603,
+            "market_cap": 7351654.90483126,
+            "volume_24h": 2173183.0186588634
+          }
+        ]
+      },
+      {
+        "rwa_id": 7,
+        "name": "Microsoft Corp",
+        "symbol": "MSFT",
+        "slug": "microsoft",
+        "asset_type": "stock",
+        "last_updated": "2026-12-09T09:18:11.549Z",
+        "tokens": [
+          {
+            "crypto_id": 37056,
+            "symbol": "MSFTX",
+            "name": "Microsoft tokenized stock (xStock)",
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "price": 473.34100969611717,
+            "market_cap": 7200696.498482176,
+            "volume_24h": 680766.6357338863
+          },
+          {
+            "crypto_id": 38086,
+            "symbol": "MSFTon",
+            "name": "Microsoft Tokenized Stock (Ondo)",
+            "issuer_id": "688ca4ccabae9b5b9fb3167a",
+            "issuer_name": "Ondo Assets",
+            "price": 471.7029393016644,
+            "market_cap": 6126304.215481093,
+            "volume_24h": 2222113.776494057
+          }
+        ]
+      },
+      {
+        "rwa_id": 86,
+        "name": "SPDR S&P 500 ETF Trust",
+        "symbol": "SPY",
+        "slug": "spy",
+        "asset_type": "etf",
+        "last_updated": "2026-12-09T09:18:11.570Z",
+        "tokens": [
+          {
+            "crypto_id": 28628,
+            "symbol": "SPY.D",
+            "name": "SPY tokenized ETF (Dinari)",
+            "issuer_id": "688c6172abae9b5b9fb30359",
+            "issuer_name": "Dinari Assets",
+            "price": null,
+            "market_cap": null,
+            "volume_24h": null
+          },
+          {
+            "crypto_id": 38067,
+            "symbol": "SPYon",
+            "name": "SPDR S&P 500 Tokenized ETF (Ondo)",
+            "issuer_id": "688ca4ccabae9b5b9fb3167a",
+            "issuer_name": "Ondo Assets",
+            "price": 723.140653261733,
+            "market_cap": 49538837.64504192,
+            "volume_24h": 1716129.5827807062
+          },
+          {
+            "crypto_id": 39732,
+            "symbol": "SPY",
+            "name": "State Street SPDR S&P 500 ETF Trust (Derivatives)",
+            "issuer_id": "695e11f774b54210f3b95dc3",
+            "issuer_name": "NA (Derivatives)",
+            "price": 721.3326705065574,
+            "market_cap": 0,
+            "volume_24h": 0
+          }
+        ]
+      }
+    ]
+  },
+  "sanitization": "Targeted field/token excerpt; no headers or account information. Extra tokens and aggregate quotes omitted."
+}

@@ -1,0 +1,14 @@
+{
+  "requests": [
+    {
+      "endpoint": "/v5/real-world-assets/map",
+      "httpStatus": 200,
+      "creditCount": 0
+    },
+    {
+      "endpoint": "/v5/real-world-assets/quotes/latest",
+      "httpStatus": 200,
+      "creditCount": 1
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+# Exposure Guard design system
+
+Mode: Operate. Kind: software / financial exposure analysis.
+
+The user's explicit financial research brief controls palette and experience. A compact top bar, typographic opening, two-column portfolio/trade work area and a wide comparison report support a fast judging path. Avoid marketing templates and decorative market charts.
+
+## Tokens
+- Background #0b1015; surfaces #111a21 and #16222c; border #2b3944.
+- Text #edf3f4; secondary #a7b6bf; teal #65d9c0; amber #f0bb70; error #ff9696.
+- IBM Plex Sans for interface; IBM Plex Mono for figures and identifiers, self hosted.
+- 8px spacing rhythm; 12px panel radius; 44px minimum interactive target.
+- Charts use labels and exact values in addition to color. Current exposure slate; proposed exposure teal; overlap warnings amber.
+
+## Signature
+Before/after horizontal exposure tracks, with direct and ETF contributions explained immediately underneath. Numbers use tabular alignment. One restrained entrance on the opening, plus bar transitions after analysis; reduced motion disables these.
+
+## Responsive and accessible behavior
+Equal outer edges at 1440, 1024, 768 and 390. Work columns stack below 1000px. Portfolio rows become labelled compact blocks on mobile. Native inputs/selects and semantic forms, focus rings, skip link, live result announcements, explicit loading/empty/error states. Evidence uses native details disclosures.

@@ -1,0 +1,24 @@
+{
+  "fund": "State Street SPDR S&P 500 ETF Trust (SPY)",
+  "rwaId": 86,
+  "isin": "US78462F1030",
+  "asOfDate": "2026-12-07",
+  "retrievedAt": "2026-12-09",
+  "sourceUrl": "https://www.ssga.com/us/en/individual/etfs/state-street-spdr-sp-500-etf-trust-spy",
+  "complete": false,
+  "disclosedWeight": 0.3579,
+  "unresolvedWeight": 0.6421,
+  "sourceSection": "Fund Top Holdings, not Index Top Holdings",
+  "holdings": [
+    { "constituentId": "spy:AAPL", "name": "Apple", "symbol": "AAPL", "weight": 0.0817, "rwaId": 3, "mappingEvidence": "Official fund company name and CMC map Apple Inc., AAPL, rwa_id 3." },
+    { "constituentId": "spy:MSFT", "name": "Microsoft", "symbol": "MSFT", "weight": 0.0546, "rwaId": 7, "mappingEvidence": "Official fund Microsoft Corp and CMC map Microsoft Corp, MSFT, rwa_id 7." },
+    { "constituentId": "spy:NVDA", "name": "NVIDIA", "symbol": "NVDA", "weight": 0.0507, "rwaId": 2, "mappingEvidence": "Official fund NVIDIA Corp and CMC map Nvidia Corp, NVDA, rwa_id 2." },
+    { "constituentId": "spy:AMZN", "name": "Amazon", "symbol": "AMZN", "weight": 0.0401, "rwaId": 6, "mappingEvidence": "Official fund Amazon.com Inc and CMC map Amazon.com Inc, AMZN, rwa_id 6." },
+    { "constituentId": "spy:GOOGL", "name": "Alphabet Class A", "symbol": "GOOGL", "weight": 0.0271, "rwaId": 4, "mappingEvidence": "Class A explicitly matched to CMC Alphabet Inc Class A, rwa_id 4. Class C kept separate." },
+    { "constituentId": "spy:AVGO", "name": "Broadcom", "symbol": "AVGO", "weight": 0.0236, "rwaId": 13, "mappingEvidence": "Official fund Broadcom Inc and CMC map Broadcom Inc, AVGO, rwa_id 13." },
+    { "constituentId": "spy:META", "name": "Meta Platforms", "symbol": "META", "weight": 0.0230, "rwaId": 10, "mappingEvidence": "Official fund Meta Platforms Inc Class A and CMC map Meta Platforms Inc., META, rwa_id 10." },
+    { "constituentId": "spy:GOOG", "name": "Alphabet Class C (CMC mapping unresolved)", "symbol": "GOOG", "weight": 0.0216, "rwaId": null, "mappingEvidence": "Official fund Class C name verified. CMC map did not return GOOG. Never merge with Class A." },
+    { "constituentId": "spy:LLY", "name": "Eli Lilly", "symbol": "LLY", "weight": 0.0183, "rwaId": 11, "mappingEvidence": "Official fund Eli Lilly + Co and CMC map Eli Lilly And Co, LLY, rwa_id 11." },
+    { "constituentId": "spy:BRKB", "name": "Berkshire Hathaway Class B (CMC mapping unresolved)", "symbol": "BRK.B", "weight": 0.0172, "rwaId": null, "mappingEvidence": "Official fund Class B name verified; no CMC identity established in the targeted smoke test. Kept isolated." }
+  ]
+}

@@ -1,0 +1,53 @@
+import { readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import assert from 'node:assert/strict';
+import { mapSchema, quotesSchema } from '../src/lib/cmc/schemas';
+import { normalizeQuotes } from '../src/lib/cmc/normalizers';
+import { demoCatalog } from '../src/data/demo/catalog';
+const hashes: Record<string, string> = {};
+const updateIntegrity = process.argv.includes('--update-integrity');
+for (const name of ['cmc-map', 'cmc-quotes']) {
+  const path = `evidence/${name}.json`;
+  const raw = await readFile(path, 'utf8');
+  const evidence = JSON.parse(raw);
+  assert.equal(evidence.httpStatus, 200);
+  const payload = { status: evidence.status, data: evidence.data };
+  const parsed = name === 'cmc-map' ? mapSchema.parse(payload) : quotesSchema.parse(payload);
+  assert.equal(parsed.status.error_code, 0);
+  hashes[path] = createHash('sha256').update(raw).digest('hex');
+  if (name === 'cmc-quotes') {
+    const catalog = normalizeQuotes(payload, evidence.retrievedAt);
+    for (const expected of demoCatalog.tokens) {
+      const actual = catalog.tokens.find((t) => t.cryptoId === expected.cryptoId);
+      assert.ok(actual, `Missing demo token ${expected.cryptoId}`);
+      assert.equal(actual.rwaId, expected.rwaId);
+      assert.equal(actual.issuerId, expected.issuerId);
+      assert.notEqual(actual.exposureSupportStatus, 'unsupported');
+    }
+    console.log(
+      `Verified ${demoCatalog.tokens.length} token/RWA/issuer mappings against recorded successful responses.`,
+    );
+  }
+}
+if (updateIntegrity) {
+  await writeFile(
+    'evidence/integrity.json',
+    JSON.stringify(
+      {
+        algorithm: 'sha256',
+        scope: 'Sanitized evidence file UTF-8 bytes, NOT original HTTP response bytes',
+        files: hashes,
+      },
+      null,
+      2,
+    ),
+  );
+} else {
+  const recorded = JSON.parse(await readFile('evidence/integrity.json', 'utf8'));
+  assert.deepEqual(
+    hashes,
+    recorded.files,
+    'Evidence bytes changed. Inspect the change, then intentionally regenerate with --update-integrity.',
+  );
+}
+console.log('Evidence schemas, statuses and sanitized-file integrity checks passed.');

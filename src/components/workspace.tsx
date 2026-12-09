@@ -1,0 +1,715 @@
+'use client';
+import { useEffect, useMemo, useState } from 'react';
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  ChevronRight,
+  CircleHelp,
+  Database,
+  Layers3,
+  Loader2,
+  Plus,
+  ShieldCheck,
+  Trash2,
+  X,
+} from 'lucide-react';
+import { demoCatalog, examplePositions } from '@/data/demo/catalog';
+import type { Catalog, PortfolioPosition } from '@/lib/exposure/types';
+import { analyzePortfolio } from '@/lib/exposure/engine';
+import { simulateTrade, type Trade } from '@/lib/exposure/simulation';
+import { readUsd } from '@/lib/exposure/validation';
+import { compositions, spySnapshot } from '@/lib/etf/registry';
+import { dateTime, money, percent } from '@/lib/formatting';
+import { usePortfolio } from '@/hooks/use-portfolio';
+import { TokenPicker } from './ui/token-picker';
+import { Comparison } from './exposure/comparison';
+import { Explorer } from './exposure/explorer';
+import { EvidencePanel } from './evidence/evidence-panel';
+
+export function Workspace() {
+  const { positions, setPositions, ready, notice } = usePortfolio();
+  const [catalog, setCatalog] = useState<Catalog>(demoCatalog);
+  const [loading, setLoading] = useState(true);
+  const [clockNow, setClockNow] = useState(0);
+  const [dataError, setDataError] = useState<string | null>(null);
+  const [mode, setMode] = useState<'add' | 'replace'>('add');
+  const [selectedToken, setSelectedToken] = useState(38093);
+  const [amount, setAmount] = useState('2000');
+  const [sourceId, setSourceId] = useState('example-nvidia');
+  const [trade, setTrade] = useState<Trade | null>(null);
+  const [tradeError, setTradeError] = useState<string | null>(null);
+  const [portfolioError, setPortfolioError] = useState<string | null>(null);
+  const [adding, setAdding] = useState(false);
+  const [addToken, setAddToken] = useState(36992);
+  const [addAmount, setAddAmount] = useState('1000');
+  const [saveMessage, setSaveMessage] = useState<string | null>(null);
+  const report = useMemo(
+    () => analyzePortfolio(positions, catalog.tokens, catalog.assets, compositions),
+    [positions, catalog],
+  );
+  const token = catalog.tokens.find((t) => t.cryptoId === selectedToken);
+  const selectedAsset = catalog.assets.find((a) => a.rwaId === token?.rwaId);
+  const analysis = useMemo(() => {
+    if (!trade) return null;
+    try {
+      return {
+        result: simulateTrade(positions, trade, catalog.tokens, catalog.assets, compositions),
+        error: null,
+      };
+    } catch (e) {
+      return {
+        result: null,
+        error: e instanceof Error ? e.message : 'Scenario could not be calculated.',
+      };
+    }
+  }, [positions, catalog, trade]);
+  useEffect(() => {
+    const tick = setInterval(() => setClockNow(Date.now()), 60000);
+    queueMicrotask(() => setClockNow(Date.now()));
+    return () => clearInterval(tick);
+  }, []);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch('/api/quotes', { signal: controller.signal })
+      .then(async (r) => {
+        const body = await r.json();
+        if (!r.ok) throw new Error(body.error || 'Market data is unavailable.');
+        if (!body.assets?.length || !body.tokens?.length)
+          throw new Error('CMC returned an empty catalog.');
+        setCatalog(body);
+        setDataError(body.message);
+      })
+      .catch((e) => {
+        if (e.name !== 'AbortError') setDataError(e.message);
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
+    return () => controller.abort();
+  }, []);
+  function resetAnalysis() {
+    setTrade(null);
+    setTradeError(null);
+  }
+  function loadExample() {
+    setPositions(examplePositions.map((p) => ({ ...p })));
+    setMode('add');
+    setSelectedToken(38093);
+    setSourceId('example-nvidia');
+    setAmount('2000');
+    resetAnalysis();
+    setPortfolioError(null);
+    setSaveMessage('Hypothetical example loaded. Your portfolio is saved in this browser.');
+    document.getElementById('workspace')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function addPosition(e: React.FormEvent) {
+    e.preventDefault();
+    try {
+      if (positions.length >= 100) throw new Error('The portfolio supports up to 100 positions.');
+      const selected = catalog.tokens.find((t) => t.cryptoId === addToken);
+      if (!selected) throw new Error('Select a token.');
+      const valueUsd = readUsd(addAmount, true);
+      setPositions([
+        ...positions,
+        {
+          positionId: crypto.randomUUID(),
+          cryptoId: selected.cryptoId,
+          rwaId: selected.rwaId,
+          valueUsd,
+        },
+      ]);
+      setPortfolioError(null);
+      setAdding(false);
+      resetAnalysis();
+      setSaveMessage('Position added and saved in this browser.');
+    } catch (e) {
+      setPortfolioError(
+        e instanceof Error && !e.message.startsWith('[')
+          ? e.message
+          : 'Enter a finite USD value between 0 and 1 trillion.',
+      );
+    }
+  }
+  function editPosition(positionId: string, value: string) {
+    try {
+      const valueUsd = readUsd(value);
+      setPositions((rows) =>
+        rows.map((p) => (p.positionId === positionId ? { ...p, valueUsd } : p)),
+      );
+      setPortfolioError(null);
+      setSaveMessage('Position updated.');
+    } catch {
+      setPortfolioError(
+        'Position value must be a finite amount from $0 to $1 trillion. The last valid value is retained.',
+      );
+    }
+  }
+  function analyze(e: React.FormEvent) {
+    e.preventDefault();
+    try {
+      const proposal: Trade = {
+        mode,
+        cryptoId: selectedToken,
+        amountUsd: readUsd(amount, true),
+        sourcePositionId: sourceId,
+      };
+      simulateTrade(positions, proposal, catalog.tokens, catalog.assets, compositions);
+      setTrade(proposal);
+      setTradeError(null);
+      setTimeout(
+        () =>
+          document.getElementById('impact')?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+        20,
+      );
+    } catch (e) {
+      setTradeError(
+        e instanceof Error && !e.message.startsWith('[')
+          ? e.message
+          : 'Enter a finite USD amount greater than zero.',
+      );
+    }
+  }
+  const age = catalog.retrievedAt
+    ? Math.max(0, Math.floor((clockNow - Date.parse(catalog.retrievedAt)) / 60000))
+    : null;
+  const stale = catalog.tokens.some(
+    (t) => t.sourceTimestamp && clockNow - Date.parse(t.sourceTimestamp) > 15 * 60000,
+  );
+  const sourcePosition = positions.find((p) => p.positionId === sourceId);
+  const pendingEdits =
+    trade &&
+    (trade.mode !== mode ||
+      trade.cryptoId !== selectedToken ||
+      trade.amountUsd !== Number(amount) ||
+      (mode === 'replace' && trade.sourcePositionId !== sourceId));
+  return (
+    <>
+      <header className="site-header">
+        <a className="wordmark" href="#top" aria-label="Exposure Guard home">
+          <span className="brand-mark">
+            <ShieldCheck size={23} />
+          </span>
+          <span>
+            exposure<span className="brand-light">guard</span>
+          </span>
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="#workspace" className="active">
+            Workspace
+          </a>
+          <a href="#explorer">Exposure explorer</a>
+          <a href="#evidence">Evidence</a>
+        </nav>
+        <a className="method-link" href="/methodology">
+          <CircleHelp size={16} /> Methodology <ArrowUpRight size={13} />
+        </a>
+      </header>
+      <main id="main-content" className="page-wrap">
+        <section className="hero" id="top">
+          <div className="hero-copy">
+            <h1>
+              Different tokens.
+              <br />
+              <span>Same hidden risk.</span>
+            </h1>
+            <p>
+              See how your next RWA trade changes your underlying asset exposure and issuer
+              concentration.
+            </p>
+            <div className="hero-actions">
+              <button className="button primary" onClick={loadExample} disabled={!ready}>
+                Load example portfolio <ArrowRight size={17} />
+              </button>
+              <button
+                className="button quiet"
+                onClick={() => {
+                  setAdding(true);
+                  document.getElementById('workspace')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+              >
+                Build my portfolio <ChevronRight size={16} />
+              </button>
+            </div>
+            <div className="hero-footnote">
+              <ShieldCheck size={14} /> Pre-trade intelligence. No wallet. No transactions.
+            </div>
+          </div>
+          <div
+            className="exposure-map"
+            aria-label="Example exposure paths: NVDAx and NVDAon track NVIDIA. SPYon also contributes through its NVIDIA holding."
+          >
+            <div className="map-caption">
+              <Layers3 size={16} />
+              <span>Look beyond the wrapper</span>
+            </div>
+            <div className="map-tokens">
+              <div>
+                <strong>NVDAx</strong>
+                <span>Backed Assets</span>
+              </div>
+              <div>
+                <strong>NVDAon</strong>
+                <span>Ondo Assets</span>
+              </div>
+              <div>
+                <strong>SPYon</strong>
+                <span>
+                  {percent(spySnapshot.holdings.find((h) => h.rwaId === 2)!.weight * 100)} NVIDIA¹
+                </span>
+              </div>
+            </div>
+            <div className="map-connectors">
+              <svg viewBox="0 0 450 64" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M72 0 V24 Q72 34 82 34 H215 Q225 34 225 44 V64 M225 0 V64 M378 0 V24 Q378 34 368 34 H235 Q225 34 225 44" />
+              </svg>
+              <span>One underlying asset</span>
+            </div>
+            <div className="map-underlying">
+              <span className="asset-glyph">N</span>
+              <div>
+                <strong>NVIDIA</strong>
+                <span>Different paths. Combined exposure.</span>
+              </div>
+              <ArrowDown size={20} />
+            </div>
+            <p className="map-source">¹ Partial SPY snapshot · {spySnapshot.asOfDate}</p>
+          </div>
+        </section>
+        <div className="data-strip">
+          <span>
+            <span
+              className={`status-dot ${loading ? 'loading' : catalog.state === 'demo' ? 'demo' : ''}`}
+            />
+            {loading
+              ? 'Connecting to CoinMarketCap…'
+              : catalog.state === 'demo'
+                ? 'Demo fixture · current quotes unavailable'
+                : `${catalog.state === 'live' ? 'Live retrieval' : 'Cached response'} · CoinMarketCap RWA`}
+          </span>
+          <span>
+            {catalog.retrievedAt
+              ? `${dateTime(catalog.retrievedAt)} · ${age} min ago`
+              : 'Identities verified against CMC · manual USD values'}
+          </span>
+          <a href="#evidence">
+            Inspect sources <ArrowUpRight size={13} />
+          </a>
+        </div>
+        {dataError && (
+          <div className="notice" role="status">
+            <Database size={18} />
+            <p>
+              {dataError}{' '}
+              {catalog.state === 'demo'
+                ? 'The clearly labelled local fixture keeps calculations available.'
+                : ''}
+            </p>
+          </div>
+        )}
+        {stale && catalog.state !== 'demo' && (
+          <div className="notice" role="status">
+            Some CMC source quotes are more than 15 minutes old. Reference prices may be stale;
+            entered USD values still drive calculations.
+          </div>
+        )}
+        {notice && (
+          <p className="notice" role="status">
+            {notice}
+          </p>
+        )}
+        <div className="workspace-grid" id="workspace">
+          <section className="panel portfolio-panel" aria-labelledby="portfolio-title">
+            <div className="panel-heading">
+              <div className="step-title">
+                <span className="step">1</span>
+                <h2 id="portfolio-title">Your current portfolio</h2>
+              </div>
+              <span className="badge neutral">Hypothetical</span>
+            </div>
+            <div className="portfolio-summary">
+              <span>
+                Entered portfolio value<strong>{money(report.totalValueUsd, 0)}</strong>
+              </span>
+              <span>
+                {positions.length} {positions.length === 1 ? 'position' : 'positions'}
+                <strong className="small-stat">
+                  {percent(report.dataCoveragePercent)} <small>resolved</small>
+                </strong>
+              </span>
+            </div>
+            <div className="portfolio-table">
+              <div className="portfolio-table-head">
+                <span>Token / underlying</span>
+                <span>Issuer / token price</span>
+                <span>Position value</span>
+                <span />
+              </div>
+              {positions.map((p) => (
+                <PositionRow
+                  key={p.positionId}
+                  position={p}
+                  catalog={catalog}
+                  onEdit={editPosition}
+                  onRemove={() => {
+                    setPositions((rows) => rows.filter((r) => r.positionId !== p.positionId));
+                    resetAnalysis();
+                  }}
+                />
+              ))}
+              {!positions.length && (
+                <div className="empty-portfolio">
+                  <Layers3 size={31} />
+                  <h3>Start with what you hold.</h3>
+                  <p>
+                    Add token positions in USD, or load a hypothetical $10,000 portfolio to uncover
+                    its hidden overlap.
+                  </p>
+                  <button className="button secondary" onClick={loadExample} disabled={!ready}>
+                    Load example portfolio <ArrowRight size={16} />
+                  </button>
+                </div>
+              )}
+            </div>
+            <div className="portfolio-actions">
+              <button
+                className="button quiet"
+                aria-expanded={adding}
+                onClick={() => {
+                  setAdding(!adding);
+                  setPortfolioError(null);
+                }}
+              >
+                <Plus size={17} /> Add position
+              </button>
+              {positions.length > 0 && (
+                <button
+                  className="button quiet muted"
+                  onClick={() => {
+                    setPositions([]);
+                    resetAnalysis();
+                    setSaveMessage('Portfolio cleared.');
+                  }}
+                >
+                  Clear portfolio
+                </button>
+              )}
+            </div>
+            {adding && (
+              <form className="add-form" onSubmit={addPosition}>
+                <div className="form-heading">
+                  <h3>Add a token position</h3>
+                  <button
+                    type="button"
+                    className="icon-button"
+                    aria-label="Close add position"
+                    onClick={() => setAdding(false)}
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+                <TokenPicker
+                  catalog={catalog}
+                  value={addToken}
+                  onChange={setAddToken}
+                  label="Position token"
+                />
+                <label htmlFor="add-value">Position value (USD)</label>
+                <input
+                  id="add-value"
+                  inputMode="decimal"
+                  type="number"
+                  min="0.01"
+                  max="1000000000000"
+                  step="any"
+                  required
+                  value={addAmount}
+                  onChange={(e) => setAddAmount(e.target.value)}
+                />
+                <button className="button primary" type="submit">
+                  <Plus size={16} /> Add to portfolio
+                </button>
+              </form>
+            )}
+            {portfolioError && (
+              <p className="error-message" role="alert">
+                {portfolioError}
+              </p>
+            )}
+            <div className="panel-footnote">
+              <Check size={14} />
+              <span>
+                {saveMessage || 'Saved in this browser. USD values are entered manually.'}
+              </span>
+            </div>
+          </section>
+          <section className="panel trade-panel" aria-labelledby="trade-title">
+            <div className="panel-heading">
+              <div className="step-title">
+                <span className="step">2</span>
+                <h2 id="trade-title">Your next trade</h2>
+              </div>
+              <ArrowUpRight size={18} className="muted" />
+            </div>
+            <form onSubmit={analyze}>
+              <div className="segmented" aria-label="Transaction mode">
+                <button
+                  type="button"
+                  aria-pressed={mode === 'add'}
+                  className={mode === 'add' ? 'selected' : ''}
+                  onClick={() => {
+                    setMode('add');
+                    setTradeError(null);
+                  }}
+                >
+                  Add capital
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={mode === 'replace'}
+                  className={mode === 'replace' ? 'selected' : ''}
+                  onClick={() => {
+                    setMode('replace');
+                    setTradeError(null);
+                    if (!positions.some((p) => p.positionId === sourceId))
+                      setSourceId(positions[0]?.positionId || '');
+                  }}
+                >
+                  Replace position
+                </button>
+              </div>
+              {mode === 'replace' && (
+                <div className="source-select">
+                  <label htmlFor="source-position">Position to reduce</label>
+                  <select
+                    id="source-position"
+                    value={sourceId}
+                    onChange={(e) => setSourceId(e.target.value)}
+                    required
+                  >
+                    <option value="" disabled>
+                      Select a source position
+                    </option>
+                    {positions.map((p) => (
+                      <option key={p.positionId} value={p.positionId}>
+                        {catalog.tokens.find((t) => t.cryptoId === p.cryptoId)?.symbol ||
+                          p.cryptoId}{' '}
+                        · {money(p.valueUsd)}
+                      </option>
+                    ))}
+                  </select>
+                  <p className="field-help">
+                    Available: {money(sourcePosition?.valueUsd || 0)}. Total portfolio value stays
+                    unchanged.
+                  </p>
+                </div>
+              )}
+              <TokenPicker
+                catalog={catalog}
+                value={selectedToken}
+                onChange={(id) => {
+                  setSelectedToken(id);
+                  setTradeError(null);
+                }}
+                label="Proposed token"
+              />
+              {token && (
+                <div className="selected-token">
+                  <div className="token-monogram">{selectedAsset?.symbol.slice(0, 1) || '?'}</div>
+                  <div>
+                    <strong>{token.symbol}</strong>
+                    <span>
+                      {selectedAsset?.name} · {token.issuerName || 'Unknown issuer'}
+                    </span>
+                  </div>
+                  <span
+                    className={
+                      token.exposureSupportStatus === 'unsupported'
+                        ? 'support-warning'
+                        : 'support-label'
+                    }
+                  >
+                    {token.exposureSupportStatus === 'unsupported'
+                      ? 'Unreviewed'
+                      : token.exposureSupportStatus === 'etf'
+                        ? 'ETF'
+                        : 'Direct'}
+                  </span>
+                </div>
+              )}
+              <label htmlFor="trade-amount">
+                {mode === 'add' ? 'New capital' : 'Amount to replace'} (USD)
+              </label>
+              <div className="amount-field">
+                <span>$</span>
+                <input
+                  id="trade-amount"
+                  type="number"
+                  inputMode="decimal"
+                  min="0.01"
+                  max={mode === 'replace' ? sourcePosition?.valueUsd || 0 : 1000000000000}
+                  step="any"
+                  required
+                  value={amount}
+                  onChange={(e) => setAmount(e.target.value)}
+                  aria-describedby="amount-help"
+                />
+              </div>
+              <p id="amount-help" className="field-help">
+                {mode === 'add'
+                  ? 'Added to your current portfolio. No trading fees assumed.'
+                  : 'Removed from the source and added to the proposed token.'}
+              </p>
+              {tradeError && (
+                <p className="error-message" role="alert">
+                  {tradeError}
+                </p>
+              )}
+              {analysis?.error && (
+                <p className="error-message" role="alert">
+                  {analysis.error}
+                </p>
+              )}
+              <button
+                className="button primary analyze-button"
+                type="submit"
+                disabled={!positions.length || !token}
+              >
+                {loading ? <Loader2 size={17} className="spin" /> : <Layers3 size={17} />} Analyze
+                transaction <ArrowRight size={17} />
+              </button>
+              <p className="trade-disclaimer">Simulation only. No trade is executed.</p>
+            </form>
+          </section>
+        </div>
+        {pendingEdits && (
+          <div className="notice" role="status">
+            Trade inputs changed. Select “Analyze transaction” to update the report below.
+          </div>
+        )}
+        {analysis?.result ? (
+          <Comparison result={analysis.result} catalog={catalog} />
+        ) : (
+          <section className="awaiting-analysis">
+            <div className="step-title">
+              <span className="step">3</span>
+              <h2>What changes?</h2>
+            </div>
+            <p>
+              Your before-and-after exposure report appears here after you analyze a transaction.
+            </p>
+          </section>
+        )}
+        <Explorer report={report} />
+        {report.warnings.length > 0 && (
+          <details className="warnings">
+            <summary>Data coverage & calculation limitations ({report.warnings.length})</summary>
+            <ul>
+              {report.warnings.map((w) => (
+                <li key={w}>{w}</li>
+              ))}
+            </ul>
+          </details>
+        )}
+        <EvidencePanel catalog={catalog} report={report} />
+        <footer className="site-footer">
+          <div>
+            <a className="wordmark" href="#top">
+              <ShieldCheck size={20} />
+              <span>
+                exposure<span className="brand-light">guard</span>
+              </span>
+            </a>
+            <span>Different tokens. Same hidden risk.</span>
+          </div>
+          <p>
+            Exposure Guard provides informational estimates of economic exposure. It does not
+            establish legal ownership, evaluate every investment risk, or provide personalized
+            investment advice.
+          </p>
+          <div className="footer-bottom">
+            <a href="https://coinmarketcap.com" target="_blank" rel="noreferrer">
+              Data provided by CoinMarketCap.com
+            </a>
+            <span>Build with CMC · Real World Assets</span>
+            <a href="/methodology">
+              Methodology <ArrowUpRight size={12} />
+            </a>
+          </div>
+        </footer>
+      </main>
+    </>
+  );
+}
+function PositionRow({
+  position,
+  catalog,
+  onEdit,
+  onRemove,
+}: {
+  position: PortfolioPosition;
+  catalog: Catalog;
+  onEdit: (id: string, value: string) => void;
+  onRemove: () => void;
+}) {
+  const token = catalog.tokens.find((t) => t.cryptoId === position.cryptoId);
+  const asset = catalog.assets.find((a) => a.rwaId === position.rwaId);
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState('');
+  return (
+    <div className="position-row">
+      <div
+        className={`token-monogram ${asset?.symbol === 'GOLD' ? 'gold' : asset?.symbol === 'SPY' ? 'blue' : ''}`}
+      >
+        {asset?.symbol === 'GOLD' ? 'Au' : asset?.symbol.slice(0, 1) || '?'}
+      </div>
+      <div className="position-token">
+        <strong>{token?.symbol || `Token #${position.cryptoId}`}</strong>
+        <span>{asset?.symbol || 'Unresolved mapping'}</span>
+      </div>
+      <div className="position-issuer">
+        <span>{token?.issuerName || 'Unknown issuer'}</span>
+        <small>
+          Ref. {token?.marketPriceUsd == null ? 'unavailable' : money(token.marketPriceUsd)}
+        </small>
+      </div>
+      <div className="position-value">
+        <label
+          className="sr-only"
+          htmlFor={`value-${position.positionId}`}
+        >{`USD value for ${token?.symbol || position.cryptoId}`}</label>
+        <input
+          id={`value-${position.positionId}`}
+          aria-label={`USD value for ${token?.symbol || position.cryptoId}`}
+          type="number"
+          inputMode="decimal"
+          min="0"
+          max="1000000000000"
+          step="any"
+          value={editing ? draft : position.valueUsd}
+          onFocus={() => {
+            setEditing(true);
+            setDraft(String(position.valueUsd));
+          }}
+          onChange={(e) => setDraft(e.target.value)}
+          onBlur={() => {
+            onEdit(position.positionId, draft);
+            setEditing(false);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') e.currentTarget.blur();
+          }}
+        />
+        <span>USD</span>
+      </div>
+      <button
+        className="icon-button"
+        aria-label={`Remove ${token?.symbol || position.cryptoId}`}
+        onClick={onRemove}
+      >
+        <Trash2 size={16} />
+      </button>
+    </div>
+  );
+}

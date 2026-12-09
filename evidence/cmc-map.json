@@ -1,0 +1,98 @@
+{
+  "method": "GET",
+  "endpoint": "/v5/real-world-assets/map",
+  "params": {
+    "symbol": "NVDA,GOLD,SPY,AAPL,MSFT,AMZN,GOOGL,AVGO,META,GOOG,TSLA,LLY",
+    "limit": "30"
+  },
+  "httpStatus": 200,
+  "retrievedAt": "2026-12-09T09:18:18.429Z",
+  "status": {
+    "timestamp": "2026-12-09T09:18:18.724Z",
+    "error_code": "0",
+    "elapsed": 1,
+    "credit_count": 0
+  },
+  "data": {
+    "rwa_assets": [
+      {
+        "rwa_id": 1,
+        "name": "Gold",
+        "symbol": "GOLD",
+        "slug": "gold",
+        "asset_type": "commodity"
+      },
+      {
+        "rwa_id": 2,
+        "name": "Nvidia Corp",
+        "symbol": "NVDA",
+        "slug": "nvidia",
+        "asset_type": "stock"
+      },
+      {
+        "rwa_id": 3,
+        "name": "Apple Inc.",
+        "symbol": "AAPL",
+        "slug": "apple",
+        "asset_type": "stock"
+      },
+      {
+        "rwa_id": 4,
+        "name": "Alphabet Inc Class A",
+        "symbol": "GOOGL",
+        "slug": "google",
+        "asset_type": "stock"
+      },
+      {
+        "rwa_id": 6,
+        "name": "Amazon.com Inc",
+        "symbol": "AMZN",
+        "slug": "amazon",
+        "asset_type": "stock"
+      },
+      {
+        "rwa_id": 7,
+        "name": "Microsoft Corp",
+        "symbol": "MSFT",
+        "slug": "microsoft",
+        "asset_type": "stock"
+      },
+      {
+        "rwa_id": 10,
+        "name": "Meta Platforms, Inc.",
+        "symbol": "META",
+        "slug": "meta",
+        "asset_type": "stock"
+      },
+      {
+        "rwa_id": 11,
+        "name": "Eli Lilly And Co",
+        "symbol": "LLY",
+        "slug": "eli-lilly",
+        "asset_type": "stock"
+      },
+      {
+        "rwa_id": 13,
+        "name": "Broadcom Inc",
+        "symbol": "AVGO",
+        "slug": "broadcom",
+        "asset_type": "stock"
+      },
+      {
+        "rwa_id": 14,
+        "name": "Tesla, Inc.",
+        "symbol": "TSLA",
+        "slug": "tesla",
+        "asset_type": "stock"
+      },
+      {
+        "rwa_id": 86,
+        "name": "SPDR S&P 500 ETF Trust",
+        "symbol": "SPY",
+        "slug": "spy",
+        "asset_type": "etf"
+      }
+    ]
+  },
+  "sanitization": "Targeted field/token excerpt; no headers or account information. Extra tokens and aggregate quotes omitted."
+}

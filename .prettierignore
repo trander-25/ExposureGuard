@@ -1,0 +1,15 @@
+node_modules
+.next
+.cmc-cache
+.taste-skill
+.impeccable
+.env*
+evidence
+src/data/etf
+docs/screenshots
+docs/demo-recording
+playwright-report
+test-results
+package-lock.json
+AGENTS.md
+next-env.d.ts

@@ -1,0 +1,8 @@
+{
+  "algorithm": "sha256",
+  "scope": "Sanitized evidence file UTF-8 bytes, NOT original HTTP response bytes",
+  "files": {
+    "evidence/cmc-map.json": "8cd2126eeaaa84745dfaf9258c08365b571dcd7653928003228cafd12f0fd4fb",
+    "evidence/cmc-quotes.json": "0c841a87f6de824f229ca2c980319599aac6ca08e844f3d8c627a79df81e0ade"
+  }
+}

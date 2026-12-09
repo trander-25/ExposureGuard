@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+out/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+.cmc-cache/
+.impeccable/
+.taste-skill/
+docs/demo-recording/*.webm
+docs/demo-recording/*.mp4
