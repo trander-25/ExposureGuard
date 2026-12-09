@@ -1,27 +1,33 @@
-# Hackathon readiness review
+# Submitted project: engineering review
 
-Reviewed on 9 December 2026 against the available source, Git history, real provider responses and executed checks. This is an engineering assessment, not an organizer decision or award prediction.
+Technical checks were recorded on 9 December 2026 against the available source, Git history and real provider responses. Submission information was updated on 10 December 2026 after the project owner confirmed completion.
 
-**Verdict: ready to demonstrate; submission remains incomplete until the owner supplies the public video and required X/DoraHacks entry.** The main workflow uses genuine CMC data and has a reproducible mathematical example. No wallet import, execution, full fund look-through or investment-safety assessment is claimed.
+Exposure Guard is submitted to **Build with CMC: API Hackathon**, in the **Real World Assets (RWA)** track. The live product, narrated demo, DoraHacks entry and X post are published. Its main workflow uses genuine CMC data and a reproducible concentration example.
 
-## Mandatory requirements
+## Project links
 
-The [official event rules](https://coinmarketcap.com/api/resources/api-hackathon-2026-11/) require a public repository, working demo/recording, exact endpoints, real-call code and response, API feedback, one track and the required X post. The published deadline is 9 December 2026, 23:59 UTC (10 December, 06:59 Asia/Saigon). DoraHacks automated access encountered human verification; portal-only requirements and any separate track weights remain unverified.
+- [Live application](https://exposure-guard-flame.vercel.app/)
+- [Demo video](https://www.youtube.com/watch?v=IfY7aHAR28g)
+- [DoraHacks submission](https://dorahacks.io/build/53880)
+- [X/Twitter post](https://x.com/Ramboo2525/status/2130715360404050226)
 
-| Requirement | Status | Evidence or remaining action |
+## Submission record
+
+The [official event rules](https://coinmarketcap.com/api/resources/api-hackathon-2026-11/) require a public repository, working demo or recording, exact endpoints, real-call code and response, API feedback, one track and an X post. The published deadline was 9 December 2026, 23:59 UTC (10 December, 06:59 Asia/Saigon).
+
+| Material | Status | Reference |
 |---|---|---|
 | Public source | PASS | GitHub API confirmed [ExposureGuard](https://github.com/trander-25/ExposureGuard) public and accessible |
-| Working deployed product | PASS | [Primary app](https://exposure-guard-tranders-projects.vercel.app), [public verification](../evidence/deployment/public-verification.json) |
+| Working deployed product | PASS | [Primary app](https://exposure-guard-flame.vercel.app/), [public verification](../evidence/deployment/public-verification.json) |
 | Exact CMC endpoint list | PASS | GET `/v5/real-world-assets/map`, GET `/v5/real-world-assets/quotes/latest` |
 | Real API-call code and sanitized response | PASS | [Transport](../src/lib/cmc/client.ts), [fresh authenticated evidence](../evidence/submission-api.json), [judge reproduction](API_INTEGRATION.md#judge-verification) |
 | API feedback | PASS | [Observed benefits, problems and suggestions](API_FEEDBACK.md) |
-| Track selected in the actual entry | UNVERIFIED | Real World Assets is recommended; owner must select it in DoraHacks |
-| Publicly accessible uploaded video | FAIL | Local 62.44-second silent recording exists; no verified uploaded video URL |
-| Required X post with entry, video and hashtag | FAIL | Draft prepared; no verified published post URL |
-| X URL pasted into DoraHacks | UNVERIFIED | Owner action after posting |
-| Submission accepted by the portal | UNVERIFIED | No submission confirmation is claimed |
+| Selected track | Complete | Real World Assets (RWA) |
+| Demo video | Published | [English walkthrough](https://www.youtube.com/watch?v=IfY7aHAR28g) |
+| X/Twitter post | Published | [Project announcement](https://x.com/Ramboo2525/status/2130715360404050226) |
+| DoraHacks submission | Complete | [Submitted entry](https://dorahacks.io/build/53880) |
 
-The existing repository and deployment publication were explicitly authorized. No social post, video upload or competition entry was published during this review.
+The project owner supplied the public links and confirmed the completed submission. The technical results below retain their original test dates and application commits.
 
 ## Product and integration findings
 
@@ -59,7 +65,7 @@ The server accepts only the official CMC host and two approved endpoints. Authen
 | Local UI verification | All 26 desktop/mobile cases passed after the final startup changes (59.1 seconds) |
 | Actual minute refresh | Newer CMC response received after about one minute; saved quantities unchanged |
 | Startup recovery | Deliberately interrupted two browser connections, then continued to the real backend; desktop and 320px mobile recovered automatically |
-| Real direct CMC calls | Map HTTP 200 in 1,007ms, zero credits; quotes HTTP 200 in 766ms, one credit; actual timestamps/parameters/selected fields saved |
+| Real direct CMC calls | Map HTTP 200 in 1,007 ms, zero credits; quotes HTTP 200 in 766 ms, one credit; actual timestamps/parameters/selected fields saved |
 | Source/build/history scan | Final pre-publication scan passed 462 artifacts and all 10 pre-release commits; four local HTML/API responses also passed |
 | Published release | Both services live on `df67024`; GitHub CI, all 26 public browser cases, the actual minute-refresh case and seven deployment checks passed |
 
@@ -73,7 +79,7 @@ Vercel deployment `dpl_DNmdLTUD7Rhr2DoSS5R2KXgbUhqW` reached READY; Render deplo
 
 The public regression suite passed **26/26 in 1.5 minutes**. The separate public minute-refresh case passed in about one minute, receiving a newer genuine CMC response while preserving stored quantities. The seven-check deployment verifier passed with actual CMC and DeepSeek, exact-origin allowed/denied preflights, secure session cookies, all public routes, mobile overflow and public credential-absence checks. [Executed public evidence](../evidence/deployment/public-verification.json) · [Updated desktop/mobile captures](screenshots/deployment/).
 
-These results verify the application commit above. A subsequent documentation/evidence-only commit records the findings without changing application behavior. A clean temporary installation was retained after automatic approval review blocked its optional deletion; it is outside the repository and contains no private environment files.
+These results verify the application commit above. A subsequent documentation/evidence-only commit records the findings without changing application behavior.
 
 ## Security review scope
 
@@ -91,32 +97,16 @@ The [RWA reference](https://coinmarketcap.com/api/documentation/pro-api-referenc
 
 The RWA quote endpoint publishes a 60-second update cadence. Polling faster cannot promise newer prices. The [Basic allowance](https://coinmarketcap.com/api/pricing/) is 15,000 monthly credits. A one-credit quote batch each minute is about 60 credits per active hour, or roughly 250 active hours before other usage/retries. Hidden pages pause polling. Multiple processes/restarts do not share budgets; production scale needs a shared quota/cache. Free hosting can sleep, and provider quota exhaustion can interrupt the demo. The startup wait improves recovery without claiming uptime. No synthetic fallback or always-live guarantee is offered.
 
-## Estimated judging assessment
+## Files in the verified application release
 
-These estimates apply the organizer's published 30/25/20/15/10 rubric, not an unpublished track-specific formula. Expect substantial uncertainty (roughly ±8 overall); unmet entry requirements remain gates regardless of product score.
-
-| Criterion | Estimate | Evidence / weakness | Priority |
-|---|---:|---|---|
-| Does it work | 26/30 | Real-provider core, reproducible calculations and responsive checks; free-host startup and provider dependency remain | High: verify deployed release and record the working example |
-| Usefulness | 19/25 | Concrete shared-exposure decision; manual portfolio entry and no independent first-user study | Medium: user validation after submission |
-| Interesting API use | 16/20 | Canonical reference/issuer joins plus token valuation ground the simulator and AI; no complete fund constituents or broader risk model | Medium: show the actual identity relationship in the video |
-| Code/documentation | 12/15 | Typed validation, 151 tests, passing GitHub CI, bounded requests, reproducible evidence and docs; process-local quotas and limited browser matrix | Medium: preserve CI and add shared quotas before scaling |
-| Presentation | 5/10 | Working app, screenshots, README and narration; public video/social/entry links still missing | Highest: finish required submission assets |
-| Total | **78/100** | Engineering estimate, not an official score or eligibility decision | Finish the entry before optional features |
-
-## Changed files
+These paths describe the 9 December application release. The 10 December submission update changes Markdown documentation only.
 
 Product: `src/components/{app-shell,market-provider,data-documentation,workspace}.tsx`, `src/components/portfolio/holdings.tsx`, `src/app/globals.css`, `src/lib/cmc/{freshness,service,snapshots}.ts`, `src/lib/exposure/insight.ts`.
 
 Verification/configuration: `tests/e2e/market-freshness.spec.ts`, `tests/unit/{market-freshness,catalog-snapshots,release-exposure}.test.ts`, `scripts/{capture-cmc-evidence.mjs,verify-evidence.ts,secret-scan.ts,deploy-render.mjs}`, `.env.example`, `render.yaml`, `evidence/{submission-api,integrity}.json`, and genuine startup screenshots in `docs/screenshots/freshness/`.
 
-Documentation: `README.md`, `docs/{API_FEEDBACK,API_INTEGRATION,ARCHITECTURE,DEPLOYMENT,DEMO_SCRIPT,HACKATHON-SUBMISSION,RELEASE-REPORT,HACKATHON-REVIEW}.md`. Updated public deployment evidence is identified separately below. Private local/deployed environment values are not committed.
+Documentation: `README.md`, `docs/{API_FEEDBACK,API_INTEGRATION,ARCHITECTURE,DEPLOYMENT,DEMO_SCRIPT,HACKATHON-SUBMISSION,RELEASE-REPORT,HACKATHON-REVIEW}.md`. Public deployment evidence is linked above. Private local and deployed environment values are not committed.
 
-## Remaining owner actions
+## Submitted product materials
 
-1. Record/narrate the current release, upload the video publicly and verify it opens without login.
-2. Create the DoraHacks entry, select **Real World Assets**, and paste the actual app/repository/video links and [prepared English form content](HACKATHON-SUBMISSION.md).
-3. Publish the required X post with the actual DoraHacks entry and video URLs plus `#BuildwithCMC`; paste its actual URL into DoraHacks.
-4. Submit before the published deadline, inspect portal-specific fields and verify acceptance.
-
-The repository is prepared for submission review. The full competition entry cannot be called complete until those external deliverables are verified.
+The [submission record](HACKATHON-SUBMISSION.md) brings together the product description, selected track, exact CMC endpoints and public project links. The [judge guide](JUDGE_GUIDE.md) provides the worked example; the [demo walkthrough](DEMO_SCRIPT.md) explains the published video.

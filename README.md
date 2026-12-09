@@ -17,6 +17,8 @@ Built for **Build with CMC: API Hackathon (Plushie), Round 2 — Real World Asse
 
 **Track:** Real World Assets (RWA)
 
+**Submission status:** Complete
+
 [Render API health](https://exposure-guard-api.onrender.com/api/health) · [Public source](https://github.com/trander-25/ExposureGuard) · [Verified release report](docs/RELEASE-REPORT.md)
 
 ![Public Exposure Guard workspace using actual CMC data](docs/screenshots/deployment/portfolio-1440.png)
@@ -228,7 +230,7 @@ Browser tests use an installed Google Chrome browser (`channel: 'chrome'`). Unit
 
 The real-provider release verifier uses actual CMC/DeepSeek responses, six viewport sizes, 80 genuine token identities with hypothetical quantities and genuinely unconfigured provider servers. Math fixtures are isolated reproducible tests; they are never runtime market data. [Executed results and review scope](docs/RELEASE-REPORT.md).
 
-[Submission-readiness audit and estimated judging rubric](docs/HACKATHON-REVIEW.md) distinguish working features from remaining entry requirements.
+[Engineering review and verification](docs/HACKATHON-REVIEW.md) document the implemented workflow, executed checks and technical scope.
 
 ## Deployment and demo
 
@@ -242,11 +244,11 @@ Watch the [demo video](https://www.youtube.com/watch?v=IfY7aHAR28g) for the prod
 
 ## Hackathon fit
 
-The Real World Assets track is the closest fit: canonical RWA identities, issuer metadata and individual token quotes directly support a useful pre-investment workflow. The project demonstrates a working integration, rather than an endpoint catalog.
+Exposure Guard is submitted to the **Real World Assets (RWA)** track. Canonical RWA identities, issuer metadata and individual token quotes support its pre-investment workflow: compare the exposure a proposed investment adds before changing saved holdings.
 
 The organizer requires a public repository, working demo or recording, exact endpoints, visible real-call code/response, API feedback, one selected track and an X post linking the DoraHacks entry and demo video with `#BuildwithCMC`. The submission deadline is **9 December 2026, 23:59 UTC**. [Official requirements](https://coinmarketcap.com/api/resources/api-hackathon-2026-11/).
 
-[Submission checklist and draft description/X post](docs/HACKATHON-SUBMISSION.md). The demo video, DoraHacks entry and X post URLs are listed under [Project Links](#project-links). The dated checklist records the earlier preparation and verification scope; submission acceptance and awards are not claimed.
+[Submission record and project description](docs/HACKATHON-SUBMISSION.md). The completed submission includes the live application, public demo video, DoraHacks entry and X post listed under [Project Links](#project-links).
 
 ## Limits
 

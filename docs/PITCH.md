@@ -1,11 +1,22 @@
-> Historical build record. Current product behavior and verification are documented in [RELEASE-REPORT.md](RELEASE-REPORT.md), [METHODOLOGY.md](METHODOLOGY.md) and [HACKATHON-SUBMISSION.md](HACKATHON-SUBMISSION.md). Earlier screenshots, figures, controls and video paths below are retained as history.
+# Exposure Guard: see the exposure behind your tokens
 
-# ExposureGuard AI — short pitch
+Different tokens can represent the same financial asset. Exposure Guard helps people comparing tokenized stocks, commodities and fund references see which underlying assets and issuers their next investment increases.
 
-Different tokens do not necessarily mean different financial exposure. ExposureGuard AI reveals hidden dependencies across tokenized real-world assets before users make their next trade.
+The workspace values saved quantities with real CoinMarketCap token quotes. CMC reference and issuer identities connect different wrappers to the same exposure. A deterministic engine compares the portfolio before and after new capital; DeepSeek interprets the verified calculation with inspectable evidence.
 
-CoinMarketCap's stable token, underlying and issuer IDs turn a list of wrappers into an exposure model. A deterministic engine compares the actual proposed scenario. DeepSeek Flash investigates those verified relationships and explains the trade-offs with inspectable calculation evidence.
+In the hypothetical $10,000 example, two gold tokens represent 70% gold. Adding $5,000 to NVIDIA bStocks brings gold and NVIDIA to 46.67% each. The largest allocation falls while NVIDIA exposure increases, showing why token count or a single concentration metric cannot answer every investment question.
 
-In the main example, adding another issuer's NVIDIA token increases NVIDIA exposure without adding a new underlying asset. Issuer diversity and underlying concentration move differently. The application shows both and does not declare a trade universally good or bad.
+Saved holdings stay in the browser. The app preserves unknown data, keeps deterministic results usable if AI fails, and places no trades.
 
-The product remains useful when AI fails, keeps incomplete data visible, never executes trades and never lets the model invent the displayed numerical results.
+## Submitted project
+
+**Hackathon:** Build with CMC: API Hackathon
+
+**Track:** Real World Assets (RWA)
+
+- [Live application](https://exposure-guard-flame.vercel.app/)
+- [Demo video](https://www.youtube.com/watch?v=IfY7aHAR28g)
+- [DoraHacks submission](https://dorahacks.io/build/53880)
+- [X/Twitter post](https://x.com/Ramboo2525/status/2130715360404050226)
+
+[Worked example for judges](JUDGE_GUIDE.md) · [Submission record](HACKATHON-SUBMISSION.md).

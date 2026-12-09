@@ -41,6 +41,6 @@ The configured key's map/quote permissions have succeeded in actual requests. En
 
 The /data viewer shows actual upstream HTTP status, CMC error code, timestamps, sanitized parameters and an excerpt of at most three assets/two tokens each. It is read-only and not an arbitrary proxy. evidence/release-cmc-evidence.json records an independent authenticated check with selected relevant fields, not complete raw response bytes.
 
-[CMC commercial API terms](https://coinmarketcap.com/legal/pro-api-terms-commercial/) and current account terms govern publication. Public excerpts should stay limited to relevant product evidence. Archived research responses need redistribution review before publishing a repository.
+[CMC commercial API terms](https://coinmarketcap.com/legal/pro-api-terms-commercial/) and current account terms govern publication. Public excerpts document relevant integration evidence; they are not a standalone market-data redistribution service.
 
 Both implemented paths have succeeded with the supplied credential. Basic compatibility follows the official endpoint reference; an actual account downgrade after temporary hackathon access has not been performed.

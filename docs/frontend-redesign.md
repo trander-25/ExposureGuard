@@ -79,4 +79,4 @@ Additional captures: `bright-initial-*.png`, `bright-result-*.png`, `bright-toke
 
 ## Remaining limits
 
-The site is running locally, not publicly deployed. Actual upstream availability and AI interpretations are not guaranteed; validated fallback states remain necessary. Coverage remains six curated assets and ten reviewed wrappers, with dated partial SPY holdings. Rate limits/caches remain process-local. Existing recordings predate the redesign; updated capture scripts are available but no new narrated video or published URL is claimed. First-use comprehension targets remain design goals, not invented research outcomes.
+This report records local production checks of an earlier frontend build. The submitted release is publicly deployed with an English-narrated demo; see [published project materials](HACKATHON-SUBMISSION.md). Coverage in the recorded build was six curated assets and ten reviewed wrappers, with dated partial SPY holdings. Upstream availability and AI interpretation limits, process-local quotas and the distinction between design goals and measured user research still apply.

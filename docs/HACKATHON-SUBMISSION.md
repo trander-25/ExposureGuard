@@ -1,33 +1,46 @@
-# Hackathon submission checklist
+# Hackathon submission record
 
-Track: **Real World Assets**. Product: **Exposure Guard — RWA Portfolio Exposure**.
+Exposure Guard helps you understand the underlying assets and issuers behind RWA tokens before adding capital. This page records the completed hackathon submission and its product description.
+
+**Hackathon:** Build with CMC: API Hackathon
+
+**Track:** Real World Assets (RWA)
+
+**Submission status:** Complete, confirmed by the project owner.
+
+## Project links
+
+- [Live application](https://exposure-guard-flame.vercel.app/)
+- [Demo video](https://www.youtube.com/watch?v=IfY7aHAR28g)
+- [DoraHacks submission](https://dorahacks.io/build/53880)
+- [X/Twitter post](https://x.com/Ramboo2525/status/2130715360404050226)
+- [Public repository](https://github.com/trander-25/ExposureGuard)
 
 Official organizer page: [Build with CMC API Hackathon, Round 2](https://coinmarketcap.com/api/resources/api-hackathon-2026-11/). Submission portal: [DoraHacks](https://dorahacks.io/hackathon/coinmarketcap-api-202611).
 
-The organizer lists submission close as **9 December 2026, 23:59 UTC**, which is **10 December 2026, 06:59 in Asia/Saigon**. Check the live portal before submitting. Automated DoraHacks access encountered a human-verification page; no security check was bypassed and form-specific requirements remain for the owner to inspect.
+The organizer listed submission close as **9 December 2026, 23:59 UTC**, equivalent to **10 December 2026, 06:59 in Asia/Saigon**.
 
-## Readiness and remaining owner actions
+## Submission materials
 
-| Deliverable | Local preparation | External/manual action |
+| Material | Status | Reference |
 |---|---|---|
-| Working product | [Verified live Vercel frontend](https://exposure-guard-tranders-projects.vercel.app), [Render backend](https://exposure-guard-api.onrender.com/api/health) | Include the live app URL in the entry |
-| Public source | [Published public GitHub repository](https://github.com/trander-25/ExposureGuard), complete English README, environment example and secret scanner | Include the repository URL |
-| Demo | Actual screenshots, a 62.44-second silent recording and English narration script | Narrate/review if desired, upload and verify the actual video URL |
-| Endpoint list | Exact map and quotes paths in README and Data & API | Include those two product endpoints in the submission |
-| Actual API evidence | In-product limited excerpt and local selected-field evidence | Include limited relevant evidence; review licensing of archived research dumps before public redistribution |
-| Feedback | API_FEEDBACK.md records observed benefits and limitations | Paste/link the actual feedback |
-| Track | Real World Assets | Select it in DoraHacks |
-| X/Twitter post | Draft below | Post using the actual DoraHacks and video URLs with #BuildwithCMC |
-| X post URL | Not published | Paste the actual post URL into DoraHacks |
-| Submission | Draft below | Review the portal, submit and verify acceptance |
+| Working product | Deployed | [Live application](https://exposure-guard-flame.vercel.app/) |
+| Public source | Published | [GitHub repository](https://github.com/trander-25/ExposureGuard) |
+| Demo video | Published | [English walkthrough](https://www.youtube.com/watch?v=IfY7aHAR28g) |
+| Endpoint list | Documented | [CMC integration](API_INTEGRATION.md) |
+| Actual API evidence | Recorded | [Authenticated call evidence](../evidence/submission-api.json) |
+| API feedback | Documented | [Benefits, challenges and suggestions](API_FEEDBACK.md) |
+| Track | Selected | Real World Assets (RWA) |
+| X/Twitter post | Published | [Project post](https://x.com/Ramboo2525/status/2130715360404050226) |
+| DoraHacks entry | Submitted | [Exposure Guard submission](https://dorahacks.io/build/53880) |
 
-The owner authorized and completed GitHub publication and the Vercel/Render deployments through the agent. The actual app and repository URLs above were verified. No social post, uploaded video or hackathon entry has been published; those remain separate owner actions.
+The project owner supplied the public links and confirmed that the submission is complete. Technical verification results are recorded separately in [the engineering review](HACKATHON-REVIEW.md).
 
 ## Judging priorities
 
-The official organizer page assigns working product 30 points, usefulness 25, interesting API integration 20, code/documentation 15 and presentation 10. The demo should lead with the working gold/NVIDIA concentration example, then show CMC identity/provenance and editing/explorer behavior.
+The official organizer page assigns working product 30 points, usefulness 25, interesting API integration 20, code/documentation 15 and presentation 10. The demo illustrates the gold/NVIDIA concentration example, CMC provenance, automatic interpretation and portfolio editing.
 
-## Draft project description
+## Project description
 
 ### Project name
 
@@ -84,20 +97,20 @@ CMC's map and quotes endpoints enabled identity-aware exposure grouping and curr
 
 The available repository history begins with `8fbc8c9` on 9 December 2026 and already includes the CMC client and exposure engine. Subsequent commits add grounded AI (`d14bc0e`), real-only production behavior (`b160313`), broader real-token coverage (`c6ace7b`), the quantity-based workspace and split deployment (`60f24ce`), and the current freshness/readiness improvements. No earlier non-CMC baseline or work outside this history is asserted. [Contribution details](../README.md#contributions-recorded-for-the-hackathon).
 
-### Recommended track
+### Selected track
 
-**Real World Assets.** Canonical RWA references, issuer relationships and token quotes directly drive the main workflow. The owner still needs to select this track in the actual submission form.
+**Real World Assets (RWA).** Canonical RWA references, issuer relationships and token quotes drive the main workflow.
 
-### Demo video outline
+### Published demo walkthrough
 
 1. Show the hypothetical $10,000 portfolio and explain why two gold tokens still mean 70% gold.
-2. Reset, explicitly select NVDAB and add $5,000: Gold/NVIDIA tie at 46.7%; bStocks becomes 40%.
+2. Select NVDAB and preview $5,000: Gold/NVIDIA tie at 46.7%; bStocks becomes 40%.
 3. Show automatic AI interpretation and its actual source evidence.
-4. Change to gold, then zero; show that saved holdings remain unchanged.
-5. Edit a quantity, Undo and use Explorer to choose a real token.
-6. Open Data & API and Methodology to show timestamps, exact endpoints and limits.
+4. Search gold in Explore to inspect real token candidates.
+5. Open a holding's quantity editor and cancel without changing saved holdings.
+6. Open Data & API to show timestamps, exact endpoints and actual response evidence.
 
-Use [the English narration script](DEMO_SCRIPT.md). Video URL: **OWNER ACTION — upload and verify a public URL**. DoraHacks project URL: **OWNER ACTION — create the entry and copy its actual URL**. X post URL: **OWNER ACTION — publish the required post, then paste its actual URL into the form**. These are missing deliverables, not working links.
+Watch [the published demo](https://www.youtube.com/watch?v=IfY7aHAR28g) or follow [the walkthrough](DEMO_SCRIPT.md). The actual submission and social post are linked above.
 
 ## Exact product endpoints
 
@@ -106,22 +119,14 @@ Use [the English narration script](DEMO_SCRIPT.md). Video URL: **OWNER ACTION �
 
 Both are documented on Basic and above. The implementation does not depend on premium market-pair or historical endpoints. A real account downgrade has not been performed.
 
-## Draft X post
+## Published X post
 
-Built Exposure Guard for #BuildwithCMC: see the asset and issuer concentration behind RWA tokens, and simulate an investment before committing capital.
+The project announcement is available in [the published X/Twitter post](https://x.com/Ramboo2525/status/2130715360404050226). See [the social publication record](X_POST.md) for its associated project links.
 
-DoraHacks: [insert the actual submitted project URL]
-
-Demo video: [insert the actual uploaded video URL]
-
-The bracketed text is a drafting instruction, not a published URL. Replace it before posting, then submit the resulting X post URL in DoraHacks.
-
-## Known qualifications to disclose
+## Technical scope
 
 - Initial amounts are hypothetical allocations; token identities and market quotes are real.
 - Primary ETF grouping is by the reference fund, without complete constituent look-through.
 - The two pinned Circle/NVIDIA bStocks identities were reviewed against official issuer documentation; other unreviewed instruments remain unresolved.
 - Concentration is not an overall risk, safety or suitability assessment.
 - Cache and rate limits are per process. Basic endpoint availability is documented; the owner must retain valid account access.
-- No wireframe image was attached, so direct image comparison is unverified.
-- App, backend and public repository URLs are verified. Uploaded video, X post and DoraHacks entry URLs remain owner actions until verified.

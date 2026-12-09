@@ -2,7 +2,7 @@
 
 # Verification record
 
-Run date: 2026-12-09. This file reports actual checks and distinguishes local readiness from external submission.
+Run date: 2026-12-09. This file preserves actual checks from earlier application builds. The [engineering review](HACKATHON-REVIEW.md) records the later release, and the [submission record](HACKATHON-SUBMISSION.md) lists the completed hackathon entry.
 
 Current bright frontend rebuild: **30 actual-provider frontend checks and 14 real-data E2E checks passed** on the production build. Six viewport captures include desktop fold assertions at 1440×900, 1366×768 and 1280×720. The full path includes actual CMC identity comparison, real DeepSeek reports, pending-request cancellation, evidence, storage, genuine missing-credential servers and selected axe checks. See [research, before/after and complete verification](frontend-redesign.md), `evidence/bright-frontend-verification.json` and `evidence/bright-e2e-verification.json`. Backend, financial engine and original portfolio persistence are unchanged.
 
@@ -18,7 +18,7 @@ The earlier guided-product update passed **eight actual-provider UX checks** and
 
 ## Financial/API tests
 
-All **64 Vitest tests passed**: 40 financial/domain and 24 API/cache/transport checks. Coverage includes reference exposure, multiple issuers, duplicate underlyings, partial/unmapped/unknown ETF data, invalid values, stable identities, add-capital/replacement invariants, observed CMC parsing, null/missing fields, HTTP/status errors, bounded retries, a real AbortSignal timeout, caching and in-flight deduplication. Typecheck, ESLint and production build passed. Formatting is checked separately. npm audit reported zero vulnerabilities. GitHub CI is configured but has not run remotely.
+All **64 Vitest tests passed**: 40 financial/domain and 24 API/cache/transport checks. Coverage includes reference exposure, multiple issuers, duplicate underlyings, partial/unmapped/unknown ETF data, invalid values, stable identities, add-capital/replacement invariants, observed CMC parsing, null/missing fields, HTTP/status errors, bounded retries, a real AbortSignal timeout, caching and in-flight deduplication. Typecheck, ESLint and production build passed. Formatting is checked separately. npm audit reported zero vulnerabilities. Successful GitHub CI for the later published release is linked in [the engineering review](HACKATHON-REVIEW.md).
 
 ## Browser checks
 
@@ -38,7 +38,7 @@ A later fast production run sampled the opening during its opacity entrance and 
 
 Local key exists only in ignored .env. Server-only boundaries protect CMC transport and credentials. Actual credential bytes are scanned against source/build artifacts and Git history without printing the secret. Four public local HTML/API responses were also checked for credential leakage, including invalid input. Fixed upstream host/endpoints and validated bounded query parameters prevent an arbitrary proxy. Browser simulations make no upstream requests. Raw CMC error messages are not returned. React escapes displayed external names. External new-window links use noreferrer.
 
-Credit budgets and caches are process-local; public multi-instance traffic needs platform-level limits. No distributed enforcement, complete legal risk review or full ETF coverage is claimed. External account authentication, publication and final form submission remain human steps.
+Credit budgets and caches are process-local; public multi-instance traffic needs platform-level limits. No distributed enforcement, complete legal risk review or full ETF coverage is claimed. The project owner has completed publication and hackathon submission; [public materials](HACKATHON-SUBMISSION.md).
 
 
 ## ExposureGuard AI upgrade

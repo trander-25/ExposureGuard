@@ -1,13 +1,18 @@
-> Historical build record. Current product behavior and verification are documented in [RELEASE-REPORT.md](RELEASE-REPORT.md), [METHODOLOGY.md](METHODOLOGY.md) and [HACKATHON-SUBMISSION.md](HACKATHON-SUBMISSION.md). Earlier screenshots, figures, controls and video paths below are retained as history.
+# Published X/Twitter post
 
-# X post draft
+The Exposure Guard project announcement is published at [Ramboo2525 on X](https://x.com/Ramboo2525/status/2130715360404050226). The project owner confirmed the completed hackathon submission.
 
-Different tokens can hide the same exposure.
+**Hackathon:** Build with CMC: API Hackathon
 
-ExposureGuard AI uses @CoinMarketCap RWA identities + DeepSeek Flash to explain how your next trade changes underlying and issuer concentration.
+**Track:** Real World Assets (RWA)
 
-[DORAHACKS_SUBMISSION_URL]
-[DEMO_VIDEO_URL]
-#BuildwithCMC
+## Associated project links
 
-Replace links, check the final platform character count, publish from your account, then paste the X URL into DoraHacks. This draft has not been posted.
+- [Live application](https://exposure-guard-flame.vercel.app/)
+- [Demo video](https://www.youtube.com/watch?v=IfY7aHAR28g)
+- [DoraHacks submission](https://dorahacks.io/build/53880)
+- [X/Twitter post](https://x.com/Ramboo2525/status/2130715360404050226)
+
+Exposure Guard uses real CoinMarketCap RWA identities and individual token quotes to show shared underlying and issuer exposure. Its investment preview preserves saved holdings, while DeepSeek interprets the verified calculations.
+
+[Submission record](HACKATHON-SUBMISSION.md) · [Product overview](../README.md).

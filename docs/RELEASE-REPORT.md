@@ -2,14 +2,14 @@
 
 Verified on 9 December 2026. This report distinguishes executed checks from scope limits. Detailed real-provider and public-deployment evidence is linked below.
 
-This report records the earlier deployed baseline and its 147-test verification. The subsequent freshness, startup recovery, portable CI integrity and submission review is documented in [Hackathon readiness review](HACKATHON-REVIEW.md), including the newer test totals and remaining submission requirements.
+This report records the earlier deployed baseline and its 147-test verification. The subsequent freshness, startup recovery and portable CI integrity checks are documented in [the engineering review](HACKATHON-REVIEW.md), including the newer test totals. The [submission record](HACKATHON-SUBMISSION.md) contains the completed hackathon entry and public links.
 
 ## Running application
 
-- Frontend: [Vercel production](https://exposure-guard-tranders-projects.vercel.app).
+- Frontend: [Vercel production](https://exposure-guard-flame.vercel.app/).
 - Backend: [Render health](https://exposure-guard-api.onrender.com/api/health).
 - Public source: [trander-25/ExposureGuard](https://github.com/trander-25/ExposureGuard).
-- Additional verified Vercel alias: https://exposure-guard-flame.vercel.app.
+- Additional verified Vercel alias: [original production alias](https://exposure-guard-tranders-projects.vercel.app).
 - Render service: exposure-guard-api, Singapore, free plan.
 - Both services are connected to main. Initial deployed source commit: 60f24ce; subsequent documentation/evidence commits are verified separately in the deployment record.
 
@@ -91,7 +91,7 @@ Current public screenshots: [desktop](screenshots/deployment/portfolio-1440.png)
 
 The release screenshot directory contains six workspace sizes, dimension tabs, Explorer, documentation, before/after chooser states, anchored navigation, 80 holdings, expanded precision comparison, zero investment and genuine provider-unavailable states. Draft/before images are historical evidence, not the shipped UI.
 
-A 62.44-second silent browser recording of the actual CMC/DeepSeek flow is available locally as docs/demo-recording/exposure-guard-release.mp4 and .webm, ignored by Git. Its first frame was inspected. [Recording evidence](../evidence/release-demo-recording.json) · [English narration and recording instructions](DEMO_SCRIPT.md).
+The [published demo](https://www.youtube.com/watch?v=IfY7aHAR28g) includes English narration and subtitles. [Walkthrough](DEMO_SCRIPT.md). The earlier [recording evidence](../evidence/release-demo-recording.json) describes the historical baseline; local video assets remain outside Git.
 
 ## Documentation
 
@@ -99,14 +99,13 @@ README.md now provides the product explanation, live URLs, walkthrough, reproduc
 
 Architecture, Methodology, API integration/feedback, Deployment, Demo script, Vercel setup and Hackathon submission documents were refreshed. Earlier UI/verification records are clearly marked historical.
 
-## Remaining owner submission actions
+## Completed hackathon submission
 
-Public repository and application are available. Upload/review the demo video, create the required X post using the actual DoraHacks and video URLs with #BuildwithCMC, paste the X URL in the portal, select Real World Assets and submit. No social message, video upload or hackathon entry has been published by this work. [Checklist and drafts](HACKATHON-SUBMISSION.md).
+Exposure Guard is submitted to the **Real World Assets (RWA)** track. The project owner confirmed completion and supplied the [DoraHacks entry](https://dorahacks.io/build/53880), [demo video](https://www.youtube.com/watch?v=IfY7aHAR28g) and [X/Twitter post](https://x.com/Ramboo2525/status/2130715360404050226). [Full submission record](HACKATHON-SUBMISSION.md).
 
-## Limitations and blockers
+## Technical limitations
 
 - No wireframe image was attached. The written hierarchy was implemented; direct image matching remains unverified.
-- DoraHacks displayed human verification to automated access. Portal-specific inspection/submission remain owner actions.
 - Basic endpoint compatibility follows official documentation; a real account downgrade was not performed.
 - Initial amounts are hypothetical. Missing/stale quotes remain unvalued. Raw chain scaling and corporate-action multipliers are not normalized; use displayed tradable units.
 - Full fund constituents, unsupported payoffs/chain relationships, custody, reserves, solvency, ownership, redemption, liquidity, correlations and regulatory suitability are outside verified scope.

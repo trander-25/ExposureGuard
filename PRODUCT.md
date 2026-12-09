@@ -13,7 +13,9 @@ RWA Portfolio Risk Intelligence for comparing the asset and issuer exposure behi
 - There is no wallet, authentication, execution, price prediction, KYC, chatbot or independent verification of ownership, reserves or solvency.
 
 ## Surface and users
-English interface for international users; Vietnamese implementation reports. Light financial dashboard with compact four-card summary and two-column workspace; Explorer and professional public documentation share the navigation. The written release brief controls layout. No wireframe image was attached, so direct image comparison remains unverified.
+English interface and documentation for international readers. The light financial dashboard uses a compact four-card summary and two-column workspace. Explorer and public documentation share the navigation.
 
 ## Boundaries
-RWA hackathon track. Core endpoints are documented Basic-compatible. Cache and quotas are process-local. No public repository, deployed URL, uploaded video, social post or submission is invented or published without owner authorization. Product usefulness and first-use comprehension have not been established by a user study.
+The project is submitted to the Real World Assets (RWA) track of Build with CMC: API Hackathon. [Published project materials](docs/HACKATHON-SUBMISSION.md) include the live application, narrated demo, DoraHacks entry and X post.
+
+Core endpoints are documented Basic-compatible. Cache and quotas are process-local. Product usefulness and first-use comprehension have not been established by a user study.

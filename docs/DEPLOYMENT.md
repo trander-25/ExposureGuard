@@ -4,6 +4,8 @@ The free backend can sleep between visits. While its first quote request waits, 
 
 ## Placement
 
+The submitted live application uses [exposure-guard-flame.vercel.app](https://exposure-guard-flame.vercel.app/). The backend health endpoint is [exposure-guard-api.onrender.com/api/health](https://exposure-guard-api.onrender.com/api/health). [Hackathon entry and public materials](HACKATHON-SUBMISSION.md).
+
 One Next.js codebase runs locally as a full-stack app. Production is split:
 
 - **Vercel:** pages, static assets and a fixed before-files API rewrite.
@@ -67,4 +69,4 @@ AI has a 32 KiB request cap, 100-holding limit, bounded model context/output, te
 
 A health response tests process/configuration, not upstream connectivity. Retain valid CMC access after temporary hackathon entitlements expire; Basic compatibility is documented, not demonstrated by an actual account downgrade.
 
-The owner authorized GitHub push and both deployments on 9 December 2026. Video uploads, social posts and hackathon submission are separate actions.
+GitHub publication and both deployments are complete. The project owner also confirmed the completed hackathon submission; its published video, DoraHacks entry and X post are listed in [the submission record](HACKATHON-SUBMISSION.md).

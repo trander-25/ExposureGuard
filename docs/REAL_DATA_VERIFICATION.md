@@ -27,7 +27,7 @@ The failure checks exercise actual missing-credential configurations. They are n
 
 ## Runtime guarantees and limits
 
-Application code accepts only a nonempty validated live/cached CMC catalog, consistent identities and valid response/retrieval times within fifteen minutes. No expired-cache recovery or demo fallback is used. A failed CMC request stops analysis; entered portfolio positions remain stored. The frontend refreshes every five minutes. Cached means an actual prior response, preserving its original times; it does not mean synthetic data.
+The recorded build accepts only a nonempty validated live/cached CMC catalog, consistent identities and valid response/retrieval times within fifteen minutes. No expired-cache recovery or demo fallback is used. A failed CMC request stops analysis; entered portfolio positions remain stored. That build refreshed every five minutes; the submitted release checks each minute, as described in [CMC integration](API_INTEGRATION.md). Cached means an actual prior response, preserving its original times; it does not mean synthetic data.
 
 Individual prices still have independent source timestamps; quantity mode requires a positive fresh token-specific quote. Missing prices remain unavailable. USD notionals and example allocations are explicitly hypothetical user inputs, not wallet holdings. SPY constituent weights are a real, partial State Street snapshot dated 2026-12-07, not a live holdings feed.
 

@@ -1,15 +1,30 @@
-> Historical build record. Current product behavior and verification are documented in [RELEASE-REPORT.md](RELEASE-REPORT.md), [METHODOLOGY.md](METHODOLOGY.md) and [HACKATHON-SUBMISSION.md](HACKATHON-SUBMISSION.md). Earlier screenshots, figures, controls and video paths below are retained as history.
+# Review Exposure Guard in two minutes
 
-# Judge ExposureGuard AI in 60 seconds.
+Exposure Guard shows the assets and issuers behind tokenized holdings, then previews how new capital changes their concentration. The project is submitted to the Real World Assets (RWA) track of Build with CMC: API Hackathon.
 
-1. Open the supplied deployed link, or run `npm ci` then `npm run dev` and open http://localhost:3000.
-2. Review the automatically initialized **Starter portfolio** (or open **Edit → Reset portfolio** to restore it). These are hypothetical $3,000 NVDAx, $2,000 TSLAx and $5,000 PAXG positions.
-3. Retain the default purchase, **NVDAon**, **$2,000** and click **Analyze impact**.
-4. NVIDIA changes **30% → 41.67%, +11.67 pp**. Backed issuer allocation changes **50% → 41.67%**. Reference assets stay **3 → 3**; known issuers change **2 → 3**.
-5. In **Investment insights**, review/check the provider disclosure and click **Generate insights**. Optional investigation enables one extra bounded native tool-planning request. Open a finding's evidence and trusted metrics; numbers come from backend calculations, not model arithmetic.
-6. Open the insight processing record, then Data sources → Relationships. Select Backed Assets to see both NVIDIA and Tesla connections.
-7. Inspect CMC timestamps and stable IDs in **Data sources**.
+## Project links
 
-The secondary **Load ETF portfolio** button preserves the ETF-overlap demonstration. It uses a partial SPY snapshot dated 2026-12-07: NVIDIA 5.07%, undisclosed residual 64.21%, two named unmapped constituents. Adding $2,000 NVDAon changes NVIDIA 42.028% → 51.69%; replacing $2,000 NVDAx preserves it while Ondo goes 40% → 60%.
+- [Live application](https://exposure-guard-flame.vercel.app/)
+- [Demo video](https://www.youtube.com/watch?v=IfY7aHAR28g)
+- [DoraHacks submission](https://dorahacks.io/build/53880)
+- [X/Twitter post](https://x.com/Ramboo2525/status/2130715360404050226)
 
-AI failure leaves the deterministic analysis available when real CMC data is present and displays an explicit unavailable state. CMC failure blocks analysis and returns HTTP 503. No demo catalog is substituted. See REAL_DATA_VERIFICATION.md for fifteen checks using actual providers and production browsers without request interception.
+## Follow the worked example
+
+1. Open the live application. If the backend is starting, the workspace continues automatically when genuine quotes arrive.
+2. Click **Reset** to initialize the hypothetical $10,000 allocation from current individual token prices: $4,000 PAX Gold, $3,000 Tether Gold, $2,000 NVIDIA xStock and $1,000 Circle bStocks.
+3. Review **Underlying asset**, **Issuer** and **Asset class**. Two gold tokens share one gold reference and together represent 70% gold.
+4. Select **NVIDIA Tokenized bStocks (NVDAB)** and enter **$5,000**. The preview brings NVIDIA from 20% to 46.67%, gold from 70% to 46.67%, and bStocks issuer exposure from 10% to 40%. Saved holdings stay unchanged.
+5. Click **Simulate investment** for automatic DeepSeek interpretation of the verified comparison. Open **View sources & insight details** to inspect its evidence.
+6. Open **Explore** to search real tokens. Use **Add asset** or a holding's edit action to manage your own quantities.
+7. Open **Data & API** for actual endpoints, response timestamps and evidence. Open **Methodology** for formulas and coverage limits.
+
+Saved quantities revalue as quotes refresh, so reset immediately before reproducing the initial figures. A returning session can select another NVIDIA wrapper; choose NVDAB explicitly.
+
+## Verify the data and calculations
+
+CoinMarketCap supplies RWA identities, issuer relationships and individual token quotes through GET `/v5/real-world-assets/map` and GET `/v5/real-world-assets/quotes/latest`. The backend authenticates and validates responses; portfolio calculations use those verified inputs.
+
+The initial amounts are hypothetical allocations. Token identities and market prices are real. A $5,000 gold addition produces 80% gold; a zero investment leaves exposure unchanged. Missing or expired prices remain unavailable, with no substitute sample feed. AI failure leaves deterministic results usable when valid CMC data is present.
+
+[Actual API evidence and reproduction](API_INTEGRATION.md#judge-verification) · [Financial methodology](METHODOLOGY.md) · [Recorded engineering checks](HACKATHON-REVIEW.md) · [Completed submission record](HACKATHON-SUBMISSION.md).

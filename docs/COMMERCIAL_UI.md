@@ -41,4 +41,4 @@ Evidence: evidence/commercial-ui-verification.json, evidence/commercial-ai-respo
 
 ## Limits
 
-Automated/browser checks do not establish complete WCAG certification or measured usability with real users. The five/ten/thirty/sixty-second targets remain design goals, not measured user-performance claims. Existing product limits remain: six curated assets, ten reviewed wrappers, partial dated SPY holdings, process-local quotas and possible provider/model unavailability. Public deployment and user research remain separate steps.
+Automated/browser checks do not establish complete WCAG certification or measured usability with real users. The five/ten/thirty/sixty-second targets remain design goals. This recorded build covered six curated assets and ten reviewed wrappers, with partial dated SPY holdings. Process-local quotas and possible provider/model unavailability remain technical limits. The submitted release and its public demo are linked in [the submission record](HACKATHON-SUBMISSION.md).

@@ -34,4 +34,4 @@ Run the production server on port 3001, then `npm run verify:polish`. It uses ac
 
 Results: [verification JSON](../evidence/polish-verification.json), [real DeepSeek response](../evidence/polish-real-insights.json), screenshots under `docs/screenshots/polish/`. Fourteen existing desktop/mobile E2E checks passed with actual CMC data and automatic insights. Production build, TypeScript, ESLint and formatting checks are also run. These checks do not certify all devices, all accessibility requirements or future upstream availability.
 
-The application runs locally. Credentials remain server-only in ignored `.env`. Caches and rate limits are process-local. Public deployment is outside this change.
+These checks used a local production build. The submitted application is publicly deployed; see [the submission record](HACKATHON-SUBMISSION.md). Credentials remain server-only in ignored environment files. Caches and rate limits are process-local.
