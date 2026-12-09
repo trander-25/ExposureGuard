@@ -15,7 +15,9 @@
     "security:scan": "tsx scripts/secret-scan.ts",
     "test:e2e:live": "playwright test --grep @live",
     "capture:demo": "node scripts/capture-demo.mjs",
-    "format:check": "prettier --check src scripts tests *.ts *.mjs package.json"
+    "format:check": "prettier --check src scripts tests *.ts *.mjs package.json",
+    "deepseek:smoke": "tsx scripts/deepseek-smoke-test.ts",
+    "ai:smoke": "tsx scripts/ai-http-smoke.ts"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.2",

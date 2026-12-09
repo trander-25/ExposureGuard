@@ -3,7 +3,11 @@ import { execFileSync } from 'node:child_process';
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 nextEnv.loadEnvConfig(process.cwd());
-const secret = process.env.CMC_API_KEY || process.env.COINMARKETCAP_API_KEY;
+const secrets = [
+  process.env.CMC_API_KEY || process.env.COINMARKETCAP_API_KEY,
+  process.env.DEEPSEEK_API_KEY,
+].filter((v): v is string => !!v);
+const secret = secrets[0];
 if (!secret)
   throw new Error('Configure the local API key before verifying absence from public artifacts.');
 const tracked = execFileSync('git', ['ls-files', '-co', '--exclude-standard', '-z'], {
@@ -27,7 +31,7 @@ await walk('.next/static');
 let leaks = 0;
 for (const file of files) {
   const bytes = await readFile(file);
-  if (bytes.includes(Buffer.from(secret))) {
+  if (secrets.some((key) => bytes.includes(Buffer.from(key)))) {
     console.error(`Credential found in ${file}`);
     leaks++;
   }
@@ -38,7 +42,7 @@ const commits = execFileSync('git', ['rev-list', '--all'], { encoding: 'utf8' })
   .filter(Boolean);
 for (const commit of commits) {
   const archive = execFileSync('git', ['archive', commit], { maxBuffer: 100 * 1024 * 1024 });
-  if (archive.includes(Buffer.from(secret))) {
+  if (secrets.some((key) => archive.includes(Buffer.from(key)))) {
     console.error(`Credential present in commit ${commit}`);
     leaks++;
   }
@@ -51,7 +55,8 @@ if (process.env.SECURITY_SCAN_URL) {
     throw new Error('Response scanning is limited to the local application.');
   for (const route of ['/', '/api/quotes', '/api/health', '/api/quotes?ids=999999']) {
     const response = await fetch(new URL(route, base), { signal: AbortSignal.timeout(10000) });
-    if ((await response.text()).includes(secret)) {
+    const responseText = await response.text();
+    if (secrets.some((key) => responseText.includes(key))) {
       console.error(`Credential found in local response ${route}`);
       leaks++;
     }
@@ -61,5 +66,5 @@ if (process.env.SECURITY_SCAN_URL) {
 if (leaks) process.exitCode = 1;
 else
   console.log(
-    `Secret scan passed: ${files.size} source/build artifacts, ${commits.length} Git commits, .env ignored. No credential printed.`,
+    `Secret scan passed: ${files.size} source/build artifacts, ${commits.length} Git commits, .env ignored. Both configured provider keys checked; no credential printed.`,
   );

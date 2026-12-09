@@ -22,6 +22,8 @@ export function analyzePortfolio(
   const underlying = new Map<string, Allocation>();
   const issuers = new Map<string, Allocation>();
   const tokenRows = new Map<string, Allocation>();
+  const categories = new Map<string, Allocation>();
+  const referenceIds = new Set<number>();
   const warnings = new Set<string>();
   const totalValueUsd = sum(positions.map((p) => p.valueUsd));
   function put(
@@ -57,6 +59,17 @@ export function analyzePortfolio(
     const token = tokenIndex.get(position.cryptoId);
     const identityValid = !!token && token.rwaId === position.rwaId;
     const asset = identityValid ? assetIndex.get(token.rwaId) : undefined;
+    if (asset) referenceIds.add(asset.rwaId);
+    const category = asset?.assetType || 'unknown';
+    put(
+      categories,
+      category,
+      category === 'unknown' ? 'Unknown asset class' : category.replaceAll('_', ' '),
+      category,
+      position.valueUsd,
+      undefined,
+      category === 'unknown',
+    );
     const makeContribution = (
       id: string,
       type: Contribution['type'],
@@ -182,11 +195,29 @@ export function analyzePortfolio(
   const unresolvedExposureUsd = sum(
     underlyingAllocation.filter((r) => r.unresolved).map((r) => r.valueUsd),
   );
+  const issuerAllocation = finish(issuers);
+  const assetClassAllocation = finish(categories);
+  const tokenAllocation = finish(tokenRows);
+  const hhi = (rows: Allocation[]) =>
+    sum(
+      rows
+        .filter((r) => !r.unresolved && r.id !== 'unknown')
+        .map((r) => (r.weightPercent / 100) ** 2),
+    );
   return {
     totalValueUsd,
-    tokenAllocation: finish(tokenRows),
+    tokenAllocation,
     underlyingAllocation,
-    issuerAllocation: finish(issuers),
+    issuerAllocation,
+    assetClassAllocation,
+    uniqueUnderlyingCount: referenceIds.size,
+    uniqueIssuerCount: issuerAllocation.filter((r) => r.id !== 'unknown').length,
+    concentration: {
+      tokenHhi: hhi(tokenAllocation),
+      knownUnderlyingHhi: hhi(underlyingAllocation),
+      knownIssuerHhi: hhi(issuerAllocation),
+      knownAssetClassHhi: hhi(assetClassAllocation),
+    },
     duplicateExposureGroups: underlyingAllocation.filter(
       (r) => !r.unresolved && new Set(r.contributions.map((c) => c.cryptoId)).size > 1,
     ),

@@ -1,5 +1,11 @@
 # CoinMarketCap integration
 
+## AI upgrade delta
+
+The application now uses a fixed six-ID batch: 1,2,3,7,14,86, adding verified Tesla identities. The additional actual targeted request used rwa_id=14,convert=USD, returned HTTP 200 / status string zero and reported one credit; see evidence/cmc-tesla.json. The earlier five-asset evidence below is preserved as the original capture. Public quote requests accept at most six allowlisted IDs; supported wrappers expand to ten.
+
+POST /api/analyst is a bounded application-specific endpoint, not a CMC or LLM proxy. It reuses the CMC catalog and recomputes every financial result before sending relevant evidence to DeepSeek. See AI_INTEGRATION.md for the separate provider integration. No issuer/list/info or historical CMC endpoint was added or claimed merely to increase an endpoint count.
+
 Actual endpoints called:
 
 | Endpoint | Purpose | Observed smoke HTTP / CMC status | Credits |
@@ -23,7 +29,7 @@ Observed schema: `data.rwa_assets[]` with numeric rwa_id, name, symbol, slug, as
 - `/api/assets?q=NVIDIA`: bounded 80-character search over a cached, fixed five-underlying map. No unrestricted user-controlled CMC parameters.
 - `/api/health`: application/configuration presence only; it does not make a CMC request or assert connectivity.
 
-Search in the UI filters the already loaded catalog, including issuer names, without network requests. Simulations, position edits and amount changes never call CMC. Eight reviewed wrappers cover five underlying assets; additional returned wrappers can be inspected as unreviewed and remain unresolved.
+Search in the UI filters the already loaded catalog, including issuer names, without network requests. Simulations, position edits and amount changes never call CMC. The initial eight reviewed wrappers covered five underlying assets; the upgraded catalog covers ten wrappers across six assets. Additional returned wrappers can be inspected as unreviewed and remain unresolved.
 
 ## Credits and resilience
 

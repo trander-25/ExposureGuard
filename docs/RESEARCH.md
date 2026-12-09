@@ -1,5 +1,7 @@
 # Research and evidence
 
+The AI upgrade adds Tesla xStock 37004 and Tesla Ondo 38029, both referencing CMC rwa_id 14. A real additional quotes request confirmed the Backed and Ondo issuer IDs; the golden scenario combines NVIDIA/Tesla xStocks with PAXG, then proposes NVDAon. Evidence is in evidence/cmc-tesla.json. This expands reviewed wrappers from eight to ten and the reference catalog from five to six. All earlier ETF and validation caveats remain.
+
 Research checked 9 December 2026. Facts, modeling choices and hypotheses are separate below.
 
 ## Documented problem

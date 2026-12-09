@@ -30,6 +30,8 @@ export interface PortfolioPosition {
   cryptoId: number;
   rwaId: number;
   valueUsd: number;
+  inputMode?: 'usd' | 'quantity';
+  quantity?: number;
 }
 export interface ETFHolding {
   constituentId: string;
@@ -74,6 +76,15 @@ export interface ExposureReport {
   tokenAllocation: Allocation[];
   underlyingAllocation: Allocation[];
   issuerAllocation: Allocation[];
+  assetClassAllocation: Allocation[];
+  uniqueUnderlyingCount: number;
+  uniqueIssuerCount: number;
+  concentration: {
+    tokenHhi: number;
+    knownUnderlyingHhi: number;
+    knownIssuerHhi: number;
+    knownAssetClassHhi: number;
+  };
   duplicateExposureGroups: Allocation[];
   unresolvedExposureUsd: number;
   dataCoveragePercent: number;
@@ -107,6 +118,7 @@ export interface SimulationResult {
   after: ExposureReport;
   underlyingChanges: AllocationChange[];
   issuerChanges: AllocationChange[];
+  assetClassChanges: AllocationChange[];
   introducesUnderlying: boolean;
   introducesIssuer: boolean;
   explanation: string;

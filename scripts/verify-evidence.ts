@@ -6,7 +6,7 @@ import { normalizeQuotes } from '../src/lib/cmc/normalizers';
 import { demoCatalog } from '../src/data/demo/catalog';
 const hashes: Record<string, string> = {};
 const updateIntegrity = process.argv.includes('--update-integrity');
-for (const name of ['cmc-map', 'cmc-quotes']) {
+for (const name of ['cmc-map', 'cmc-quotes', 'cmc-tesla']) {
   const path = `evidence/${name}.json`;
   const raw = await readFile(path, 'utf8');
   const evidence = JSON.parse(raw);
@@ -16,7 +16,20 @@ for (const name of ['cmc-map', 'cmc-quotes']) {
   assert.equal(parsed.status.error_code, 0);
   hashes[path] = createHash('sha256').update(raw).digest('hex');
   if (name === 'cmc-quotes') {
-    const catalog = normalizeQuotes(payload, evidence.retrievedAt);
+    const tesla = JSON.parse(await readFile('evidence/cmc-tesla.json', 'utf8'));
+    const combined = {
+      ...payload,
+      data: {
+        rwa_assets: [
+          ...payload.data.rwa_assets,
+          ...tesla.data.rwa_assets.filter(
+            (a: { rwa_id: number }) =>
+              !payload.data.rwa_assets.some((b: { rwa_id: number }) => b.rwa_id === a.rwa_id),
+          ),
+        ],
+      },
+    };
+    const catalog = normalizeQuotes(combined, evidence.retrievedAt);
     for (const expected of demoCatalog.tokens) {
       const actual = catalog.tokens.find((t) => t.cryptoId === expected.cryptoId);
       assert.ok(actual, `Missing demo token ${expected.cryptoId}`);

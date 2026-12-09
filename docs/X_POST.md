@@ -1,12 +1,11 @@
 # X post draft
 
-Different tokens. Same hidden risk.
+Different tokens can hide the same exposure.
 
-Exposure Guard uses @CoinMarketCap's RWA API to show how a token purchase changes underlying exposure and issuer allocation—including ETF overlap.
+ExposureGuard AI uses @CoinMarketCap RWA identities + DeepSeek Flash to explain how your next trade changes underlying and issuer concentration.
 
 [DORAHACKS_SUBMISSION_URL]
 [DEMO_VIDEO_URL]
-
 #BuildwithCMC
 
-Replace placeholders, check the final platform character limit, and publish from your account. Paste the published X URL into DoraHacks. This draft has not been posted.
+Replace links, check the final platform character count, publish from your account, then paste the X URL into DoraHacks. This draft has not been posted.

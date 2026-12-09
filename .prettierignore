@@ -4,7 +4,7 @@ node_modules
 .taste-skill
 .impeccable
 .env*
-evidence
+/evidence
 src/data/etf
 docs/screenshots
 docs/demo-recording

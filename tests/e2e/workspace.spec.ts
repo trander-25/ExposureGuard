@@ -23,7 +23,7 @@ test('exported impact report includes the calculation and source state', async (
 });
 test('purchase and replacement explain different asset and issuer effects', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Same hidden risk');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('behind every token');
   await page.getByRole('button', { name: 'Load example portfolio' }).first().click();
   await page.getByRole('button', { name: 'Analyze transaction' }).click();
   await expect(page.locator('#impact')).toContainText('51.69%');

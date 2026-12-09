@@ -1,0 +1,39 @@
+{
+  "checkedAt": "2026-12-09T10:30:56.593Z",
+  "layout": [
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "model": "deepseek-flash",
+  "aiState": "generated",
+  "originalCmcCreditCount": 1,
+  "finalCompletionUsage": {
+    "promptTokens": 8079,
+    "completionTokens": 1048,
+    "totalTokens": 9127
+  }
+}

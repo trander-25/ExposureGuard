@@ -1,0 +1,27 @@
+{
+  "endpoint": "/chat/completions",
+  "method": "POST",
+  "requestedModel": "deepseek-flash",
+  "thinking": "disabled",
+  "httpStatus": 200,
+  "retrievedAt": "2026-12-09T09:56:24.213Z",
+  "returnedModel": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 37,
+    "total_tokens": 143,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 106
+  },
+  "finishReason": "stop",
+  "response": {
+    "summary": "The evidence indicates the underlying asset is already present, so the underlying identity is not new; only the issuer is new.",
+    "evidenceIds": [
+      "fact:nvidia"
+    ]
+  },
+  "errorCode": null
+}

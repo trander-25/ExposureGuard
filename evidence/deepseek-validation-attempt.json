@@ -1,0 +1,1177 @@
+{
+  "method": "POST",
+  "endpoint": "/chat/completions",
+  "requestedModel": "deepseek-flash",
+  "thinking": "disabled",
+  "retrievedAt": "2026-12-09T10:17:04.804Z",
+  "catalogState": "live",
+  "snapshotId": "7f9f83c7a6937118cab0",
+  "ai": {
+    "state": "unavailable",
+    "report": null,
+    "reason": "AI_SCHEMA_findings_0_metric_ids_too_big",
+    "execution": [
+      {
+        "step": "Backend valuation, identity resolution and deterministic comparison completed",
+        "completedAt": "2026-12-09T10:16:52.382Z"
+      },
+      {
+        "step": "Read-only tool executed: resolve_rwa_token",
+        "completedAt": "2026-12-09T10:16:53.830Z"
+      },
+      {
+        "step": "Read-only tool executed: get_portfolio_snapshot",
+        "completedAt": "2026-12-09T10:16:53.830Z"
+      },
+      {
+        "step": "Read-only tool executed: get_exposure_breakdown",
+        "completedAt": "2026-12-09T10:16:53.831Z"
+      },
+      {
+        "step": "Read-only tool executed: get_related_tokens",
+        "completedAt": "2026-12-09T10:16:53.831Z"
+      },
+      {
+        "step": "DeepSeek Flash response received (attempt 1)",
+        "completedAt": "2026-12-09T10:16:58.384Z"
+      },
+      {
+        "step": "DeepSeek Flash response received (attempt 2)",
+        "completedAt": "2026-12-09T10:17:04.804Z"
+      }
+    ],
+    "usage": null,
+    "returnedModel": null
+  },
+  "metrics": [
+    {
+      "id": "total",
+      "dimension": "portfolio",
+      "label": "Known portfolio value",
+      "unit": "usd",
+      "before": 10000,
+      "after": 12000,
+      "change": 2000,
+      "evidenceIds": [
+        "calc-total",
+        "cmc-4705",
+        "cmc-36992",
+        "cmc-38093",
+        "cmc-37004",
+        "input-values"
+      ]
+    },
+    {
+      "id": "asset-count",
+      "dimension": "underlying",
+      "label": "Unique reference assets",
+      "unit": "count",
+      "before": 3,
+      "after": 3,
+      "change": 0,
+      "evidenceIds": [
+        "calc-asset-count",
+        "cmc-4705",
+        "cmc-36992",
+        "cmc-38093",
+        "cmc-37004",
+        "input-values"
+      ]
+    },
+    {
+      "id": "issuer-count",
+      "dimension": "issuer",
+      "label": "Known issuers",
+      "unit": "count",
+      "before": 2,
+      "after": 3,
+      "change": 1,
+      "evidenceIds": [
+        "calc-issuer-count",
+        "cmc-4705",
+        "cmc-36992",
+        "cmc-38093",
+        "cmc-37004",
+        "input-values"
+      ]
+    },
+    {
+      "id": "new-underlying",
+      "dimension": "underlying",
+      "label": "Introduces an underlying exposure",
+      "unit": "boolean",
+      "before": 0,
+      "after": 0,
+      "change": 0,
+      "evidenceIds": [
+        "calc-new-underlying",
+        "cmc-4705",
+        "cmc-36992",
+        "cmc-38093",
+        "cmc-37004",
+        "input-values"
+      ]
+    },
+    {
+      "id": "new-issuer",
+      "dimension": "issuer",
+      "label": "Introduces an issuer",
+      "unit": "boolean",
+      "before": 0,
+      "after": 1,
+      "change": 1,
+      "evidenceIds": [
+        "calc-new-issuer",
+        "cmc-4705",
+        "cmc-36992",
+        "cmc-38093",
+        "cmc-37004",
+        "input-values"
+      ]
+    },
+    {
+      "id": "underlying-0",
+      "dimension": "underlying",
+      "label": "NVDA allocation",
+      "unit": "percent",
+      "before": 30,
+      "after": 41.66666666666667,
+      "change": 11.666666666666671,
+      "evidenceIds": [
+        "calc-underlying-0",
+        "input-values",
+        "cmc-36992",
+        "cmc-38093"
+      ]
+    },
+    {
+      "id": "underlying-0-usd",
+      "dimension": "underlying",
+      "label": "NVDA value",
+      "unit": "usd",
+      "before": 3000,
+      "after": 5000,
+      "change": 2000,
+      "evidenceIds": [
+        "calc-underlying-0-usd",
+        "input-values",
+        "cmc-36992",
+        "cmc-38093"
+      ]
+    },
+    {
+      "id": "underlying-1",
+      "dimension": "underlying",
+      "label": "GOLD allocation",
+      "unit": "percent",
+      "before": 50,
+      "after": 41.66666666666667,
+      "change": -8.333333333333329,
+      "evidenceIds": [
+        "calc-underlying-1",
+        "input-values",
+        "cmc-4705"
+      ]
+    },
+    {
+      "id": "underlying-1-usd",
+      "dimension": "underlying",
+      "label": "GOLD value",
+      "unit": "usd",
+      "before": 5000,
+      "after": 5000,
+      "change": 0,
+      "evidenceIds": [
+        "calc-underlying-1-usd",
+        "input-values",
+        "cmc-4705"
+      ]
+    },
+    {
+      "id": "underlying-2",
+      "dimension": "underlying",
+      "label": "TSLA allocation",
+      "unit": "percent",
+      "before": 20,
+      "after": 16.666666666666664,
+      "change": -3.3333333333333357,
+      "evidenceIds": [
+        "calc-underlying-2",
+        "input-values",
+        "cmc-37004"
+      ]
+    },
+    {
+      "id": "underlying-2-usd",
+      "dimension": "underlying",
+      "label": "TSLA value",
+      "unit": "usd",
+      "before": 2000,
+      "after": 2000,
+      "change": 0,
+      "evidenceIds": [
+        "calc-underlying-2-usd",
+        "input-values",
+        "cmc-37004"
+      ]
+    },
+    {
+      "id": "issuer-0",
+      "dimension": "issuer",
+      "label": "Ondo Assets allocation",
+      "unit": "percent",
+      "before": 0,
+      "after": 16.666666666666664,
+      "change": 16.666666666666664,
+      "evidenceIds": [
+        "calc-issuer-0",
+        "input-values",
+        "cmc-38093"
+      ]
+    },
+    {
+      "id": "issuer-0-usd",
+      "dimension": "issuer",
+      "label": "Ondo Assets value",
+      "unit": "usd",
+      "before": 0,
+      "after": 2000,
+      "change": 2000,
+      "evidenceIds": [
+        "calc-issuer-0-usd",
+        "input-values",
+        "cmc-38093"
+      ]
+    },
+    {
+      "id": "issuer-1",
+      "dimension": "issuer",
+      "label": "Backed Assets allocation",
+      "unit": "percent",
+      "before": 50,
+      "after": 41.66666666666667,
+      "change": -8.333333333333329,
+      "evidenceIds": [
+        "calc-issuer-1",
+        "input-values",
+        "cmc-36992",
+        "cmc-37004"
+      ]
+    },
+    {
+      "id": "issuer-1-usd",
+      "dimension": "issuer",
+      "label": "Backed Assets value",
+      "unit": "usd",
+      "before": 5000,
+      "after": 5000,
+      "change": 0,
+      "evidenceIds": [
+        "calc-issuer-1-usd",
+        "input-values",
+        "cmc-36992",
+        "cmc-37004"
+      ]
+    },
+    {
+      "id": "issuer-2",
+      "dimension": "issuer",
+      "label": "Paxos allocation",
+      "unit": "percent",
+      "before": 50,
+      "after": 41.66666666666667,
+      "change": -8.333333333333329,
+      "evidenceIds": [
+        "calc-issuer-2",
+        "input-values",
+        "cmc-4705"
+      ]
+    },
+    {
+      "id": "issuer-2-usd",
+      "dimension": "issuer",
+      "label": "Paxos value",
+      "unit": "usd",
+      "before": 5000,
+      "after": 5000,
+      "change": 0,
+      "evidenceIds": [
+        "calc-issuer-2-usd",
+        "input-values",
+        "cmc-4705"
+      ]
+    },
+    {
+      "id": "asset_class-0",
+      "dimension": "asset_class",
+      "label": "stock allocation",
+      "unit": "percent",
+      "before": 50,
+      "after": 58.333333333333336,
+      "change": 8.333333333333336,
+      "evidenceIds": [
+        "calc-asset_class-0",
+        "input-values",
+        "cmc-36992",
+        "cmc-38093",
+        "cmc-37004"
+      ]
+    },
+    {
+      "id": "asset_class-0-usd",
+      "dimension": "asset_class",
+      "label": "stock value",
+      "unit": "usd",
+      "before": 5000,
+      "after": 7000,
+      "change": 2000,
+      "evidenceIds": [
+        "calc-asset_class-0-usd",
+        "input-values",
+        "cmc-36992",
+        "cmc-38093",
+        "cmc-37004"
+      ]
+    },
+    {
+      "id": "asset_class-1",
+      "dimension": "asset_class",
+      "label": "commodity allocation",
+      "unit": "percent",
+      "before": 50,
+      "after": 41.66666666666667,
+      "change": -8.333333333333329,
+      "evidenceIds": [
+        "calc-asset_class-1",
+        "input-values",
+        "cmc-4705"
+      ]
+    },
+    {
+      "id": "asset_class-1-usd",
+      "dimension": "asset_class",
+      "label": "commodity value",
+      "unit": "usd",
+      "before": 5000,
+      "after": 5000,
+      "change": 0,
+      "evidenceIds": [
+        "calc-asset_class-1-usd",
+        "input-values",
+        "cmc-4705"
+      ]
+    },
+    {
+      "id": "coverage",
+      "dimension": "coverage",
+      "label": "Resolved underlying coverage",
+      "unit": "percent",
+      "before": 100,
+      "after": 100,
+      "change": 0,
+      "evidenceIds": [
+        "calc-coverage",
+        "cmc-4705",
+        "cmc-36992",
+        "cmc-38093",
+        "cmc-37004",
+        "input-values"
+      ]
+    },
+    {
+      "id": "unresolved",
+      "dimension": "coverage",
+      "label": "Unresolved underlying value",
+      "unit": "usd",
+      "before": 0,
+      "after": 0,
+      "change": 0,
+      "evidenceIds": [
+        "calc-unresolved",
+        "cmc-4705",
+        "cmc-36992",
+        "cmc-38093",
+        "cmc-37004",
+        "input-values"
+      ]
+    },
+    {
+      "id": "unvalued-count",
+      "dimension": "coverage",
+      "label": "Quantity positions without a valid valuation",
+      "unit": "count",
+      "before": 0,
+      "after": 0,
+      "change": 0,
+      "evidenceIds": [
+        "calc-unvalued-count",
+        "cmc-4705",
+        "cmc-36992",
+        "cmc-38093",
+        "cmc-37004",
+        "input-values"
+      ]
+    },
+    {
+      "id": "underlying-hhi",
+      "dimension": "underlying",
+      "label": "Known underlying HHI (unresolved excluded)",
+      "unit": "hhi",
+      "before": 0.38,
+      "after": 0.3750000000000001,
+      "change": -0.004999999999999893,
+      "evidenceIds": [
+        "calc-underlying-hhi",
+        "cmc-4705",
+        "cmc-36992",
+        "cmc-38093",
+        "cmc-37004",
+        "input-values"
+      ]
+    },
+    {
+      "id": "issuer-hhi",
+      "dimension": "issuer",
+      "label": "Known issuer HHI (unknown issuer excluded)",
+      "unit": "hhi",
+      "before": 0.5,
+      "after": 0.3750000000000001,
+      "change": -0.12499999999999989,
+      "evidenceIds": [
+        "calc-issuer-hhi",
+        "cmc-4705",
+        "cmc-36992",
+        "cmc-38093",
+        "cmc-37004",
+        "input-values"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "cmc-4705",
+      "snapshotId": "7f9f83c7a6937118cab0",
+      "provider": "CoinMarketCap",
+      "endpoint": "/v5/real-world-assets/quotes/latest",
+      "params": {
+        "rwa_id": "1,2,3,7,14,86",
+        "convert": "USD"
+      },
+      "httpStatus": 200,
+      "responseTimestamp": "2026-12-09T10:16:52.669Z",
+      "retrievedAt": "2026-12-09T10:16:52.360Z",
+      "cacheState": "live",
+      "fields": {
+        "crypto_id": 4705,
+        "rwa_id": 1,
+        "issuer_id": "68904c24abae9b5b9fb35815",
+        "symbol": "PAXG",
+        "asset_type": "commodity",
+        "token_price_usd": 3759.368796748491,
+        "source_update": "2026-12-09T10:16:13.238Z",
+        "support": "direct"
+      }
+    },
+    {
+      "id": "cmc-36992",
+      "snapshotId": "7f9f83c7a6937118cab0",
+      "provider": "CoinMarketCap",
+      "endpoint": "/v5/real-world-assets/quotes/latest",
+      "params": {
+        "rwa_id": "1,2,3,7,14,86",
+        "convert": "USD"
+      },
+      "httpStatus": 200,
+      "responseTimestamp": "2026-12-09T10:16:52.669Z",
+      "retrievedAt": "2026-12-09T10:16:52.360Z",
+      "cacheState": "live",
+      "fields": {
+        "crypto_id": 36992,
+        "rwa_id": 2,
+        "issuer_id": "6878977dcbbf471de3366e85",
+        "symbol": "NVDAX",
+        "asset_type": "stock",
+        "token_price_usd": 128.31429958495033,
+        "source_update": "2026-12-09T10:16:13.245Z",
+        "support": "direct"
+      }
+    },
+    {
+      "id": "cmc-38093",
+      "snapshotId": "7f9f83c7a6937118cab0",
+      "provider": "CoinMarketCap",
+      "endpoint": "/v5/real-world-assets/quotes/latest",
+      "params": {
+        "rwa_id": "1,2,3,7,14,86",
+        "convert": "USD"
+      },
+      "httpStatus": 200,
+      "responseTimestamp": "2026-12-09T10:16:52.669Z",
+      "retrievedAt": "2026-12-09T10:16:52.360Z",
+      "cacheState": "live",
+      "fields": {
+        "crypto_id": 38093,
+        "rwa_id": 2,
+        "issuer_id": "688ca4ccabae9b5b9fb3167a",
+        "symbol": "NVDAon",
+        "asset_type": "stock",
+        "token_price_usd": 128.32479420295476,
+        "source_update": "2026-12-09T10:16:13.245Z",
+        "support": "direct"
+      }
+    },
+    {
+      "id": "cmc-37004",
+      "snapshotId": "7f9f83c7a6937118cab0",
+      "provider": "CoinMarketCap",
+      "endpoint": "/v5/real-world-assets/quotes/latest",
+      "params": {
+        "rwa_id": "1,2,3,7,14,86",
+        "convert": "USD"
+      },
+      "httpStatus": 200,
+      "responseTimestamp": "2026-12-09T10:16:52.669Z",
+      "retrievedAt": "2026-12-09T10:16:52.360Z",
+      "cacheState": "live",
+      "fields": {
+        "crypto_id": 37004,
+        "rwa_id": 14,
+        "issuer_id": "6878977dcbbf471de3366e85",
+        "symbol": "TSLAX",
+        "asset_type": "stock",
+        "token_price_usd": 357.1458580182552,
+        "source_update": "2026-12-09T10:16:13.223Z",
+        "support": "direct"
+      }
+    },
+    {
+      "id": "input-values",
+      "snapshotId": "7f9f83c7a6937118cab0",
+      "provider": "User-entered hypothetical portfolio / validated token valuation",
+      "endpoint": null,
+      "params": {},
+      "httpStatus": null,
+      "responseTimestamp": null,
+      "retrievedAt": "2026-12-09T10:16:52.367Z",
+      "cacheState": "request-local",
+      "fields": {
+        "portfolio": [
+          {
+            "id": "position-0",
+            "crypto_id": 36992,
+            "rwa_id": 2,
+            "value_usd": 3000,
+            "input_mode": "usd"
+          },
+          {
+            "id": "position-1",
+            "crypto_id": 37004,
+            "rwa_id": 14,
+            "value_usd": 2000,
+            "input_mode": "usd"
+          },
+          {
+            "id": "position-2",
+            "crypto_id": 4705,
+            "rwa_id": 1,
+            "value_usd": 5000,
+            "input_mode": "usd"
+          }
+        ],
+        "proposed_crypto_id": 38093,
+        "proposed_amount_usd": 2000,
+        "mode": "add",
+        "unvalued_quantities": 0
+      }
+    },
+    {
+      "id": "calc-total",
+      "snapshotId": "7f9f83c7a6937118cab0",
+      "provider": "ExposureGuard deterministic engine",
+      "endpoint": null,
+      "params": {},
+      "httpStatus": null,
+      "responseTimestamp": null,
+      "retrievedAt": "2026-12-09T10:16:52.367Z",
+      "cacheState": "request-local calculation",
+      "formula": "sum of valued entered notionals and valid token quantity × token-specific price",
+      "fields": {
+        "before": 10000,
+        "after": 12000,
+        "unit": "usd",
+        "sourceEvidenceIds": [
+          "cmc-4705",
+          "cmc-36992",
+          "cmc-38093",
+          "cmc-37004",
+          "input-values"
+        ]
+      }
+    },
+    {
+      "id": "calc-asset-count",
+      "snapshotId": "7f9f83c7a6937118cab0",
+      "provider": "ExposureGuard deterministic engine",
+      "endpoint": null,
+      "params": {},
+      "httpStatus": null,
+      "responseTimestamp": null,
+      "retrievedAt": "2026-12-09T10:16:52.367Z",
+      "cacheState": "request-local calculation",
+      "formula": "count of distinct verified token reference rwa_id; excludes unresolved identities; not ETF constituent count",
+      "fields": {
+        "before": 3,
+        "after": 3,
+        "unit": "count",
+        "sourceEvidenceIds": [
+          "cmc-4705",
+          "cmc-36992",
+          "cmc-38093",
+          "cmc-37004",
+          "input-values"
+        ]
+      }
+    },
+    {
+      "id": "calc-issuer-count",
+      "snapshotId": "7f9f83c7a6937118cab0",
+      "provider": "ExposureGuard deterministic engine",
+      "endpoint": null,
+      "params": {},
+      "httpStatus": null,
+      "responseTimestamp": null,
+      "retrievedAt": "2026-12-09T10:16:52.367Z",
+      "cacheState": "request-local calculation",
+      "formula": "count of distinct non-null issuer_id",
+      "fields": {
+        "before": 2,
+        "after": 3,
+        "unit": "count",
+        "sourceEvidenceIds": [
+          "cmc-4705",
+          "cmc-36992",
+          "cmc-38093",
+          "cmc-37004",
+          "input-values"
+        ]
+      }
+    },
+    {
+      "id": "calc-new-underlying",
+      "snapshotId": "7f9f83c7a6937118cab0",
+      "provider": "ExposureGuard deterministic engine",
+      "endpoint": null,
+      "params": {},
+      "httpStatus": null,
+      "responseTimestamp": null,
+      "retrievedAt": "2026-12-09T10:16:52.367Z",
+      "cacheState": "request-local calculation",
+      "formula": "whether after has a known underlying exposure absent before",
+      "fields": {
+        "before": 0,
+        "after": 0,
+        "unit": "boolean",
+        "sourceEvidenceIds": [
+          "cmc-4705",
+          "cmc-36992",
+          "cmc-38093",
+          "cmc-37004",
+          "input-values"
+        ]
+      }
+    },
+    {
+      "id": "calc-new-issuer",
+      "snapshotId": "7f9f83c7a6937118cab0",
+      "provider": "ExposureGuard deterministic engine",
+      "endpoint": null,
+      "params": {},
+      "httpStatus": null,
+      "responseTimestamp": null,
+      "retrievedAt": "2026-12-09T10:16:52.367Z",
+      "cacheState": "request-local calculation",
+      "formula": "whether destination issuer_id is absent from the current portfolio",
+      "fields": {
+        "before": 0,
+        "after": 1,
+        "unit": "boolean",
+        "sourceEvidenceIds": [
+          "cmc-4705",
+          "cmc-36992",
+          "cmc-38093",
+          "cmc-37004",
+          "input-values"
+        ]
+      }
+    },
+    {
+      "id": "calc-underlying-0",
+      "snapshotId": "7f9f83c7a6937118cab0",
+      "provider": "ExposureGuard deterministic engine",
+      "endpoint": null,
+      "params": {},
+      "httpStatus": null,
+      "responseTimestamp": null,
+      "retrievedAt": "2026-12-09T10:16:52.367Z",
+      "cacheState": "request-local calculation",
+      "formula": "group USD / known portfolio USD × 100; change is percentage points; dimensions are separate",
+      "fields": {
+        "before": 30,
+        "after": 41.66666666666667,
+        "unit": "percent",
+        "sourceEvidenceIds": [
+          "input-values",
+          "cmc-36992",
+          "cmc-38093"
+        ]
+      }
+    },
+    {
+      "id": "calc-underlying-0-usd",
+      "snapshotId": "7f9f83c7a6937118cab0",
+      "provider": "ExposureGuard deterministic engine",
+      "endpoint": null,
+      "params": {},
+      "httpStatus": null,
+      "responseTimestamp": null,
+      "retrievedAt": "2026-12-09T10:16:52.367Z",
+      "cacheState": "request-local calculation",
+      "formula": "sum of direct contributions and supported dated ETF contributions; unresolved buckets preserved",
+      "fields": {
+        "before": 3000,
+        "after": 5000,
+        "unit": "usd",
+        "sourceEvidenceIds": [
+          "input-values",
+          "cmc-36992",
+          "cmc-38093"
+        ]
+      }
+    },
+    {
+      "id": "calc-underlying-1",
+      "snapshotId": "7f9f83c7a6937118cab0",
+      "provider": "ExposureGuard deterministic engine",
+      "endpoint": null,
+      "params": {},
+      "httpStatus": null,
+      "responseTimestamp": null,
+      "retrievedAt": "2026-12-09T10:16:52.367Z",
+      "cacheState": "request-local calculation",
+      "formula": "group USD / known portfolio USD × 100; change is percentage points; dimensions are separate",
+      "fields": {
+        "before": 50,
+        "after": 41.66666666666667,
+        "unit": "percent",
+        "sourceEvidenceIds": [
+          "input-values",
+          "cmc-4705"
+        ]
+      }
+    },
+    {
+      "id": "calc-underlying-1-usd",
+      "snapshotId": "7f9f83c7a6937118cab0",
+      "provider": "ExposureGuard deterministic engine",
+      "endpoint": null,
+      "params": {},
+      "httpStatus": null,
+      "responseTimestamp": null,
+      "retrievedAt": "2026-12-09T10:16:52.367Z",
+      "cacheState": "request-local calculation",
+      "formula": "sum of direct contributions and supported dated ETF contributions; unresolved buckets preserved",
+      "fields": {
+        "before": 5000,
+        "after": 5000,
+        "unit": "usd",
+        "sourceEvidenceIds": [
+          "input-values",
+          "cmc-4705"
+        ]
+      }
+    },
+    {
+      "id": "calc-underlying-2",
+      "snapshotId": "7f9f83c7a6937118cab0",
+      "provider": "ExposureGuard deterministic engine",
+      "endpoint": null,
+      "params": {},
+      "httpStatus": null,
+      "responseTimestamp": null,
+      "retrievedAt": "2026-12-09T10:16:52.367Z",
+      "cacheState": "request-local calculation",
+      "formula": "group USD / known portfolio USD × 100; change is percentage points; dimensions are separate",
+      "fields": {
+        "before": 20,
+        "after": 16.666666666666664,
+        "unit": "percent",
+        "sourceEvidenceIds": [
+          "input-values",
+          "cmc-37004"
+        ]
+      }
+    },
+    {
+      "id": "calc-underlying-2-usd",
+      "snapshotId": "7f9f83c7a6937118cab0",
+      "provider": "ExposureGuard deterministic engine",
+      "endpoint": null,
+      "params": {},
+      "httpStatus": null,
+      "responseTimestamp": null,
+      "retrievedAt": "2026-12-09T10:16:52.367Z",
+      "cacheState": "request-local calculation",
+      "formula": "sum of direct contributions and supported dated ETF contributions; unresolved buckets preserved",
+      "fields": {
+        "before": 2000,
+        "after": 2000,
+        "unit": "usd",
+        "sourceEvidenceIds": [
+          "input-values",
+          "cmc-37004"
+        ]
+      }
+    },
+    {
+      "id": "calc-issuer-0",
+      "snapshotId": "7f9f83c7a6937118cab0",
+      "provider": "ExposureGuard deterministic engine",
+      "endpoint": null,
+      "params": {},
+      "httpStatus": null,
+      "responseTimestamp": null,
+      "retrievedAt": "2026-12-09T10:16:52.367Z",
+      "cacheState": "request-local calculation",
+      "formula": "group USD / known portfolio USD × 100; change is percentage points; dimensions are separate",
+      "fields": {
+        "before": 0,
+        "after": 16.666666666666664,
+        "unit": "percent",
+        "sourceEvidenceIds": [
+          "input-values",
+          "cmc-38093"
+        ]
+      }
+    },
+    {
+      "id": "calc-issuer-0-usd",
+      "snapshotId": "7f9f83c7a6937118cab0",
+      "provider": "ExposureGuard deterministic engine",
+      "endpoint": null,
+      "params": {},
+      "httpStatus": null,
+      "responseTimestamp": null,
+      "retrievedAt": "2026-12-09T10:16:52.367Z",
+      "cacheState": "request-local calculation",
+      "formula": "sum of direct contributions and supported dated ETF contributions; unresolved buckets preserved",
+      "fields": {
+        "before": 0,
+        "after": 2000,
+        "unit": "usd",
+        "sourceEvidenceIds": [
+          "input-values",
+          "cmc-38093"
+        ]
+      }
+    },
+    {
+      "id": "calc-issuer-1",
+      "snapshotId": "7f9f83c7a6937118cab0",
+      "provider": "ExposureGuard deterministic engine",
+      "endpoint": null,
+      "params": {},
+      "httpStatus": null,
+      "responseTimestamp": null,
+      "retrievedAt": "2026-12-09T10:16:52.367Z",
+      "cacheState": "request-local calculation",
+      "formula": "group USD / known portfolio USD × 100; change is percentage points; dimensions are separate",
+      "fields": {
+        "before": 50,
+        "after": 41.66666666666667,
+        "unit": "percent",
+        "sourceEvidenceIds": [
+          "input-values",
+          "cmc-36992",
+          "cmc-37004"
+        ]
+      }
+    },
+    {
+      "id": "calc-issuer-1-usd",
+      "snapshotId": "7f9f83c7a6937118cab0",
+      "provider": "ExposureGuard deterministic engine",
+      "endpoint": null,
+      "params": {},
+      "httpStatus": null,
+      "responseTimestamp": null,
+      "retrievedAt": "2026-12-09T10:16:52.367Z",
+      "cacheState": "request-local calculation",
+      "formula": "sum of direct contributions and supported dated ETF contributions; unresolved buckets preserved",
+      "fields": {
+        "before": 5000,
+        "after": 5000,
+        "unit": "usd",
+        "sourceEvidenceIds": [
+          "input-values",
+          "cmc-36992",
+          "cmc-37004"
+        ]
+      }
+    },
+    {
+      "id": "calc-issuer-2",
+      "snapshotId": "7f9f83c7a6937118cab0",
+      "provider": "ExposureGuard deterministic engine",
+      "endpoint": null,
+      "params": {},
+      "httpStatus": null,
+      "responseTimestamp": null,
+      "retrievedAt": "2026-12-09T10:16:52.367Z",
+      "cacheState": "request-local calculation",
+      "formula": "group USD / known portfolio USD × 100; change is percentage points; dimensions are separate",
+      "fields": {
+        "before": 50,
+        "after": 41.66666666666667,
+        "unit": "percent",
+        "sourceEvidenceIds": [
+          "input-values",
+          "cmc-4705"
+        ]
+      }
+    },
+    {
+      "id": "calc-issuer-2-usd",
+      "snapshotId": "7f9f83c7a6937118cab0",
+      "provider": "ExposureGuard deterministic engine",
+      "endpoint": null,
+      "params": {},
+      "httpStatus": null,
+      "responseTimestamp": null,
+      "retrievedAt": "2026-12-09T10:16:52.367Z",
+      "cacheState": "request-local calculation",
+      "formula": "sum of direct contributions and supported dated ETF contributions; unresolved buckets preserved",
+      "fields": {
+        "before": 5000,
+        "after": 5000,
+        "unit": "usd",
+        "sourceEvidenceIds": [
+          "input-values",
+          "cmc-4705"
+        ]
+      }
+    },
+    {
+      "id": "calc-asset_class-0",
+      "snapshotId": "7f9f83c7a6937118cab0",
+      "provider": "ExposureGuard deterministic engine",
+      "endpoint": null,
+      "params": {},
+      "httpStatus": null,
+      "responseTimestamp": null,
+      "retrievedAt": "2026-12-09T10:16:52.367Z",
+      "cacheState": "request-local calculation",
+      "formula": "group USD / known portfolio USD × 100; change is percentage points; dimensions are separate",
+      "fields": {
+        "before": 50,
+        "after": 58.333333333333336,
+        "unit": "percent",
+        "sourceEvidenceIds": [
+          "input-values",
+          "cmc-36992",
+          "cmc-38093",
+          "cmc-37004"
+        ]
+      }
+    },
+    {
+      "id": "calc-asset_class-0-usd",
+      "snapshotId": "7f9f83c7a6937118cab0",
+      "provider": "ExposureGuard deterministic engine",
+      "endpoint": null,
+      "params": {},
+      "httpStatus": null,
+      "responseTimestamp": null,
+      "retrievedAt": "2026-12-09T10:16:52.367Z",
+      "cacheState": "request-local calculation",
+      "formula": "sum of direct contributions and supported dated ETF contributions; unresolved buckets preserved",
+      "fields": {
+        "before": 5000,
+        "after": 7000,
+        "unit": "usd",
+        "sourceEvidenceIds": [
+          "input-values",
+          "cmc-36992",
+          "cmc-38093",
+          "cmc-37004"
+        ]
+      }
+    },
+    {
+      "id": "calc-asset_class-1",
+      "snapshotId": "7f9f83c7a6937118cab0",
+      "provider": "ExposureGuard deterministic engine",
+      "endpoint": null,
+      "params": {},
+      "httpStatus": null,
+      "responseTimestamp": null,
+      "retrievedAt": "2026-12-09T10:16:52.367Z",
+      "cacheState": "request-local calculation",
+      "formula": "group USD / known portfolio USD × 100; change is percentage points; dimensions are separate",
+      "fields": {
+        "before": 50,
+        "after": 41.66666666666667,
+        "unit": "percent",
+        "sourceEvidenceIds": [
+          "input-values",
+          "cmc-4705"
+        ]
+      }
+    },
+    {
+      "id": "calc-asset_class-1-usd",
+      "snapshotId": "7f9f83c7a6937118cab0",
+      "provider": "ExposureGuard deterministic engine",
+      "endpoint": null,
+      "params": {},
+      "httpStatus": null,
+      "responseTimestamp": null,
+      "retrievedAt": "2026-12-09T10:16:52.367Z",
+      "cacheState": "request-local calculation",
+      "formula": "sum of direct contributions and supported dated ETF contributions; unresolved buckets preserved",
+      "fields": {
+        "before": 5000,
+        "after": 5000,
+        "unit": "usd",
+        "sourceEvidenceIds": [
+          "input-values",
+          "cmc-4705"
+        ]
+      }
+    },
+    {
+      "id": "calc-coverage",
+      "snapshotId": "7f9f83c7a6937118cab0",
+      "provider": "ExposureGuard deterministic engine",
+      "endpoint": null,
+      "params": {},
+      "httpStatus": null,
+      "responseTimestamp": null,
+      "retrievedAt": "2026-12-09T10:16:52.367Z",
+      "cacheState": "request-local calculation",
+      "formula": "resolved USD / known portfolio USD × 100",
+      "fields": {
+        "before": 100,
+        "after": 100,
+        "unit": "percent",
+        "sourceEvidenceIds": [
+          "cmc-4705",
+          "cmc-36992",
+          "cmc-38093",
+          "cmc-37004",
+          "input-values"
+        ]
+      }
+    },
+    {
+      "id": "calc-unresolved",
+      "snapshotId": "7f9f83c7a6937118cab0",
+      "provider": "ExposureGuard deterministic engine",
+      "endpoint": null,
+      "params": {},
+      "httpStatus": null,
+      "responseTimestamp": null,
+      "retrievedAt": "2026-12-09T10:16:52.367Z",
+      "cacheState": "request-local calculation",
+      "formula": "sum of unresolved supported-model buckets, excluding unvalued quantity positions",
+      "fields": {
+        "before": 0,
+        "after": 0,
+        "unit": "usd",
+        "sourceEvidenceIds": [
+          "cmc-4705",
+          "cmc-36992",
+          "cmc-38093",
+          "cmc-37004",
+          "input-values"
+        ]
+      }
+    },
+    {
+      "id": "calc-unvalued-count",
+      "snapshotId": "7f9f83c7a6937118cab0",
+      "provider": "ExposureGuard deterministic engine",
+      "endpoint": null,
+      "params": {},
+      "httpStatus": null,
+      "responseTimestamp": null,
+      "retrievedAt": "2026-12-09T10:16:52.367Z",
+      "cacheState": "request-local calculation",
+      "formula": "count of quantities excluded because their individual quotes are missing, stale or invalid",
+      "fields": {
+        "before": 0,
+        "after": 0,
+        "unit": "count",
+        "sourceEvidenceIds": [
+          "cmc-4705",
+          "cmc-36992",
+          "cmc-38093",
+          "cmc-37004",
+          "input-values"
+        ]
+      }
+    },
+    {
+      "id": "calc-underlying-hhi",
+      "snapshotId": "7f9f83c7a6937118cab0",
+      "provider": "ExposureGuard deterministic engine",
+      "endpoint": null,
+      "params": {},
+      "httpStatus": null,
+      "responseTimestamp": null,
+      "retrievedAt": "2026-12-09T10:16:52.367Z",
+      "cacheState": "request-local calculation",
+      "formula": "sum((resolved group USD / full known portfolio USD)^2); no redistribution of unresolved amounts",
+      "fields": {
+        "before": 0.38,
+        "after": 0.3750000000000001,
+        "unit": "hhi",
+        "sourceEvidenceIds": [
+          "cmc-4705",
+          "cmc-36992",
+          "cmc-38093",
+          "cmc-37004",
+          "input-values"
+        ]
+      }
+    },
+    {
+      "id": "calc-issuer-hhi",
+      "snapshotId": "7f9f83c7a6937118cab0",
+      "provider": "ExposureGuard deterministic engine",
+      "endpoint": null,
+      "params": {},
+      "httpStatus": null,
+      "responseTimestamp": null,
+      "retrievedAt": "2026-12-09T10:16:52.367Z",
+      "cacheState": "request-local calculation",
+      "formula": "sum((known issuer USD / full known portfolio USD)^2); unknown bucket excluded",
+      "fields": {
+        "before": 0.5,
+        "after": 0.3750000000000001,
+        "unit": "hhi",
+        "sourceEvidenceIds": [
+          "cmc-4705",
+          "cmc-36992",
+          "cmc-38093",
+          "cmc-37004",
+          "input-values"
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "Reference sensitivity estimates do not establish legal ownership, backing, solvency, liquidity, or a recommendation.",
+    "Asset categories use the CMC reference asset_type; an ETF category is not a full constituent asset-class analysis.",
+    "Blockchain/platform relationships are unavailable in the used response and remain unknown."
+  ]
+}

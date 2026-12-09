@@ -1,45 +1,48 @@
-# English demo script — approximately 2–3 minutes
+# ExposureGuard AI — English demo script, approximately 2–3 minutes
 
-**0:00 — The problem. Show the opening and load the example.**
+**0:00 — Show the opening.**
 
-“Different tokens. Same hidden risk. Exposure Guard helps you see what your next tokenized real-world-asset trade changes underneath the wrapper.
+“Different tokens do not necessarily mean different financial exposure. ExposureGuard AI reveals hidden dependencies across tokenized real-world assets before users make their next trade. Traditional portfolio tools already analyze overlapping holdings. We apply that idea to tokenized identities, issuer allocation and pre-trade decisions.”
 
-Portfolio overlap is an established problem. FINRA asks investors to look inside ETFs for holdings they already own, and traditional tools such as Morningstar Stock Intersection already analyze overlap. Tokenized assets add another dimension: different token issuers can reference the same stock.”
+**0:20 — Click Load AI example: NVIDIA + Tesla + gold.**
 
-**0:25 — The portfolio. Point to its three positions.**
+“This is a hypothetical ten-thousand-dollar portfolio: three thousand in NVIDIA xStock, two thousand in Tesla xStock, and five thousand in PAX Gold. CoinMarketCap verifies the token, underlying and issuer relationships. The two stocks are different assets, but share one issuer.
 
-“This is a hypothetical ten-thousand-dollar portfolio: four thousand in NVIDIA xStock, four thousand in Ondo's tokenized SPY ETF, and two thousand in PAX Gold. We enter USD values because tokens can have different unit and share mechanics.
+Positions use explicit USD notional or a quantity multiplied by a current individual token quote. No wallet or real holdings are claimed.”
 
-The NVIDIA token is not the only source of NVIDIA exposure. Our dated SPY fund snapshot includes a 5.07 percent NVIDIA holding. That adds two hundred and two dollars eighty of indirect exposure.”
+**0:45 — Analyze the default $2,000 NVDAon new-capital purchase.**
 
-**0:55 — Add capital. Analyze the default $2,000 NVDAon purchase.**
+“Now add two thousand dollars of NVIDIA's Ondo token. Our backend recalculates the complete portfolio. NVIDIA exposure rises from thirty percent to about forty-one point six seven percent, an increase of eleven point six seven percentage points.
 
-“What if I add two thousand dollars of NVDAon? It is a different token from a different issuer. But CoinMarketCap maps both NVIDIA tokens to the same underlying RWA identity.
+Reference assets stay at three, while known issuers increase from two to three. The existing Backed issuer allocation falls from fifty to about forty-one point six seven percent. Adding an issuer did not add a different underlying stock.”
 
-Estimated NVIDIA exposure rises from 42.03 percent to 51.69 percent: an increase of 9.66 percentage points. Ondo issuer allocation also rises, from forty to fifty percent. The token list grew, but it did not introduce a new underlying asset.”
+**1:15 — Review the provider disclosure; select Analyze with AI.**
 
-**1:25 — Replace position. Analyze $2,000 from NVDAx into NVDAon.**
+“DeepSeek Flash receives only this relevant hypothetical portfolio, deterministic metrics and source evidence. It explains the trade-off; it does not calculate the authoritative numbers or decide what to buy.
 
-“Now replace two thousand dollars of NVDAx instead of adding capital. Total value stays ten thousand dollars. NVIDIA exposure stays the same. Ondo allocation rises to sixty percent. Asset diversification and issuer diversification are different dimensions.”
+Optional investigation lets Flash select a small set of read-only tools. The execution record shows actual completed calls. There is no shell, arbitrary URL, wallet, other-session access or trading capability.”
 
-**1:45 — Open explorer and evidence.**
+**1:45 — Open a finding's evidence and trusted metrics.**
 
-“Every estimate has a contribution breakdown. Here are the direct NVIDIA position and the indirect SPYon contribution.
+“Each important figure resolves a backend metric ID. Citations must belong to this snapshot and be relevant to the calculation. Here are the source fields, timestamps and formula behind a finding.
 
-CMC's RWA map and latest-quotes endpoints supplied actual underlying, token and issuer IDs, plus reference prices. The repository includes successful request code, sanitized responses, timestamps and reported credits. No key reaches the browser.”
+Valid citations establish lineage, not proof of every interpretation. If a model returns invalid references or malformed output, we reject it and try only one bounded repair. AI failure leaves the deterministic analysis available.”
 
-**2:05 — Limitations and close.**
+**2:10 — Select an issuer node on the exposure map.**
 
-“We show the gaps as well. SPY uses a partial snapshot dated December seventh. Undisclosed holdings and unverified mappings remain unresolved. Unreviewed derivative wrappers are not treated as ordinary stock exposure. A local fallback is visibly labelled demo.
+“This issuer connects both NVIDIA and Tesla positions. Underlying and issuer diversification are distinct. Asset-category and known concentration measures add context, while unsupported chain/platform data remain unknown.
 
-Exposure Guard estimates reference exposure; it does not establish ownership, score every risk, recommend investments or execute trades. Before adding another token, understand whether you are adding another underlying exposure.”
+The original ETF example also remains available. Its SPY look-through is deliberately partial: undisclosed and unmapped holdings retain unresolved value. ExposureGuard estimates reference exposure, not legal ownership, default probability or every investment risk.”
+
+**2:35 — Close.**
+
+“Before adding another token, see what exposure you are actually adding.”
 
 ## Recording assets
 
-`scripts/capture-demo.mjs` captures actual Chrome screenshots and a silent workflow recording using the local application's real backend. Local WebM and MP4 files are under `docs/demo-recording/exposure-guard-walkthrough.*`. These are visual walkthroughs, not narrated 2–3 minute presentations. Record narration with this script and review the final video before publishing. No video URL is fabricated.
-
-The captured MP4 is **143.8 seconds (2:24)**, verified with ffprobe. Default capture pauses at each product state for narration; `npm run capture:demo -- --quick` skips presentation holds for fast screenshot checks. To convert a new WebM capture to MP4 when ffmpeg is installed:
+The production AI walkthrough is docs/demo-recording/exposureguard-ai-walkthrough.mp4 (129.84 seconds, also saved as WebM). It shows an actual CMC/DeepSeek browser workflow without provider mocks. The original deterministic walkthrough remains in docs/demo-recording/exposure-guard-walkthrough.* (143.8 seconds). The AI capture script is scripts/capture-ai-demo.mjs; run with --record for paced recording, otherwise it captures screenshots and live evidence quickly. Recordings are local and ignored by Git; no video URL is fabricated. The scripts produce silent video; add/review narration using this script before publishing.
 
 ```
-ffmpeg -i docs/demo-recording/exposure-guard-walkthrough.webm -c:v libx264 -pix_fmt yuv420p -movflags +faststart docs/demo-recording/exposure-guard-walkthrough.mp4
+node scripts/capture-ai-demo.mjs --record
+ffmpeg -i docs/demo-recording/exposureguard-ai-walkthrough.webm -c:v libx264 -pix_fmt yuv420p -movflags +faststart docs/demo-recording/exposureguard-ai-walkthrough.mp4
 ```

@@ -1,6 +1,6 @@
 # Exposure calculation methodology
 
-Inputs are USD position values, not token quantities. CMC market prices are separate references. All arithmetic uses full JavaScript double precision; rounding occurs only for display. This is an informational reference-sensitivity estimate.
+Positions explicitly select manually entered USD notional or token quantity multiplied by a valid current individual token quote. The server recalculates quantity valuations and never substitutes an aggregate RWA quote. All arithmetic uses full JavaScript double precision; rounding occurs only for display. This is an informational reference-sensitivity estimate.
 
 For portfolio total V and supported underlying i:
 
@@ -20,7 +20,7 @@ ChangePp = W_after - W_before
 
 Token grouping uses crypto_id, asset grouping uses rwa_id, and issuer grouping uses issuer_id. Names and symbols are presentation fields. Missing issuer information uses an explicit Unknown issuer category. A persisted token/RWA mismatch remains unresolved and loses its assumed issuer mapping.
 
-Eight reviewed token IDs are allowlisted with their expected RWA and issuer IDs. A changed identity or unreviewed product remains unsupported even if its name resembles a supported token. No inferred leverage, inverse payoff or derivative relationship is calculated as ordinary proportional exposure. USD reference sensitivity is not a statement about token/share conversion, voting rights or ownership.
+Ten reviewed token IDs are allowlisted with their expected RWA and issuer IDs. A changed identity or unreviewed product remains unsupported even if its name resembles a supported token. No inferred leverage, inverse payoff or derivative relationship is calculated as ordinary proportional exposure. USD reference sensitivity is not a statement about token/share conversion, voting rights or ownership.
 
 ## SPY partial look-through
 
@@ -60,3 +60,20 @@ Replacement subtracts the amount from the source and adds exactly the same USD a
 ## Limits
 
 No issuer default probabilities, liquidity stress, legal ownership, backing audit, total risk score or personalized investment advice is computed. CMC issuer groups are provider identities, not a verified map of every legal entity. Cross-constituent correlations and undisclosed overlaps remain unknown. Fresh market retrievals do not refresh the separately dated ETF snapshot.
+
+
+## AI upgrade: quantity valuation, categories and counts
+
+A quantity requires a positive finite individual token price, source update and retrieval times within fifteen minutes, and live/cached provenance. Demo fixtures have no current price. Unusable quantity quotes remain explicitly unvalued and are excluded from known USD denominators; the application reports their count and limitation instead of assigning an invented zero value. USD notional positions remain usable without a price. A replacement's resulting hypothetical snapshot uses USD notionals rather than claiming executed token quantities.
+
+CMC asset_type groups full wrapper-reference position value into stock, ETF, commodity or Unknown. This is a reference-category breakdown, not a complete look-through sector/category analysis. No verified chain/platform relationship exists in the used response, so that dimension remains unknown. Unique reference count is the number of verified distinct parent rwa_id values; it is separate from the number of disclosed ETF constituents. Unique issuer count excludes Unknown issuer.
+
+HHI = sum((group USD / known portfolio USD)^2). Weights are fractions, not percentages. Token HHI uses token groups. Known underlying/issuer/category HHI omit unresolved/unknown groups without redistributing their weights. Thus incomplete coverage can lower this partial measure; it is not a comparable total risk score or default probability.
+
+## Golden AI scenario
+
+$3,000 NVDAx + $2,000 TSLAx + $5,000 PAXG = $10,000. Actual CMC identities verify both xStocks have the same Backed issuer, while the two stocks have different rwa_id values. Adding $2,000 NVDAon yields $12,000, NVIDIA 30% -> 41.6666667% (+11.6666667 pp), Backed 50% -> 41.6666667%, reference count 3 -> 3 and issuer count 2 -> 3. Stock category 50% -> 58.3333333%; commodity 50% -> 41.6666667%. Known underlying HHI 0.38 -> 0.375 and known issuer HHI 0.5 -> 0.375. A falling concentration index does not negate the increase in NVIDIA exposure or establish lower overall financial risk.
+
+Adding Apple xStock instead introduces another reference asset from an existing issuer: reference count 3 -> 4, issuer count stays 2. Both cases are deterministic acceptance tests.
+
+AI interprets the backend's immutable snapshots; it does not author authoritative arithmetic. Displayed figures resolve metric IDs, and cited calculation/source evidence belongs to that request's snapshot. See AI_INTEGRATION.md for schema, relevance and privacy checks. Valid citations are not a complete semantic proof of a model interpretation.

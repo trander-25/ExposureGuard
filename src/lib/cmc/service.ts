@@ -5,7 +5,7 @@ import { normalizeQuotes } from './normalizers';
 import { mapSchema } from './schemas';
 import type { Catalog } from '@/lib/exposure/types';
 
-export const approvedRwaIds = [1, 2, 3, 7, 86];
+export const approvedRwaIds = [1, 2, 3, 7, 14, 86];
 const cache = new RequestCache();
 let cooldownUntil = 0;
 let requestsThisHour = 0;
@@ -53,7 +53,7 @@ export async function getAssetMap() {
   const result = await cache.get('map', ttl('CMC_METADATA_TTL_SECONDS', 86400, 3600), async () => {
     budget();
     const response = await cmcRequest('/v5/real-world-assets/map', {
-      symbol: 'NVDA,GOLD,SPY,AAPL,MSFT',
+      symbol: 'NVDA,GOLD,SPY,AAPL,MSFT,TSLA',
       limit: '10',
     });
     const parsed = mapSchema.parse(response.body);

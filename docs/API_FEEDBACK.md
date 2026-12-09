@@ -1,5 +1,11 @@
 # Feedback from the actual integration
 
+## AI upgrade observations
+
+Tesla xStock (crypto_id 37004) and Tesla Ondo (38029) were verified by an additional successful CMC quotes request for rwa_id 14. The live AI scenario uses these relationships together with the previously verified NVIDIA and gold identities. The endpoint shape and string status code were consistent; the targeted response reported one credit. The application now batches six curated reference assets, not the complete RWA universe.
+
+DeepSeek Flash also authenticated successfully. JSON Output produced JSON, but early reports exceeded the application's per-finding metric/citation limits. Those reports were rejected. Explicit maximums in the system/repair prompts fixed the observed issue, and real native read-only tools plus a validated final report succeeded. The context/model was not silently substituted. See AI_INTEGRATION.md and the actual AI evidence. Provider token counts shown are for particular responses, not total billing.
+
 ## What the API made possible
 
 The map established stable underlying IDs. A single batched quote response connected NVDAx and NVDAon to the same NVIDIA RWA while giving each its own token and issuer identity. That relationship is the foundation of the pre-trade comparison. Issuer IDs also allow stocks and ETFs to share an issuer allocation without confusing it with asset allocation.

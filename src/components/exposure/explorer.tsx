@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 import type { ExposureReport } from '@/lib/exposure/types';
 import { money, percent } from '@/lib/formatting';
-const views = ['By token', 'By underlying asset', 'By issuer'] as const;
+const views = ['By token', 'By underlying asset', 'By issuer', 'By asset class'] as const;
 export function Explorer({ report }: { report: ExposureReport }) {
   const [view, setView] = useState<(typeof views)[number]>('By underlying asset');
   const rows =
@@ -11,7 +11,9 @@ export function Explorer({ report }: { report: ExposureReport }) {
       ? report.tokenAllocation
       : view === 'By issuer'
         ? report.issuerAllocation
-        : report.underlyingAllocation;
+        : view === 'By asset class'
+          ? report.assetClassAllocation
+          : report.underlyingAllocation;
   const chartRows = rows.slice(0, 6).map((r) => ({
     name:
       r.symbol === '?' || !r.symbol

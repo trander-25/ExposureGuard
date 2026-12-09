@@ -1,11 +1,21 @@
 import { z } from 'zod';
 export const valueSchema = z.number().finite().min(0).max(1_000_000_000_000);
-export const positionSchema = z.object({
-  positionId: z.string().min(1).max(100),
-  cryptoId: z.number().int().positive(),
-  rwaId: z.number().int().positive(),
-  valueUsd: valueSchema,
-});
+export const positionSchema = z
+  .object({
+    positionId: z.string().min(1).max(100),
+    cryptoId: z.number().int().positive(),
+    rwaId: z.number().int().positive(),
+    valueUsd: valueSchema,
+    inputMode: z.enum(['usd', 'quantity']).optional(),
+    quantity: z.number().finite().positive().max(1_000_000_000_000).optional(),
+  })
+  .superRefine((position, ctx) => {
+    if (position.inputMode === 'quantity' && position.quantity === undefined)
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Quantity positions require a positive token quantity.',
+      });
+  });
 export const portfolioSchema = z
   .array(positionSchema)
   .max(100)

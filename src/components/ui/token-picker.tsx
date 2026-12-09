@@ -58,7 +58,7 @@ export function TokenPicker({ catalog, value, onChange, label }: Props) {
       </select>
       {!rows.length && (
         <p className="field-help">
-          No matches in the five-asset MVP catalog. Try NVIDIA, Apple, Microsoft, SPY or gold.
+          No matches in the curated catalog. Try NVIDIA, Tesla, Apple, Microsoft, SPY or gold.
         </p>
       )}
       <label className="checkbox-label">

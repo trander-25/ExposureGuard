@@ -3,6 +3,7 @@
   "scope": "Sanitized evidence file UTF-8 bytes, NOT original HTTP response bytes",
   "files": {
     "evidence/cmc-map.json": "8cd2126eeaaa84745dfaf9258c08365b571dcd7653928003228cafd12f0fd4fb",
-    "evidence/cmc-quotes.json": "0c841a87f6de824f229ca2c980319599aac6ca08e844f3d8c627a79df81e0ade"
+    "evidence/cmc-quotes.json": "0c841a87f6de824f229ca2c980319599aac6ca08e844f3d8c627a79df81e0ade",
+    "evidence/cmc-tesla.json": "e5e26668845c6edf876de16ce9b9e1d7e29d8570d1b35d3b94c8a8d81615be2e"
   }
 }

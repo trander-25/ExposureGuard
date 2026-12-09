@@ -15,7 +15,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import { demoCatalog, examplePositions } from '@/data/demo/catalog';
+import { demoCatalog, examplePositions, aiExamplePositions } from '@/data/demo/catalog';
 import type { Catalog, PortfolioPosition } from '@/lib/exposure/types';
 import { analyzePortfolio } from '@/lib/exposure/engine';
 import { simulateTrade, type Trade } from '@/lib/exposure/simulation';
@@ -27,6 +27,9 @@ import { TokenPicker } from './ui/token-picker';
 import { Comparison } from './exposure/comparison';
 import { Explorer } from './exposure/explorer';
 import { EvidencePanel } from './evidence/evidence-panel';
+import { AnalystPanel } from './ai/analyst-panel';
+import { IdentityMap } from './exposure/identity-map';
+import { valuePositions } from '@/lib/exposure/valuation';
 
 export function Workspace() {
   const { positions, setPositions, ready, notice } = usePortfolio();
@@ -44,10 +47,16 @@ export function Workspace() {
   const [adding, setAdding] = useState(false);
   const [addToken, setAddToken] = useState(36992);
   const [addAmount, setAddAmount] = useState('1000');
+  const [inputMode, setInputMode] = useState<'usd' | 'quantity'>('usd');
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
+  const valuation = useMemo(
+    () => valuePositions(positions, catalog, clockNow),
+    [positions, catalog, clockNow],
+  );
+  const valuedPositions = valuation.positions;
   const report = useMemo(
-    () => analyzePortfolio(positions, catalog.tokens, catalog.assets, compositions),
-    [positions, catalog],
+    () => analyzePortfolio(valuedPositions, catalog.tokens, catalog.assets, compositions),
+    [valuedPositions, catalog],
   );
   const token = catalog.tokens.find((t) => t.cryptoId === selectedToken);
   const selectedAsset = catalog.assets.find((a) => a.rwaId === token?.rwaId);
@@ -55,7 +64,7 @@ export function Workspace() {
     if (!trade) return null;
     try {
       return {
-        result: simulateTrade(positions, trade, catalog.tokens, catalog.assets, compositions),
+        result: simulateTrade(valuedPositions, trade, catalog.tokens, catalog.assets, compositions),
         error: null,
       };
     } catch (e) {
@@ -64,7 +73,7 @@ export function Workspace() {
         error: e instanceof Error ? e.message : 'Scenario could not be calculated.',
       };
     }
-  }, [positions, catalog, trade]);
+  }, [valuedPositions, catalog, trade]);
   useEffect(() => {
     const tick = setInterval(() => setClockNow(Date.now()), 60000);
     queueMicrotask(() => setClockNow(Date.now()));
@@ -93,11 +102,11 @@ export function Workspace() {
     setTrade(null);
     setTradeError(null);
   }
-  function loadExample() {
-    setPositions(examplePositions.map((p) => ({ ...p })));
+  function loadExample(kind: 'etf' | 'ai' = 'etf') {
+    setPositions((kind === 'ai' ? aiExamplePositions : examplePositions).map((p) => ({ ...p })));
     setMode('add');
     setSelectedToken(38093);
-    setSourceId('example-nvidia');
+    setSourceId(kind === 'ai' ? 'ai-nvidia' : 'example-nvidia');
     setAmount('2000');
     resetAnalysis();
     setPortfolioError(null);
@@ -110,16 +119,18 @@ export function Workspace() {
       if (positions.length >= 100) throw new Error('The portfolio supports up to 100 positions.');
       const selected = catalog.tokens.find((t) => t.cryptoId === addToken);
       if (!selected) throw new Error('Select a token.');
-      const valueUsd = readUsd(addAmount, true);
-      setPositions([
-        ...positions,
-        {
-          positionId: crypto.randomUUID(),
-          cryptoId: selected.cryptoId,
-          rwaId: selected.rwaId,
-          valueUsd,
-        },
-      ]);
+      const entered = readUsd(addAmount, true);
+      const raw: PortfolioPosition = {
+        positionId: crypto.randomUUID(),
+        cryptoId: selected.cryptoId,
+        rwaId: selected.rwaId,
+        valueUsd: inputMode === 'usd' ? entered : 0,
+        inputMode,
+        ...(inputMode === 'quantity' ? { quantity: entered } : {}),
+      };
+      const resolved = valuePositions([raw], catalog);
+      if (resolved.unresolved.length) throw new Error(resolved.unresolved[0].reason);
+      setPositions([...positions, resolved.positions[0]]);
       setPortfolioError(null);
       setAdding(false);
       resetAnalysis();
@@ -134,9 +145,18 @@ export function Workspace() {
   }
   function editPosition(positionId: string, value: string) {
     try {
-      const valueUsd = readUsd(value);
+      const valueUsd = readUsd(
+        value,
+        positions.find((p) => p.positionId === positionId)?.inputMode === 'quantity',
+      );
       setPositions((rows) =>
-        rows.map((p) => (p.positionId === positionId ? { ...p, valueUsd } : p)),
+        rows.map((p) =>
+          p.positionId === positionId
+            ? p.inputMode === 'quantity'
+              ? { ...p, quantity: valueUsd }
+              : { ...p, valueUsd }
+            : p,
+        ),
       );
       setPortfolioError(null);
       setSaveMessage('Position updated.');
@@ -155,7 +175,7 @@ export function Workspace() {
         amountUsd: readUsd(amount, true),
         sourcePositionId: sourceId,
       };
-      simulateTrade(positions, proposal, catalog.tokens, catalog.assets, compositions);
+      simulateTrade(valuedPositions, proposal, catalog.tokens, catalog.assets, compositions);
       setTrade(proposal);
       setTradeError(null);
       setTimeout(
@@ -177,7 +197,7 @@ export function Workspace() {
   const stale = catalog.tokens.some(
     (t) => t.sourceTimestamp && clockNow - Date.parse(t.sourceTimestamp) > 15 * 60000,
   );
-  const sourcePosition = positions.find((p) => p.positionId === sourceId);
+  const sourcePosition = valuedPositions.find((p) => p.positionId === sourceId);
   const pendingEdits =
     trade &&
     (trade.mode !== mode ||
@@ -193,6 +213,7 @@ export function Workspace() {
           </span>
           <span>
             exposure<span className="brand-light">guard</span>
+            <span className="brand-ai">AI</span>
           </span>
         </a>
         <nav aria-label="Main navigation">
@@ -210,16 +231,16 @@ export function Workspace() {
         <section className="hero" id="top">
           <div className="hero-copy">
             <h1>
-              Different tokens.
+              See the exposure
               <br />
-              <span>Same hidden risk.</span>
+              <span>behind every token.</span>
             </h1>
             <p>
               See how your next RWA trade changes your underlying asset exposure and issuer
               concentration.
             </p>
             <div className="hero-actions">
-              <button className="button primary" onClick={loadExample} disabled={!ready}>
+              <button className="button primary" onClick={() => loadExample()} disabled={!ready}>
                 Load example portfolio <ArrowRight size={17} />
               </button>
               <button
@@ -232,6 +253,9 @@ export function Workspace() {
                 Build my portfolio <ChevronRight size={16} />
               </button>
             </div>
+            <button className="ai-example-link" onClick={() => loadExample('ai')} disabled={!ready}>
+              Load AI example: NVIDIA + Tesla + gold <ArrowRight size={13} />
+            </button>
             <div className="hero-footnote">
               <ShieldCheck size={14} /> Pre-trade intelligence. No wallet. No transactions.
             </div>
@@ -319,6 +343,13 @@ export function Workspace() {
             {notice}
           </p>
         )}
+        {valuation.unresolved.length > 0 && (
+          <div className="notice" role="status">
+            {valuation.unresolved.length} quantity position(s) cannot be valued with a current
+            token-specific quote. Known USD totals exclude them; no price is invented. Edit the
+            quantity or use a USD-notional position.
+          </div>
+        )}
         <div className="workspace-grid" id="workspace">
           <section className="panel portfolio-panel" aria-labelledby="portfolio-title">
             <div className="panel-heading">
@@ -330,7 +361,7 @@ export function Workspace() {
             </div>
             <div className="portfolio-summary">
               <span>
-                Entered portfolio value<strong>{money(report.totalValueUsd, 0)}</strong>
+                Known portfolio value<strong>{money(report.totalValueUsd, 0)}</strong>
               </span>
               <span>
                 {positions.length} {positions.length === 1 ? 'position' : 'positions'}
@@ -351,6 +382,9 @@ export function Workspace() {
                   key={p.positionId}
                   position={p}
                   catalog={catalog}
+                  valuedUsd={
+                    valuedPositions.find((v) => v.positionId === p.positionId)?.valueUsd ?? null
+                  }
                   onEdit={editPosition}
                   onRemove={() => {
                     setPositions((rows) => rows.filter((r) => r.positionId !== p.positionId));
@@ -366,7 +400,11 @@ export function Workspace() {
                     Add token positions in USD, or load a hypothetical $10,000 portfolio to uncover
                     its hidden overlap.
                   </p>
-                  <button className="button secondary" onClick={loadExample} disabled={!ready}>
+                  <button
+                    className="button secondary"
+                    onClick={() => loadExample()}
+                    disabled={!ready}
+                  >
                     Load example portfolio <ArrowRight size={16} />
                   </button>
                 </div>
@@ -415,7 +453,18 @@ export function Workspace() {
                   onChange={setAddToken}
                   label="Position token"
                 />
-                <label htmlFor="add-value">Position value (USD)</label>
+                <label htmlFor="position-input-mode">Position input mode</label>
+                <select
+                  id="position-input-mode"
+                  value={inputMode}
+                  onChange={(e) => setInputMode(e.target.value as 'usd' | 'quantity')}
+                >
+                  <option value="usd">USD notional · manually entered</option>
+                  <option value="quantity">Token quantity × current token quote</option>
+                </select>
+                <label htmlFor="add-value">
+                  {inputMode === 'usd' ? 'Position value (USD)' : 'Token quantity'}
+                </label>
                 <input
                   id="add-value"
                   inputMode="decimal"
@@ -427,6 +476,12 @@ export function Workspace() {
                   value={addAmount}
                   onChange={(e) => setAddAmount(e.target.value)}
                 />
+                {inputMode === 'quantity' && (
+                  <p className="field-help">
+                    Uses the individual token quote, never an underlying aggregate. Missing or stale
+                    quotes prevent valuation.
+                  </p>
+                )}
                 <button className="button primary" type="submit">
                   <Plus size={16} /> Add to portfolio
                 </button>
@@ -440,7 +495,9 @@ export function Workspace() {
             <div className="panel-footnote">
               <Check size={14} />
               <span>
-                {saveMessage || 'Saved in this browser. USD values are entered manually.'}
+                {notice ||
+                  saveMessage ||
+                  'Saved in this browser. Input modes are explicit for each position.'}
               </span>
             </div>
           </section>
@@ -491,7 +548,7 @@ export function Workspace() {
                     <option value="" disabled>
                       Select a source position
                     </option>
-                    {positions.map((p) => (
+                    {valuedPositions.map((p) => (
                       <option key={p.positionId} value={p.positionId}>
                         {catalog.tokens.find((t) => t.cryptoId === p.cryptoId)?.symbol ||
                           p.cryptoId}{' '}
@@ -588,6 +645,25 @@ export function Workspace() {
             Trade inputs changed. Select “Analyze transaction” to update the report below.
           </div>
         )}
+        <div className="portfolio-dimensions">
+          <span>
+            <strong>{report.tokenAllocation.length}</strong> token wrappers
+          </span>
+          <span>
+            <strong>{report.uniqueUnderlyingCount}</strong> reference assets
+          </span>
+          <span>
+            <strong>{report.uniqueIssuerCount}</strong> known issuers
+          </span>
+          <span>
+            Known underlying HHI{' '}
+            <strong>{report.concentration.knownUnderlyingHhi.toFixed(4)}</strong>
+          </span>
+          <span className="field-help">
+            HHI uses squared fractional weights. Unresolved exposure is excluded without
+            renormalizing; this is not a risk score.
+          </span>
+        </div>
         {analysis?.result ? (
           <Comparison result={analysis.result} catalog={catalog} />
         ) : (
@@ -601,6 +677,14 @@ export function Workspace() {
             </p>
           </section>
         )}
+        {analysis?.result && trade && (
+          <AnalystPanel
+            key={JSON.stringify({ positions, trade, timestamp: catalog.responseTimestamp })}
+            positions={positions}
+            trade={trade}
+          />
+        )}
+        <IdentityMap positions={valuedPositions} catalog={catalog} />
         <Explorer report={report} />
         {report.warnings.length > 0 && (
           <details className="warnings">
@@ -621,7 +705,7 @@ export function Workspace() {
                 exposure<span className="brand-light">guard</span>
               </span>
             </a>
-            <span>Different tokens. Same hidden risk.</span>
+            <span>See the exposure behind every token.</span>
           </div>
           <p>
             Exposure Guard provides informational estimates of economic exposure. It does not
@@ -647,11 +731,13 @@ function PositionRow({
   catalog,
   onEdit,
   onRemove,
+  valuedUsd,
 }: {
   position: PortfolioPosition;
   catalog: Catalog;
   onEdit: (id: string, value: string) => void;
   onRemove: () => void;
+  valuedUsd: number | null;
 }) {
   const token = catalog.tokens.find((t) => t.cryptoId === position.cryptoId);
   const asset = catalog.assets.find((a) => a.rwaId === position.rwaId);
@@ -678,19 +764,27 @@ function PositionRow({
         <label
           className="sr-only"
           htmlFor={`value-${position.positionId}`}
-        >{`USD value for ${token?.symbol || position.cryptoId}`}</label>
+        >{`${position.inputMode === 'quantity' ? 'Quantity' : 'USD value'} for ${token?.symbol || position.cryptoId}`}</label>
         <input
           id={`value-${position.positionId}`}
-          aria-label={`USD value for ${token?.symbol || position.cryptoId}`}
+          aria-label={`${position.inputMode === 'quantity' ? 'Quantity' : 'USD value'} for ${token?.symbol || position.cryptoId}`}
           type="number"
           inputMode="decimal"
           min="0"
           max="1000000000000"
           step="any"
-          value={editing ? draft : position.valueUsd}
+          value={
+            editing
+              ? draft
+              : position.inputMode === 'quantity'
+                ? position.quantity
+                : position.valueUsd
+          }
           onFocus={() => {
             setEditing(true);
-            setDraft(String(position.valueUsd));
+            setDraft(
+              String(position.inputMode === 'quantity' ? position.quantity : position.valueUsd),
+            );
           }}
           onChange={(e) => setDraft(e.target.value)}
           onBlur={() => {
@@ -701,7 +795,12 @@ function PositionRow({
             if (e.key === 'Enter') e.currentTarget.blur();
           }}
         />
-        <span>USD</span>
+        <span>{position.inputMode === 'quantity' ? 'QTY' : 'USD'}</span>
+        {position.inputMode === 'quantity' && (
+          <small className="quantity-valuation">
+            {valuedUsd === null ? 'Valuation unavailable' : money(valuedUsd)}
+          </small>
+        )}
       </div>
       <button
         className="icon-button"

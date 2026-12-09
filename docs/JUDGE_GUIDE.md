@@ -1,12 +1,13 @@
-# Judge Exposure Guard in 60 seconds.
+# Judge ExposureGuard AI in 60 seconds.
 
-1. Open the deployed demo link supplied in the submission, or run `npm install` then `npm run dev` and open http://localhost:3000.
-2. Click **Load example portfolio**. It contains hypothetical $4,000 NVDAx, $4,000 SPYon and $2,000 PAXG positions.
-3. In **Your next trade**, leave **Add capital**, **NVDAon · Ondo Assets**, and **$2,000** selected. Click **Analyze transaction**.
-4. Read NVIDIA exposure: **42.03% → 51.69%, +9.66 pp**. Exact values before rounding: $4,202.80 → $6,202.80. SPYon already contributes $202.80 through NVIDIA's 5.07% fund weight.
-5. Read Ondo allocation: **40% → 50%**. Then choose **Replace position**, retain the NVDAx source and $2,000 amount, and analyze again. NVIDIA remains **42.03%**, total value stays **$10,000**, and Ondo allocation becomes **60%**.
-6. Open **Evidence & methodology**. Inspect the actual CMC data state, response/retrieval timestamps, RWA/token/issuer IDs and the dated partial SPY snapshot. In **Exposure explorer → By underlying asset**, expand NVDA to see its direct and indirect sources.
+1. Open the supplied deployed link, or run `npm ci` then `npm run dev` and open http://localhost:3000.
+2. Click **Load AI example: NVIDIA + Tesla + gold**. These are hypothetical $3,000 NVDAx, $2,000 TSLAx and $5,000 PAXG positions.
+3. Retain **Add capital**, **NVDAon**, **$2,000** and click **Analyze transaction**.
+4. NVIDIA changes **30% → 41.67%, +11.67 pp**. Backed issuer allocation changes **50% → 41.67%**. Reference assets stay **3 → 3**; known issuers change **2 → 3**.
+5. In **AI Exposure Analyst**, review/check the provider disclosure and click **Analyze with AI**. Optional investigation enables one extra bounded native tool-planning request. Open a finding's evidence and trusted metrics; numbers come from backend calculations, not model arithmetic.
+6. Open the actual execution record and the identity map. Select Backed's issuer node to see both NVIDIA and Tesla positions.
+7. Inspect CMC timestamps and stable IDs in **Evidence & methodology**.
 
-The Fund Top Holdings snapshot is dated **7 December 2026**. It supersedes the older 4 December values in the initial brief. Other undisclosed SPY holdings are 64.21%; two unmapped named constituents remain separately unresolved. Initial resolved portfolio coverage is 72.764%, not full coverage.
+The primary **Load example portfolio** button preserves the ETF-overlap demonstration. It uses a partial SPY snapshot dated 2026-12-07: NVIDIA 5.07%, undisclosed residual 64.21%, two named unmapped constituents. Adding $2,000 NVDAon changes NVIDIA 42.028% → 51.69%; replacing $2,000 NVDAx preserves it while Ondo goes 40% → 60%.
 
-If CMC is unavailable, a visible **Demo fixture** label appears and prices remain unavailable. Mathematical scenarios still work from verified identities. The actual recorded API responses remain in `evidence/`; fixtures are never labelled live.
+AI failure leaves the deterministic analysis available and displays an explicit unavailable state. CMC failure uses a clearly labelled identity fixture without current prices. Neither state is presented as a successful live provider response.

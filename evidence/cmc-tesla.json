@@ -1,0 +1,51 @@
+{
+  "endpoint": "/v5/real-world-assets/quotes/latest",
+  "method": "GET",
+  "params": {
+    "rwa_id": "14",
+    "convert": "USD"
+  },
+  "httpStatus": 200,
+  "retrievedAt": "2026-12-09T09:57:52.671Z",
+  "status": {
+    "timestamp": "2026-12-09T09:57:52.994Z",
+    "error_code": "0",
+    "elapsed": 7,
+    "credit_count": 1
+  },
+  "data": {
+    "rwa_assets": [
+      {
+        "name": "Tesla, Inc.",
+        "symbol": "TSLA",
+        "slug": "tesla",
+        "rwa_id": 14,
+        "asset_type": "stock",
+        "last_updated": "2026-12-09T09:57:12.096Z",
+        "tokens": [
+          {
+            "symbol": "TSLAX",
+            "name": "Tesla tokenized stock (xStock)",
+            "price": 356.89761472154953,
+            "crypto_id": 37004,
+            "issuer_id": "6878977dcbbf471de3366e85",
+            "issuer_name": "Backed Assets",
+            "market_cap": 57697380.87617459,
+            "volume_24h": 22048144.89127254
+          },
+          {
+            "symbol": "TSLAon",
+            "name": "Tesla Tokenized Stock (Ondo)",
+            "price": 356.94724134670355,
+            "crypto_id": 38029,
+            "issuer_id": "688ca4ccabae9b5b9fb3167a",
+            "issuer_name": "Ondo Assets",
+            "market_cap": 24441976.84112953,
+            "volume_24h": 4821818.246217927
+          }
+        ]
+      }
+    ]
+  },
+  "sanitization": "Two reviewed Tesla wrappers only. No headers or account information."
+}

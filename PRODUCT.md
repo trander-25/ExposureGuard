@@ -1,12 +1,14 @@
-# Exposure Guard
+# ExposureGuard AI
 
 Web application for people comparing tokenized real-world assets before a hypothetical purchase.
-Different tokens. Same hidden risk.
+See the exposure behind every token.
 
 ## Product truth
 - The core question is whether a purchase changes underlying economic exposure or issuer concentration.
-- Inputs are manually entered USD values. No accounts, wallets or trading.
-- CMC resolves stable RWA, token and issuer identifiers; prices are references only.
+- Inputs use explicit USD notionals or token quantities with fresh individual token quotes. No accounts, wallets or trading.
+- CMC resolves stable RWA, token and issuer identifiers; quantity valuation requires a fresh individual token price.
+- Optional DeepSeek Flash reports interpret backend metrics and cite request-owned evidence after explicit consent. A failed or rejected response leaves the deterministic report usable.
+- Optional investigation exposes at most four scoped read-only tools; no model can execute trades or access secrets.
 - ETF holdings are partial dated external snapshots, and residuals remain unresolved.
 - Research supports overlap as an established analytics problem; demand for this specific product has not been validated with users.
 

@@ -122,6 +122,41 @@ export function Comparison({ result, catalog }: { result: SimulationResult; cata
           </div>
         </div>
       </div>
+      <div className="dimension-comparison">
+        <div>
+          <h3>Reference assets</h3>
+          <strong>
+            {result.before.uniqueUnderlyingCount} <ArrowRight size={14} />{' '}
+            {result.after.uniqueUnderlyingCount}
+          </strong>
+        </div>
+        <div>
+          <h3>Known issuers</h3>
+          <strong>
+            {result.before.uniqueIssuerCount} <ArrowRight size={14} />{' '}
+            {result.after.uniqueIssuerCount}
+          </strong>
+        </div>
+        <div>
+          <h3>Known underlying HHI</h3>
+          <strong>
+            {result.before.concentration.knownUnderlyingHhi.toFixed(4)} <ArrowRight size={14} />{' '}
+            {result.after.concentration.knownUnderlyingHhi.toFixed(4)}
+          </strong>
+        </div>
+      </div>
+      <details className="category-comparison">
+        <summary>Compare reference asset categories</summary>
+        <p className="field-help">
+          CMC asset_type groups each wrapper’s reference: stock, ETF, commodity or unknown. It does
+          not infer chain dependencies or fully classify ETF constituents.
+        </p>
+        <div>
+          {result.assetClassChanges.map((row) => (
+            <ChangeRow key={row.id} row={row} />
+          ))}
+        </div>
+      </details>
       <div className="coverage-note">
         <Info size={17} />
         <p>

@@ -1,44 +1,47 @@
-# Exposure Guard
+# ExposureGuard AI
 
-**Different tokens. Same hidden risk.**
+**See the exposure behind every token.**
 
-Know how your next RWA trade changes your underlying exposure before you buy. Exposure Guard is an analytical app for hypothetical portfolios, built for the **Real World Assets** track of Build with CMC API Hackathon Round 2. It does not issue tokens or execute trades.
+A portfolio-aware RWA pre-trade research application. CoinMarketCap establishes token → underlying → issuer relationships. A deterministic engine calculates exposure; DeepSeek Flash investigates and explains the actual scenario with traceable evidence. No wallet, account login or trade execution.
 
-## The problem
+![Actual application and DeepSeek report](docs/screenshots/ai-report.png)
 
-Different issuers can tokenize the same stock. An ETF can contain stocks you already hold directly. Different assets can share the same token issuer. Counting tokens therefore tells only part of the diversification story.
+## A focused problem
 
-[FINRA](https://syndication.finra.org/content/concentrate-concentration-risk-0) discusses overlapping individual and fund holdings. [Morningstar Stock Intersection](https://www.morningstar.com/help-center/portfolio/stock-intersection) already addresses traditional portfolio overlap. Exposure Guard applies established look-through concepts to tokenized asset identities and pre-trade issuer/underlying comparisons. See [research and validation gaps](docs/RESEARCH.md).
+Different token wrappers can reference the same stock. Different assets can share one issuer. A tokenized ETF can contain a stock already held directly. Token count, underlying exposure and issuer allocation are distinct dimensions.
 
-## Working features
+[FINRA](https://syndication.finra.org/content/concentrate-concentration-risk-0) discusses overlap between individual securities and fund holdings. [Morningstar Stock Intersection](https://www.morningstar.com/help-center/portfolio/stock-intersection) demonstrates established traditional look-through analysis. Our differentiation is applying it to tokenized identities and hypothetical pre-trade decisions, with evidence-grounded AI. Demand for this specific tool remains unvalidated. [Research](docs/RESEARCH.md).
 
-- Build a USD-valued hypothetical portfolio; search five supported underlying assets and eight reviewed token wrappers.
-- Edit/remove positions and persist them in this browser.
-- Analyze token, issuer and underlying allocations independently.
-- Inspect direct and partial SPY-derived contributions, including unresolved exposure.
-- Simulate a new-capital purchase or partial/full position replacement.
-- Compare before/after USD exposure and percentage-point changes.
-- Open evidence, timestamps, stable CMC IDs, sources and methodology.
-- Export the impact report as JSON.
+## What works
 
-Live/cached/demo/unavailable states are explicit. Unreviewed instruments remain unresolved instead of inheriting an unsupported payoff model. No login, wallet or database is needed.
+- Search six reference assets and ten reviewed wrappers: NVIDIA, Tesla, Apple, Microsoft, SPY and gold.
+- Add/edit/remove positions, load examples and persist positions locally.
+- Explicit **USD notional** or **token quantity × a valid current individual token quote**. Missing/stale quotes never become fabricated prices.
+- Independent token, underlying, issuer and CMC reference-category allocation, counts and documented known-exposure HHI.
+- Partial SPY look-through; undisclosed and unmapped constituents retain unresolved value.
+- Add new capital or replace part/all of a position; before/after USD and percentage-point comparisons.
+- An interactive token/reference/issuer relationship map, contribution breakdown and JSON export.
+- DeepSeek Flash reports with guided research objectives, trusted backend metrics, cited evidence and actual execution records.
+- Optional bounded read-only tool investigation; no shell, arbitrary URLs, other sessions or trading.
+- Explicit live/cached/demo/unavailable states. AI failure leaves deterministic analytics available.
 
-![Actual before-and-after purchase analysis](docs/screenshots/purchase-impact.png)
+## Main AI demonstration
 
-## Main demonstration
+Click **Load AI example: NVIDIA + Tesla + gold**, then analyze adding $2,000 NVDAon.
 
-Load the hypothetical **$10,000** example: $4,000 NVDAx + $4,000 SPYon + $2,000 PAXG. Analyze adding $2,000 NVDAon.
-
-| Measure | Before | After adding $2,000 NVDAon |
+| Measure | Before | After |
 |---|---:|---:|
-| Total value | $10,000 | $12,000 |
-| NVIDIA exposure | $4,202.80 | $6,202.80 |
-| NVIDIA weight | 42.028% | 51.69% |
-| Ondo issuer allocation | 40% | 50% |
+| Hypothetical value | $10,000 | $12,000 |
+| NVIDIA exposure | 30% | 41.6667% |
+| Existing Backed issuer allocation | 50% | 41.6667% |
+| Unique reference assets | 3 | 3 |
+| Known issuers | 2 | 3 |
 
-NVIDIA increases **9.662 percentage points**. A different token did not add a different underlying. Replace $2,000 NVDAx with NVDAon instead: NVIDIA remains 42.028%, while Ondo moves from 40% to 60%.
+The initial positions are $3,000 NVDAx, $2,000 TSLAx and $5,000 PAXG. NVIDIA rises **11.6667 percentage points** while a new issuer is introduced. This is a trade-off, not a recommendation or proof of lower overall risk.
 
-Values consistently use State Street's **7 December 2026 Fund Top Holdings** snapshot, replacing the older snapshot in the project brief. NVIDIA is 5.07% of SPY. Only 35.79% is disclosed, and two constituents are unmapped here. Initial resolved portfolio coverage is 72.764%. [Full calculation](docs/METHODOLOGY.md).
+Check the provider disclosure, then select **Analyze with AI**. Figures are rendered from backend metric IDs; model prose is qualitative. Expand supporting evidence and the real execution record. Optional investigation allows one planning round and at most four read-only tool calls.
+
+The original **Load example portfolio** preserves the ETF demonstration: $4,000 NVDAx + $4,000 SPYon + $2,000 PAXG. NVIDIA goes from 42.028% to 51.69% when adding $2,000 NVDAon. Replacing $2,000 NVDAx instead preserves NVIDIA exposure and moves Ondo allocation 40% → 60%.
 
 ## Run locally
 
@@ -48,45 +51,46 @@ Node.js 24 LTS:
 npm ci
 ```
 
-Create `.env` from `.env.example` if no local environment file exists. Set `CMC_API_KEY` to your own key and leave `CMC_BASE_URL=https://pro-api.coinmarketcap.com`. Never use a NEXT_PUBLIC key. The old server-only variable COINMARKETCAP_API_KEY is accepted as an alias.
+Create `.env` from `.env.example` only if no local environment file exists. Configure server-only `CMC_API_KEY` and `DEEPSEEK_API_KEY`. This workspace already has the user's credentials; do not overwrite or print them.
+
+```dotenv
+CMC_BASE_URL=https://pro-api.coinmarketcap.com
+DEEPSEEK_BASE_URL=https://api.deepseek.com
+DEEPSEEK_MODEL=deepseek-flash
+```
 
 ```
 npm run dev
 ```
 
-Open http://localhost:3000. Without credentials the app offers an explicitly labelled identity fixture without current prices. A real successful API integration has already been captured in [evidence](evidence/README.md); a fixture is not represented as live data.
+Open http://localhost:3000. Missing AI credentials produce an honest unavailable state; missing CMC access uses a labelled identity fixture without current prices. AI calls use an existing funded provider account and may incur usage charges; no service or credits were purchased by this implementation.
 
-## Actual CMC API usage
+## Architecture and actual APIs
 
-| Endpoint | Actual purpose |
-|---|---|
-| GET /v5/real-world-assets/map | Resolve RWA IDs and verify constituent identity mappings |
-| GET /v5/real-world-assets/quotes/latest | Get actual token/RWA/issuer relationships and reference prices |
-
-Both endpoints are [documented Basic-compatible](https://coinmarketcap.com/api/documentation/pro-api-reference/real-world-assets/). Initial smoke succeeded with HTTP 200 / CMC status `"0"`; reported credits were 0 for map and 1 for the five-asset quote batch. No Startup-only endpoint is used. Current account tier was not queried. See [integration details](docs/API_INTEGRATION.md), [honest API feedback](docs/API_FEEDBACK.md) and [sanitized responses](evidence/README.md).
-
-## Architecture
-
-Next.js App Router + React + strict TypeScript + Tailwind + Recharts + Zod + Lucide. Self-hosted IBM Plex fonts. Server-only CMC transport → runtime validation → normalized domain catalog → pure deterministic financial engine → client workspace. LocalStorage holds only entered positions. ETF snapshots are source-labelled versioned JSON.
+Next.js App Router, React, strict TypeScript, Tailwind CSS, Recharts, Zod and Lucide; self-hosted IBM Plex. Existing server routes are retained; no second backend or database is introduced.
 
 ```
-src/app/api/       fixed, validated server routes
-src/lib/cmc/      transport, schemas, normalization, cache
-src/lib/exposure/ deterministic accounting and simulation
-src/lib/etf/      dated composition registry
-src/data/         partial SPY snapshot and explicit demo identities
-src/components/   portfolio workspace, impact, explorer, evidence
-tests/            financial, API-contract and browser verification
-scripts/          live smoke, evidence verification, secret scan, capture
+CMC server client → validated normalized identities → deterministic valuations/snapshots
+                                                        ↓
+Browser workspace ← trusted comparison ← request-owned evidence/metric bundle
+                                                        ↓
+                 DeepSeek Flash → strict JSON + citation validation → report
 ```
 
-Quotes cache for at least five minutes; metadata for 24 hours. Requests deduplicate, retry only transient failures and stay bounded. The process-local quota is not a distributed serverless limit. See [deployment and public-traffic limits](docs/DEPLOYMENT.md).
+Actual CMC endpoints:
+- GET `/v5/real-world-assets/map`: stable reference identifiers.
+- GET `/v5/real-world-assets/quotes/latest`: individual token prices, reference and issuer relationships.
+
+Both are [documented Basic-compatible](https://coinmarketcap.com/api/documentation/pro-api-reference/real-world-assets/). Current account tier was not queried. No Startup-only endpoint is required. Initial map/quotes reported 0/1 credits; the targeted Tesla verification reported 1. Cached response credit counts describe the original request, not a fresh charge per viewer.
+
+Actual DeepSeek endpoint: POST `https://api.deepseek.com/chat/completions`, **deepseek-flash only**, `thinking: {type: "disabled"}`, JSON Output and bounded optional native function calling. No provider or model substitution. [AI architecture](docs/AI_INTEGRATION.md), [CMC integration](docs/API_INTEGRATION.md), [real evidence](evidence/README.md), [feedback](docs/API_FEEDBACK.md).
 
 ## Verification
 
 ```
 npm run typecheck
 npm run lint
+npm run format:check
 npm test
 npm run test:e2e
 npm run build
@@ -94,16 +98,20 @@ npm run verify:evidence
 npm run security:scan
 ```
 
-Financial/API tests use deterministic recorded fixtures. Browser tests use installed Chrome (`channel: chrome`); on a machine without Chrome install it or adjust the Playwright channel to an installed browser. `npm run test:e2e` is credential-free; `npm run test:e2e:live` explicitly checks the real server and consumes credits when uncached. Run `npm run cmc:smoke` only when a fresh upstream check is needed, then inspect the new evidence and run `npm run verify:evidence -- --update-integrity`. Ordinary verification compares file bytes against the saved hashes. [Implementation status](IMPLEMENTATION_STATUS.md) records actual results. Capture screenshots/recording with `npm run capture:demo` against a running local server.
+Ordinary tests use deterministic fixtures, not paid provider calls. Browser tests use installed Chrome. `npm run test:e2e:live` explicitly tests the real CMC-backed server. `npm run deepseek:smoke` and `npm run ai:smoke` explicitly consume provider requests; the latter requires the local server. Append `-- --investigate` for optional tool investigation. See [verification](docs/VERIFICATION.md) and [current status](IMPLEMENTATION_STATUS.md) for actual results.
+
+## Methodology and limits
+
+Group keys are crypto_id, rwa_id and issuer_id, never ticker text. Allocation dimensions reconcile separately. HHI is the sum of squared fractional weights. Known underlying/issuer HHI exclude unresolved groups without redistributing them, so coverage must accompany interpretation.
+
+SPY uses State Street's **2026-12-07 Fund Top Holdings** snapshot: 35.79% disclosed, 64.21% undisclosed. Another 3.88% has named constituents without verified CMC mappings here. SPY resolved constituent coverage is 31.91%. Quantity positions lacking a usable quote remain unvalued and outside known USD denominators. Chain/platform metadata are unavailable and explicitly unknown.
+
+AI validation checks schema, bounds, current-snapshot ownership, metric/evidence relevance, citation presence and narrative constraints. A valid citation is not proof of every natural-language conclusion. No comprehensive legal, liquidity, issuer-default, backing or correlation analysis is performed. Quotas/caches are process-local, not a distributed traffic guarantee. [Full methodology](docs/METHODOLOGY.md).
 
 ## Deployment and submission
 
-`npm run build` then `npm start` runs locally in production. [Vercel instructions](docs/DEPLOYMENT.md) describe server environment setup and verification; no database is required. No deployed URL is fabricated.
+`npm run build` then `npm start` runs the monolithic app. Deploy the same Next.js app to Vercel, or use the supplied Render blueprint as an alternative host. [Deployment steps](docs/DEPLOYMENT.md). Public deployment/account authorization is still required; no external URL is claimed.
 
-Read the [60-second judge guide](docs/JUDGE_GUIDE.md), [English demo script](docs/DEMO_SCRIPT.md), [DoraHacks draft](docs/DORAHACKS_SUBMISSION.md) and [X post draft](docs/X_POST.md). Public repository, externally available demo/video, required X post URL and final submission need the user's accounts. Official [competition rules](https://coinmarketcap.com/api/resources/api-hackathon-2026-11/) were reviewed; final signed-in DoraHacks form needs human verification.
+The [judge guide](docs/JUDGE_GUIDE.md), [English demo script](docs/DEMO_SCRIPT.md), [DoraHacks draft](docs/DORAHACKS_SUBMISSION.md) and [X post draft](docs/X_POST.md) are prepared. Public repository, deployed demo/video, X post URL and final submission remain external account actions. Selected track: **Real World Assets**.
 
-## Limits and disclaimer
-
-Eight reviewed wrappers, five underlying assets, one partial ETF snapshot. USD-valued linear sensitivity assumptions; no quantity conversion, full fund coverage, legal ownership determination, issuer-default model, investment recommendation, on-chain sync or real trading. No user research has validated demand. Data and weights can become stale.
-
-Exposure Guard provides informational estimates of economic exposure. It does not establish legal ownership, evaluate every investment risk, or provide personalized investment advice.
+ExposureGuard AI provides informational estimates of economic exposure. It does not establish legal ownership, evaluate every investment risk, or provide personalized investment advice.

@@ -6,6 +6,8 @@ export const supportedTokens: Record<
   number,
   { rwaId: number; issuerId: string; support: Support }
 > = {
+  37004: { rwaId: 14, issuerId: '6878977dcbbf471de3366e85', support: 'direct' },
+  38029: { rwaId: 14, issuerId: '688ca4ccabae9b5b9fb3167a', support: 'direct' },
   36992: { rwaId: 2, issuerId: '6878977dcbbf471de3366e85', support: 'direct' },
   38093: { rwaId: 2, issuerId: '688ca4ccabae9b5b9fb3167a', support: 'direct' },
   38067: { rwaId: 86, issuerId: '688ca4ccabae9b5b9fb3167a', support: 'etf' },

@@ -10,11 +10,11 @@ export async function GET(request: NextRequest) {
   if (
     query.getAll('ids').length > 1 ||
     (ids &&
-      (!/^\d+(,\d+){0,4}$/.test(ids) ||
+      (!/^\d+(,\d+){0,5}$/.test(ids) ||
         ids.split(',').some((id) => !approvedRwaIds.includes(Number(id)))))
   )
     return NextResponse.json(
-      { error: 'Use up to five supported RWA identifiers.' },
+      { error: 'Use up to six supported RWA identifiers.' },
       { status: 400 },
     );
   try {

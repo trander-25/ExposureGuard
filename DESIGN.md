@@ -1,4 +1,4 @@
-# Exposure Guard design system
+# ExposureGuard AI design system
 
 Mode: Operate. Kind: software / financial exposure analysis.
 
@@ -16,3 +16,7 @@ Before/after horizontal exposure tracks, with direct and ETF contributions expla
 
 ## Responsive and accessible behavior
 Equal outer edges at 1440, 1024, 768 and 390. Work columns stack below 1000px. Portfolio rows become labelled compact blocks on mobile. Native inputs/selects and semantic forms, focus rings, skip link, live result announcements, explicit loading/empty/error states. Evidence uses native details disclosures.
+
+## AI report extension
+
+Retain the same financial research palette and type system. The guided analyst follows the deterministic comparison, with explicit consent, optional read-only investigation and visible backend metric chips. Evidence and execution disclosures show actual records. The identity map uses accessible buttons for real token/reference/issuer links; unsupported chain metadata stays unknown.

@@ -53,7 +53,14 @@ export function simulateTrade(
   const token = tokens.find((t) => t.cryptoId === trade.cryptoId);
   if (!token) throw new Error('Select a token from the verified catalog.');
   const before = analyzePortfolio(positions, tokens, assets, etfs);
-  const next = positions.map((p) => ({ ...p }));
+  // Resulting hypothetical positions are USD notionals, not executed token quantities.
+  const next = positions.map((p): PortfolioPosition => ({
+    positionId: p.positionId,
+    cryptoId: p.cryptoId,
+    rwaId: p.rwaId,
+    valueUsd: p.valueUsd,
+    inputMode: 'usd',
+  }));
   if (trade.mode === 'replace') {
     const source = next.find((p) => p.positionId === trade.sourcePositionId);
     if (!source) throw new Error('Select the position to replace.');
@@ -115,6 +122,7 @@ export function simulateTrade(
     after,
     underlyingChanges,
     issuerChanges,
+    assetClassChanges: compareAllocations(before.assetClassAllocation, after.assetClassAllocation),
     introducesUnderlying,
     introducesIssuer,
     explanation,
