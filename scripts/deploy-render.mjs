@@ -4,6 +4,13 @@ nextEnv.loadEnvConfig(process.cwd());
 const local = await readFile('.env.deploy.local', 'utf8');
 const key = local.match(/^RENDER_API_KEY=(.+)$/m)?.[1]?.trim();
 if (!key) throw new Error('Configure the ignored .env.deploy.local first.');
+const privateValues = [
+  key,
+  process.env.CMC_API_KEY,
+  process.env.COINMARKETCAP_API_KEY,
+  process.env.DEEPSEEK_API_KEY,
+  process.env.VERCEL_OIDC_TOKEN,
+].filter(Boolean);
 async function api(path, method = 'GET', body) {
   const response = await fetch(`https://api.render.com/v1${path}`, {
     method,
@@ -13,13 +20,15 @@ async function api(path, method = 'GET', body) {
   const result = await response.json();
   if (!response.ok)
     throw new Error(
-      `Render ${method} ${path}: HTTP ${response.status}; ${JSON.stringify(result).replaceAll(key, '[redacted]')}`,
+      `Render ${method} ${path}: HTTP ${response.status}; ${privateValues.reduce((text, value) => text.replaceAll(value, '[redacted]'), JSON.stringify(result))}`,
     );
   return result;
 }
 const name = 'exposure-guard-api',
   repo = 'https://github.com/trander-25/ExposureGuard';
 const mode = process.argv[2] || 'status';
+if (!['status', 'create', 'deploy'].includes(mode))
+  throw new Error('Use status, create or deploy.');
 const list = await api(`/services?name=${name}&limit=100`);
 let service = list
   .map((row) => row.service)
@@ -71,6 +80,14 @@ const summary = {
 await mkdir('evidence/deployment', { recursive: true });
 await writeFile('evidence/deployment/render.json', JSON.stringify(summary, null, 2));
 console.log(JSON.stringify(summary, null, 2));
+if (mode === 'deploy') {
+  const deployment = await api(`/services/${service.id}/deploys`, 'POST', {
+    clearCache: 'do_not_clear',
+  });
+  console.log(
+    JSON.stringify({ id: deployment.id, status: deployment.status, commit: deployment.commit?.id }),
+  );
+}
 const deploys = await api(`/services/${service.id}/deploys?limit=3`);
 console.log(
   JSON.stringify(

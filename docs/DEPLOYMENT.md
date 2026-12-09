@@ -14,6 +14,8 @@ Set `BACKEND_API_ORIGIN` on Vercel to the actual Render HTTPS origin **before bu
 
 Use the existing `render.yaml` or the idempotent `scripts/deploy-render.mjs create` helper. The helper reads a private `RENDER_API_KEY` from ignored `.env.deploy.local`; it never prints credentials.
 
+`node scripts/deploy-render.mjs status` reads status; `node scripts/deploy-render.mjs deploy` starts a deployment of the latest main commit. Automatic push deployments require Render's GitHub app to have access to this repository; a public clone URL alone does not establish Git provider authorization.
+
 - Node 24, free web service, one instance.
 - Repository: `https://github.com/trander-25/ExposureGuard`, branch `main`.
 - Build: `npm ci && npm run build`.

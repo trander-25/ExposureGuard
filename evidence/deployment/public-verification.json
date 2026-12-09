@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "verifiedAt": "2026-12-09T15:43:42.999Z",
+  "verifiedAt": "2026-12-09T15:50:01.672Z",
   "frontend": "https://exposure-guard-tranders-projects.vercel.app",
   "backend": "https://exposure-guard-api.onrender.com",
   "scope": "Actual public deployment, real CMC and DeepSeek, no fulfilled provider routes or fabricated responses",
@@ -10,8 +10,9 @@
       "detail": [
         {
           "base": "https://exposure-guard-api.onrender.com",
-          "status": "ok",
+          "httpStatus": 200,
           "service": "Exposure Guard",
+          "status": "ok",
           "cmcConfigured": true,
           "deepseekConfigured": true,
           "aiModel": "deepseek-flash",
@@ -21,8 +22,9 @@
         },
         {
           "base": "https://exposure-guard-tranders-projects.vercel.app",
-          "status": "ok",
+          "httpStatus": 200,
           "service": "Exposure Guard",
+          "status": "ok",
           "cmcConfigured": true,
           "deepseekConfigured": true,
           "aiModel": "deepseek-flash",
@@ -37,7 +39,7 @@
       "detail": {
         "assets": 231,
         "tokens": 754,
-        "sourceTimestamp": "2026-12-09T15:40:57.838Z",
+        "sourceTimestamp": "2026-12-09T15:47:02.040Z",
         "upstreamStatus": 200
       }
     },
@@ -58,8 +60,8 @@
     {
       "name": "Actual DeepSeek response validates through the production proxy; session cookie is Secure, HttpOnly and SameSite=Strict",
       "detail": {
-        "snapshotId": "f100852c94674787d2f8",
-        "sourceTimestamp": "2026-12-09T15:40:57.838Z",
+        "snapshotId": "bd0e33a54c57e04b87bc",
+        "sourceTimestamp": "2026-12-09T15:47:02.040Z",
         "aiState": "generated",
         "cookieFlags": {
           "secure": true,
