@@ -4,7 +4,7 @@
 
 A portfolio-aware RWA pre-trade research application. CoinMarketCap establishes token → underlying → issuer relationships. A deterministic engine calculates exposure; DeepSeek Flash investigates and explains the actual scenario with traceable evidence. No wallet, account login or trade execution.
 
-![Actual application and DeepSeek report](docs/screenshots/ai-report.png)
+![Actual production application and DeepSeek report](docs/screenshots/real-only-report.png)
 
 ## A focused problem
 
@@ -23,7 +23,7 @@ Different token wrappers can reference the same stock. Different assets can shar
 - An interactive token/reference/issuer relationship map, contribution breakdown and JSON export.
 - DeepSeek Flash reports with guided research objectives, trusted backend metrics, cited evidence and actual execution records.
 - Optional bounded read-only tool investigation; no shell, arbitrary URLs, other sessions or trading.
-- Explicit live/cached/demo/unavailable states. AI failure leaves deterministic analytics available.
+- Real CMC responses only: live/cached/unavailable states, with no runtime demo fallback. AI failure leaves deterministic analytics available when real CMC data is available.
 
 ## Main AI demonstration
 
@@ -63,7 +63,7 @@ DEEPSEEK_MODEL=deepseek-flash
 npm run dev
 ```
 
-Open http://localhost:3000. Missing AI credentials produce an honest unavailable state; missing CMC access uses a labelled identity fixture without current prices. AI calls use an existing funded provider account and may incur usage charges; no service or credits were purchased by this implementation.
+Open http://localhost:3000. Missing AI credentials produce an honest unavailable state; missing CMC access blocks analysis and returns HTTP 503. The application never substitutes a demo catalog. Hypothetical portfolio examples are user inputs, not market-data fixtures. AI calls use an existing funded provider account and may incur usage charges; no service or credits were purchased by this implementation.
 
 ## Architecture and actual APIs
 
@@ -99,6 +99,8 @@ npm run security:scan
 ```
 
 Ordinary tests use deterministic fixtures, not paid provider calls. Browser tests use installed Chrome. `npm run test:e2e:live` explicitly tests the real CMC-backed server. `npm run deepseek:smoke` and `npm run ai:smoke` explicitly consume provider requests; the latter requires the local server. Append `-- --investigate` for optional tool investigation. See [verification](docs/VERIFICATION.md) and [current status](IMPLEMENTATION_STATUS.md) for actual results.
+
+For the complete **real-provider production verification**, start the production app on port 3001 and run `npm run verify:live`. It uses no request interception, response fixtures or provider mocks. It independently contacts CMC, runs actual desktop/mobile browser workflows and DeepSeek reports, and starts isolated production servers with genuinely missing credentials to check failure handling. It consumes real provider requests. The latest run passed all **15 checks**; see [real-data verification](docs/REAL_DATA_VERIFICATION.md).
 
 ## Methodology and limits
 

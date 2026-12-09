@@ -66,10 +66,12 @@ export default function Methodology() {
       <h2>Freshness and provenance</h2>
       <p>
         Quotes are cached for at least five minutes. Metadata is cached for 24 hours. The
-        application distinguishes live retrievals, cached responses, local demo fixtures and
-        unavailable data. CMC source-update timestamps and retrieval timestamps are separate. A
-        recent fetch does not guarantee the underlying quote has updated. Market prices are
-        references; quantity calculations require a fresh individual token quote.
+        application requires real CMC responses and distinguishes live retrievals, cached responses
+        and unavailable data. No demo catalog is substituted when CMC fails. Catalog retrieval and
+        response times must be within fifteen minutes; the interface refreshes every five minutes.
+        CMC source-update timestamps and retrieval timestamps are separate. A recent fetch does not
+        guarantee the underlying quote has updated. Market prices are references; quantity
+        calculations require a fresh individual token quote.
       </p>
       <h2>Counts and concentration</h2>
       <p>

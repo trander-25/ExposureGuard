@@ -1,5 +1,7 @@
 # Actual API and browser evidence
 
+Latest strict real-data audit: [real-system-verification.json](real-system-verification.json) records fifteen successful checks without request interception or response fixtures. [real-system-ai.json](real-system-ai.json) and [real-system-apple.json](real-system-apple.json) contain genuine Flash reports from the production app. The audit includes independent live CMC identity comparison, real-token quantity valuation, desktop/mobile flows and genuinely absent-credential production failure servers. Runtime demo fallback has been removed. See [reproduction and limits](../docs/REAL_DATA_VERIFICATION.md).
+
 These are actual successful targeted response excerpts captured on 9 December 2026, not invented schema examples. No authentication headers, API keys or account profile are included. Extra token wrappers, aggregate quotes and unrelated response fields are omitted. Eleven token rows across five requested assets are saved, not a complete market database. The event explicitly requests visible code/response evidence; no general redistribution license is asserted. Applicable [commercial API terms](https://coinmarketcap.com/legal/pro-api-terms-commercial/) and [personal terms](https://coinmarketcap.com/legal/pro-api-terms-personal/) govern account use. The request script and reproduction steps let judges verify the response with their own keys.
 
 | Evidence | Endpoint and query | HTTP | CMC status | CMC timestamp | Reported credit_count |

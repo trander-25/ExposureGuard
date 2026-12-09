@@ -4,6 +4,7 @@ import { cmcRequest, CmcError } from './client';
 import { normalizeQuotes } from './normalizers';
 import { mapSchema } from './schemas';
 import type { Catalog } from '@/lib/exposure/types';
+import { requireRealCatalog, MAX_CATALOG_AGE_MS } from './catalog';
 
 export const approvedRwaIds = [1, 2, 3, 7, 14, 86];
 const cache = new RequestCache();
@@ -27,25 +28,22 @@ function ttl(name: string, fallback: number, minimum: number) {
 }
 export async function getQuotes(): Promise<Catalog> {
   try {
-    const result = await cache.get('quotes', ttl('CMC_QUOTES_TTL_SECONDS', 300, 300), async () => {
-      budget();
-      const response = await cmcRequest('/v5/real-world-assets/quotes/latest', {
-        rwa_id: approvedRwaIds.join(','),
-        convert: 'USD',
-      });
-      return normalizeQuotes(response.body, response.retrievedAt);
-    });
-    return { ...result.value, state: result.cached ? 'cached' : 'live' };
+    const result = await cache.get(
+      'quotes',
+      Math.min(ttl('CMC_QUOTES_TTL_SECONDS', 300, 300), MAX_CATALOG_AGE_MS),
+      async () => {
+        budget();
+        const response = await cmcRequest('/v5/real-world-assets/quotes/latest', {
+          rwa_id: approvedRwaIds.join(','),
+          convert: 'USD',
+        });
+        return requireRealCatalog(normalizeQuotes(response.body, response.retrievedAt));
+      },
+    );
+    return requireRealCatalog({ ...result.value, state: result.cached ? 'cached' : 'live' });
   } catch (error) {
     cooldownUntil = Date.now() + 60000;
-    const previous = cache.peek<Catalog>('quotes');
     const code = error instanceof CmcError ? error.code : 'INVALID_RESPONSE';
-    if (previous)
-      return {
-        ...previous.value,
-        state: 'cached',
-        message: `Refresh unavailable (${code}). Showing previously retrieved data; inspect its age.`,
-      };
     throw new CmcError(code, 503);
   }
 }

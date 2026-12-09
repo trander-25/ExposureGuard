@@ -6,7 +6,7 @@ import { buildEvidenceBundle } from '../src/lib/ai/bundle';
 import { generateAnalysis } from '../src/lib/ai/analyst';
 import { deepseekCompletion } from '../src/lib/ai/client';
 import { validateAiReport } from '../src/lib/ai/validate';
-import { aiExamplePositions } from '../src/data/demo/catalog';
+import { aiExamplePositions } from '../src/data/examples';
 nextEnv.loadEnvConfig(process.cwd());
 const catalog = await getQuotes();
 const bundle = buildEvidenceBundle(

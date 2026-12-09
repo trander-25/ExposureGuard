@@ -15,7 +15,9 @@ export function EvidencePanel({ catalog, report }: { catalog: Catalog; report: E
             </span>
           </span>
           <span className="badge neutral">
-            {catalog.state === 'demo' ? 'Demo fixture' : 'CMC source'}
+            {catalog.state === 'live' || catalog.state === 'cached'
+              ? 'CMC source'
+              : 'CMC unavailable'}
           </span>
         </summary>
         <div className="evidence-content">
@@ -34,7 +36,7 @@ export function EvidencePanel({ catalog, report }: { catalog: Catalog; report: E
                 <dt>CMC response time</dt>
                 <dd>{dateTime(catalog.responseTimestamp)}</dd>
                 <dt>Credits for response</dt>
-                <dd>{catalog.creditCount ?? 'Not applicable to fixture'}</dd>
+                <dd>{catalog.creditCount ?? 'Unavailable'}</dd>
               </dl>
               <p className="field-help">
                 Discovery uses /v5/real-world-assets/map in the smoke test and asset search route.

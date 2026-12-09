@@ -25,15 +25,15 @@ Observed schema: `data.rwa_assets[]` with numeric rwa_id, name, symbol, slug, as
 
 ## Public application routes
 
-- `/api/quotes?ids=2,86`: zero to five allowlisted IDs; always shares a fixed five-asset upstream batch, then filters locally. Unknown IDs/parameters and duplicated query keys are rejected.
-- `/api/assets?q=NVIDIA`: bounded 80-character search over a cached, fixed five-underlying map. No unrestricted user-controlled CMC parameters.
+- `/api/quotes?ids=2,86`: zero to six allowlisted IDs; always shares a fixed six-asset upstream batch, then filters locally. Unknown IDs/parameters and duplicated query keys are rejected.
+- `/api/assets?q=NVIDIA`: bounded 80-character search over a cached, fixed six-underlying map. No unrestricted user-controlled CMC parameters.
 - `/api/health`: application/configuration presence only; it does not make a CMC request or assert connectivity.
 
 Search in the UI filters the already loaded catalog, including issuer names, without network requests. Simulations, position edits and amount changes never call CMC. The initial eight reviewed wrappers covered five underlying assets; the upgraded catalog covers ten wrappers across six assets. Additional returned wrappers can be inspected as unreviewed and remain unresolved.
 
 ## Credits and resilience
 
-Quote TTL: 300 seconds minimum; metadata TTL: 86,400 seconds by default. Configurable environment values are bounded. Identical in-flight requests are deduplicated. A warm process permits at most 16 upstream operations per hour. Errors activate a 60-second cooldown; cached successful data retains its original retrieval time and displays a refresh warning.
+Quote TTL: 300 seconds minimum and 900 seconds maximum; metadata TTL: 86,400 seconds by default. Configurable environment values are bounded. Identical in-flight requests are deduplicated. A warm process permits at most 16 upstream operations per hour. Errors activate a 60-second cooldown. Successful cached data retains its original timestamps; a failed refresh returns HTTP 503 instead of stale or demo data. Both the frontend and analyst route require real catalog provenance with response/retrieval times no older than fifteen minutes. The interface refreshes every five minutes and offers an explicit retry after failure.
 
 Timeout is 8 seconds per attempt; at most three attempts with exponential backoff and jitter for network/transient server failures or per-minute limits. HTTP 400/401/403, malformed responses, credential errors, daily/monthly-credit exhaustion and plan restrictions are not retried. Raw upstream messages are not returned to users.
 

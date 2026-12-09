@@ -10,4 +10,4 @@
 
 The primary **Load example portfolio** button preserves the ETF-overlap demonstration. It uses a partial SPY snapshot dated 2026-12-07: NVIDIA 5.07%, undisclosed residual 64.21%, two named unmapped constituents. Adding $2,000 NVDAon changes NVIDIA 42.028% → 51.69%; replacing $2,000 NVDAx preserves it while Ondo goes 40% → 60%.
 
-AI failure leaves the deterministic analysis available and displays an explicit unavailable state. CMC failure uses a clearly labelled identity fixture without current prices. Neither state is presented as a successful live provider response.
+AI failure leaves the deterministic analysis available when real CMC data is present and displays an explicit unavailable state. CMC failure blocks analysis and returns HTTP 503. No demo catalog is substituted. See REAL_DATA_VERIFICATION.md for fifteen checks using actual providers and production browsers without request interception.

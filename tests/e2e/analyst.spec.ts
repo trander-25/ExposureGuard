@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { demoCatalog } from '../../src/data/demo/catalog';
+import { catalogFixture } from '../fixtures/catalog';
 import { buildEvidenceBundle } from '../../src/lib/ai/bundle';
 import { validReport } from '../fixtures/ai-report';
 test.beforeEach(async ({ page }) => {
-  await page.route('**/api/quotes', (route) => route.fulfill({ json: demoCatalog }));
+  await page.route('**/api/quotes', (route) => route.fulfill({ json: catalogFixture() }));
 });
 test('golden example, grounded AI report and scoped evidence work end to end', async ({ page }) => {
   await page.route('**/api/analyst', async (route) => {
@@ -12,7 +12,7 @@ test('golden example, grounded AI report and scoped evidence work end to end', a
     const { context: _context, ...bundle } = buildEvidenceBundle(
       request.positions,
       request.trade,
-      demoCatalog,
+      catalogFixture(),
     );
     void _context;
     await route.fulfill({
@@ -56,7 +56,7 @@ test('AI failures preserve the deterministic scenario and do not claim generated
     const { context: _context, ...bundle } = buildEvidenceBundle(
       request.positions,
       request.trade,
-      demoCatalog,
+      catalogFixture(),
     );
     void _context;
     await route.fulfill({

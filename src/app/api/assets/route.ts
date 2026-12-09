@@ -19,7 +19,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json(
       {
         state: 'unavailable',
-        error: 'CMC asset lookup is unavailable. Use the labelled demo catalog.',
+        error: 'CMC asset lookup is unavailable. Retry later; no demo catalog is substituted.',
       },
       { status: 503 },
     );

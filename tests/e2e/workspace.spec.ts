@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
-import { demoCatalog } from '../../src/data/demo/catalog';
+import { catalogFixture } from '../fixtures/catalog';
 test.beforeEach(async ({ page }) => {
-  await page.route('**/api/quotes', (route) => route.fulfill({ json: demoCatalog }));
+  await page.route('**/api/quotes', (route) => route.fulfill({ json: catalogFixture() }));
 });
 
 test('exported impact report includes the calculation and source state', async ({ page }) => {
@@ -14,7 +14,7 @@ test('exported impact report includes the calculation and source state', async (
   const file = await downloaded;
   const exported = JSON.parse(await readFile((await file.path())!, 'utf8'));
   expect(exported.after.totalValueUsd).toBe(12000);
-  expect(exported.sources.dataState).toBe('demo');
+  expect(exported.sources.dataState).toBe('live');
   expect(exported.sources.etfAsOf).toBe('2026-12-07');
   expect(exported.assumptions.length).toBeGreaterThan(0);
   expect(
@@ -83,12 +83,12 @@ test('unavailable API and malformed saved data recover without hiding limitation
   );
   await page.addInitScript(() => localStorage.setItem('exposure-guard:portfolio:v1', '{bad-json'));
   await page.goto('/');
-  await expect(page.locator('.data-strip')).toContainText('Demo fixture');
+  await expect(page.locator('.data-strip')).toContainText('CMC unavailable');
   await expect(page.getByRole('status').filter({ hasText: 'HTTP_401' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Analyze transaction' })).toBeDisabled();
-  await page.getByRole('button', { name: 'Load example portfolio' }).first().click();
-  await page.getByRole('button', { name: 'Analyze transaction' }).click();
-  await expect(page.locator('#impact')).toContainText('51.69%');
+  await expect(page.getByRole('button', { name: 'Load example portfolio' }).first()).toBeDisabled();
+  await expect(page.locator('#impact')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Retry market data' })).toBeVisible();
 });
 test('layout stays within the viewport and there are no client runtime errors', async ({
   page,

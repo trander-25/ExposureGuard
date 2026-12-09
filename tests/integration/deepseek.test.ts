@@ -3,7 +3,7 @@ import { deepseekCompletion, DeepSeekError } from '@/lib/ai/client';
 import { generateAnalysis } from '@/lib/ai/analyst';
 import { AnalystStore } from '@/lib/ai/store';
 import { buildEvidenceBundle } from '@/lib/ai/bundle';
-import { demoCatalog, aiExamplePositions } from '@/data/demo/catalog';
+import { demoCatalog, aiExamplePositions } from '../fixtures/catalog';
 import { validReport } from '../fixtures/ai-report';
 const bundle = () =>
   buildEvidenceBundle(

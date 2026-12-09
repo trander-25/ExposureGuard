@@ -15,7 +15,8 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import { demoCatalog, examplePositions, aiExamplePositions } from '@/data/demo/catalog';
+import { examplePositions, aiExamplePositions } from '@/data/examples';
+import { requireRealCatalog, unavailableCatalog } from '@/lib/cmc/catalog';
 import type { Catalog, PortfolioPosition } from '@/lib/exposure/types';
 import { analyzePortfolio } from '@/lib/exposure/engine';
 import { simulateTrade, type Trade } from '@/lib/exposure/simulation';
@@ -33,7 +34,8 @@ import { valuePositions } from '@/lib/exposure/valuation';
 
 export function Workspace() {
   const { positions, setPositions, ready, notice } = usePortfolio();
-  const [catalog, setCatalog] = useState<Catalog>(demoCatalog);
+  const [catalog, setCatalog] = useState<Catalog>(unavailableCatalog);
+  const [refreshKey, setRefreshKey] = useState(0);
   const [loading, setLoading] = useState(true);
   const [clockNow, setClockNow] = useState(0);
   const [dataError, setDataError] = useState<string | null>(null);
@@ -49,6 +51,15 @@ export function Workspace() {
   const [addAmount, setAddAmount] = useState('1000');
   const [inputMode, setInputMode] = useState<'usd' | 'quantity'>('usd');
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
+  const marketReady = useMemo(() => {
+    if (loading || !clockNow) return false;
+    try {
+      requireRealCatalog(catalog, clockNow);
+      return true;
+    } catch {
+      return false;
+    }
+  }, [catalog, clockNow, loading]);
   const valuation = useMemo(
     () => valuePositions(positions, catalog, clockNow),
     [positions, catalog, clockNow],
@@ -61,7 +72,7 @@ export function Workspace() {
   const token = catalog.tokens.find((t) => t.cryptoId === selectedToken);
   const selectedAsset = catalog.assets.find((a) => a.rwaId === token?.rwaId);
   const analysis = useMemo(() => {
-    if (!trade) return null;
+    if (!trade || !marketReady) return null;
     try {
       return {
         result: simulateTrade(valuedPositions, trade, catalog.tokens, catalog.assets, compositions),
@@ -73,7 +84,7 @@ export function Workspace() {
         error: e instanceof Error ? e.message : 'Scenario could not be calculated.',
       };
     }
-  }, [valuedPositions, catalog, trade]);
+  }, [valuedPositions, catalog, trade, marketReady]);
   useEffect(() => {
     const tick = setInterval(() => setClockNow(Date.now()), 60000);
     queueMicrotask(() => setClockNow(Date.now()));
@@ -81,29 +92,59 @@ export function Workspace() {
   }, []);
   useEffect(() => {
     const controller = new AbortController();
-    fetch('/api/quotes', { signal: controller.signal })
-      .then(async (r) => {
-        const body = await r.json();
-        if (!r.ok) throw new Error(body.error || 'Market data is unavailable.');
-        if (!body.assets?.length || !body.tokens?.length)
-          throw new Error('CMC returned an empty catalog.');
-        setCatalog(body);
-        setDataError(body.message);
+    let pending = false;
+    async function refresh() {
+      if (pending) return;
+      pending = true;
+      setLoading(true);
+      await fetch('/api/quotes', {
+        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(35000)]),
+        cache: 'no-store',
       })
-      .catch((e) => {
-        if (e.name !== 'AbortError') setDataError(e.message);
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoading(false);
-      });
-    return () => controller.abort();
-  }, []);
+        .then(async (r) => {
+          const body = await r.json();
+          if (!r.ok) throw new Error(body.error || 'Market data is unavailable.');
+          const verified = requireRealCatalog(body);
+          setCatalog(verified);
+          setDataError(verified.message);
+        })
+        .catch((e) => {
+          if (e.name !== 'AbortError') {
+            setCatalog(unavailableCatalog);
+            setDataError(e.message);
+          }
+        })
+        .finally(() => {
+          pending = false;
+          if (!controller.signal.aborted) {
+            setClockNow(Date.now());
+            setLoading(false);
+          }
+        });
+    }
+    void refresh();
+    const timer = setInterval(() => void refresh(), 5 * 60000);
+    return () => {
+      controller.abort();
+      clearInterval(timer);
+    };
+  }, [refreshKey]);
   function resetAnalysis() {
     setTrade(null);
     setTradeError(null);
   }
   function loadExample(kind: 'etf' | 'ai' = 'etf') {
-    setPositions((kind === 'ai' ? aiExamplePositions : examplePositions).map((p) => ({ ...p })));
+    const example = kind === 'ai' ? aiExamplePositions : examplePositions;
+    if (
+      !marketReady ||
+      example.some(
+        (p) => !catalog.tokens.some((t) => t.cryptoId === p.cryptoId && t.rwaId === p.rwaId),
+      )
+    ) {
+      setPortfolioError('The example requires verified CMC token identities. Retry market data.');
+      return;
+    }
+    setPositions(example.map((p) => ({ ...p })));
     setMode('add');
     setSelectedToken(38093);
     setSourceId(kind === 'ai' ? 'ai-nvidia' : 'example-nvidia');
@@ -116,6 +157,7 @@ export function Workspace() {
   function addPosition(e: React.FormEvent) {
     e.preventDefault();
     try {
+      if (!marketReady) throw new Error('Verified CMC data is required. Retry market data.');
       if (positions.length >= 100) throw new Error('The portfolio supports up to 100 positions.');
       const selected = catalog.tokens.find((t) => t.cryptoId === addToken);
       if (!selected) throw new Error('Select a token.');
@@ -169,6 +211,7 @@ export function Workspace() {
   function analyze(e: React.FormEvent) {
     e.preventDefault();
     try {
+      if (!marketReady) throw new Error('Verified CMC data is required. Retry market data.');
       const proposal: Trade = {
         mode,
         cryptoId: selectedToken,
@@ -240,7 +283,11 @@ export function Workspace() {
               concentration.
             </p>
             <div className="hero-actions">
-              <button className="button primary" onClick={() => loadExample()} disabled={!ready}>
+              <button
+                className="button primary"
+                onClick={() => loadExample()}
+                disabled={!ready || !marketReady}
+              >
                 Load example portfolio <ArrowRight size={17} />
               </button>
               <button
@@ -253,7 +300,11 @@ export function Workspace() {
                 Build my portfolio <ChevronRight size={16} />
               </button>
             </div>
-            <button className="ai-example-link" onClick={() => loadExample('ai')} disabled={!ready}>
+            <button
+              className="ai-example-link"
+              onClick={() => loadExample('ai')}
+              disabled={!ready || !marketReady}
+            >
               Load AI example: NVIDIA + Tesla + gold <ArrowRight size={13} />
             </button>
             <div className="hero-footnote">
@@ -303,33 +354,32 @@ export function Workspace() {
         </section>
         <div className="data-strip">
           <span>
-            <span
-              className={`status-dot ${loading ? 'loading' : catalog.state === 'demo' ? 'demo' : ''}`}
-            />
+            <span className={`status-dot ${loading ? 'loading' : !marketReady ? 'demo' : ''}`} />
             {loading
               ? 'Connecting to CoinMarketCap…'
-              : catalog.state === 'demo'
-                ? 'Demo fixture · current quotes unavailable'
+              : !marketReady
+                ? 'CMC unavailable · analysis paused'
                 : `${catalog.state === 'live' ? 'Live retrieval' : 'Cached response'} · CoinMarketCap RWA`}
           </span>
           <span>
             {catalog.retrievedAt
               ? `${dateTime(catalog.retrievedAt)} · ${age} min ago`
-              : 'Identities verified against CMC · manual USD values'}
+              : 'Waiting for verified CMC data · no demo fallback'}
           </span>
           <a href="#evidence">
             Inspect sources <ArrowUpRight size={13} />
           </a>
         </div>
-        {dataError && (
+        {!loading && (!marketReady || dataError) && (
           <div className="notice" role="status">
             <Database size={18} />
             <p>
-              {dataError}{' '}
-              {catalog.state === 'demo'
-                ? 'The clearly labelled local fixture keeps calculations available.'
-                : ''}
+              {dataError || 'The CMC response has expired.'} Verified CMC data is required for
+              exposure analysis. Your entered positions are retained; no demo data is substituted.
             </p>
+            <button className="button secondary" onClick={() => setRefreshKey((key) => key + 1)}>
+              Retry market data
+            </button>
           </div>
         )}
         {stale && catalog.state !== 'demo' && (
@@ -366,7 +416,8 @@ export function Workspace() {
               <span>
                 {positions.length} {positions.length === 1 ? 'position' : 'positions'}
                 <strong className="small-stat">
-                  {percent(report.dataCoveragePercent)} <small>resolved</small>
+                  {marketReady ? percent(report.dataCoveragePercent) : '—'}{' '}
+                  <small>{marketReady ? 'resolved' : 'awaiting CMC'}</small>
                 </strong>
               </span>
             </div>
@@ -403,7 +454,7 @@ export function Workspace() {
                   <button
                     className="button secondary"
                     onClick={() => loadExample()}
-                    disabled={!ready}
+                    disabled={!ready || !marketReady}
                   >
                     Load example portfolio <ArrowRight size={16} />
                   </button>
@@ -413,6 +464,7 @@ export function Workspace() {
             <div className="portfolio-actions">
               <button
                 className="button quiet"
+                disabled={!marketReady}
                 aria-expanded={adding}
                 onClick={() => {
                   setAdding(!adding);
@@ -631,7 +683,7 @@ export function Workspace() {
               <button
                 className="button primary analyze-button"
                 type="submit"
-                disabled={!positions.length || !token}
+                disabled={!marketReady || !positions.length || !token}
               >
                 {loading ? <Loader2 size={17} className="spin" /> : <Layers3 size={17} />} Analyze
                 transaction <ArrowRight size={17} />
@@ -647,17 +699,19 @@ export function Workspace() {
         )}
         <div className="portfolio-dimensions">
           <span>
-            <strong>{report.tokenAllocation.length}</strong> token wrappers
+            <strong>{marketReady ? report.tokenAllocation.length : '—'}</strong> token wrappers
           </span>
           <span>
-            <strong>{report.uniqueUnderlyingCount}</strong> reference assets
+            <strong>{marketReady ? report.uniqueUnderlyingCount : '—'}</strong> reference assets
           </span>
           <span>
-            <strong>{report.uniqueIssuerCount}</strong> known issuers
+            <strong>{marketReady ? report.uniqueIssuerCount : '—'}</strong> known issuers
           </span>
           <span>
             Known underlying HHI{' '}
-            <strong>{report.concentration.knownUnderlyingHhi.toFixed(4)}</strong>
+            <strong>
+              {marketReady ? report.concentration.knownUnderlyingHhi.toFixed(4) : '—'}
+            </strong>
           </span>
           <span className="field-help">
             HHI uses squared fractional weights. Unresolved exposure is excluded without
@@ -684,9 +738,9 @@ export function Workspace() {
             trade={trade}
           />
         )}
-        <IdentityMap positions={valuedPositions} catalog={catalog} />
-        <Explorer report={report} />
-        {report.warnings.length > 0 && (
+        {marketReady && <IdentityMap positions={valuedPositions} catalog={catalog} />}
+        {marketReady && <Explorer report={report} />}
+        {marketReady && report.warnings.length > 0 && (
           <details className="warnings">
             <summary>Data coverage & calculation limitations ({report.warnings.length})</summary>
             <ul>

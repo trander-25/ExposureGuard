@@ -1,4 +1,5 @@
-import type { Catalog, PortfolioPosition } from '@/lib/exposure/types';
+import type { Catalog } from '@/lib/exposure/types';
+export { examplePositions, aiExamplePositions } from '@/data/examples';
 const evidenceTimestamp = '2026-12-09T09:18:19.017Z';
 const ondo = '688ca4ccabae9b5b9fb3167a';
 const backed = '6878977dcbbf471de3366e85';
@@ -56,13 +57,15 @@ export const demoCatalog: Catalog = {
   endpoint: '/v5/real-world-assets/quotes/latest',
   message: 'Local demo fixture. Identifiers verified against CMC; current prices unavailable.',
 };
-export const examplePositions: PortfolioPosition[] = [
-  { positionId: 'example-nvidia', cryptoId: 36992, rwaId: 2, valueUsd: 4000 },
-  { positionId: 'example-spy', cryptoId: 38067, rwaId: 86, valueUsd: 4000 },
-  { positionId: 'example-gold', cryptoId: 4705, rwaId: 1, valueUsd: 2000 },
-];
-export const aiExamplePositions: PortfolioPosition[] = [
-  { positionId: 'ai-nvidia', cryptoId: 36992, rwaId: 2, valueUsd: 3000 },
-  { positionId: 'ai-tesla', cryptoId: 37004, rwaId: 14, valueUsd: 2000 },
-  { positionId: 'ai-gold', cryptoId: 4705, rwaId: 1, valueUsd: 5000 },
-];
+// Synthetic transport metadata for isolated tests only; never imported by application routes/UI.
+const fixtureTimestamp = new Date().toISOString();
+export function catalogFixture(): Catalog {
+  const timestamp = fixtureTimestamp;
+  return {
+    ...structuredClone(demoCatalog),
+    state: 'live',
+    retrievedAt: timestamp,
+    responseTimestamp: timestamp,
+    message: null,
+  };
+}

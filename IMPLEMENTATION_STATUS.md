@@ -3,6 +3,8 @@
 ## Current phase
 Local AI upgrade and production verification complete. External publication remains outstanding.
 
+Latest audit: **15 real-system checks passed** with actual CMC/DeepSeek requests and production browsers; no response mocking or request interception. Automatic demo fallback was removed from both frontend and analyst API. See docs/REAL_DATA_VERIFICATION.md and evidence/real-system-verification.json. Historical automated counts below describe the prior AI upgrade, not this live audit.
+
 ## Completed
 - Upgrade baseline: existing 64 tests passed before changes; prior production build was verified.
 - DeepSeek key saved server-side in ignored .env; Flash-only, thinking disabled, JSON mode verified through a real HTTP 200 request.
@@ -36,14 +38,14 @@ Local AI upgrade and production verification complete. External publication rema
 - Next.js App Router, strict TypeScript, explicit USD notionals or individually quoted quantities.
 - DeepSeek Flash only, thinking disabled, structured JSON; displayed numbers resolve backend metric IDs. AI failures leave deterministic analysis usable.
 - Local implementation and Vercel preparation; no publishing without authorization.
-- Explicit live / cached / demo / unavailable states; unresolved exposure conserved.
+- Runtime policy: real CMC live/cached/unavailable only; no demo substitution or expired-cache recovery. Fixture catalog is confined to tests/fixtures. Retrieval and response age must be within fifteen minutes; UI refreshes every five minutes.
 - Existing COINMARKETCAP_API_KEY accepted as a server-only migration alias for CMC_API_KEY.
 
 ## API integration
 Real map and quotes verified. Status error_code is a string in observed responses. Null prices and derivative wrappers observed. No 401/403 or plan restriction observed with supplied key. Account tier has not been independently queried; both used RWA endpoints are documented Basic-compatible.
 
 ## Test results
-119 Vitest tests passed; final full browser run passed all 24 deterministic UI/accessibility/export checks, followed by 2 explicit live-backend checks. Typecheck, lint, formatting and production build passed. Evidence identity/schema/hash verification passed. CMC and DeepSeek succeeded against the production local server. Actual AI captures cover five widths without overflow or uncaught browser errors. CI is configured but has not run on GitHub.
+Prior AI upgrade: 119 Vitest tests, 24 deterministic UI/accessibility/export checks and 2 live-backend checks passed. Latest strict real-data audit: all 15 actual-provider production checks passed, including two genuine Flash reports and two isolated missing-credential server configurations. No mocked provider suite was invoked as evidence for this audit. Typecheck, lint, formatting, evidence verification and production build pass. CI has not run on GitHub.
 
 ## Known issues / external blockers
 DoraHacks page is inaccessible to the web reader; official CMC rules available. Browser plugin bootstrap failed because its runtime imported a prohibited node:process module; standalone Playwright with installed Chrome completed browser verification instead. No product blocker.

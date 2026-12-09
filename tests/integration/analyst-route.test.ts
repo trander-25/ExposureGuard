@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
-import { demoCatalog, aiExamplePositions } from '@/data/demo/catalog';
+import { catalogFixture, aiExamplePositions } from '../fixtures/catalog';
 import { validReport } from '../fixtures/ai-report';
-vi.mock('@/lib/cmc/service', () => ({ getQuotes: vi.fn(async () => demoCatalog) }));
+vi.mock('@/lib/cmc/service', () => ({ getQuotes: vi.fn(async () => catalogFixture()) }));
 vi.mock('@/lib/ai/analyst', () => ({
   generateAnalysis: vi.fn(async () => ({
     state: 'generated',

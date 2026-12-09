@@ -2,6 +2,8 @@
 
 Run date: 2026-12-09. This file reports actual checks and distinguishes local readiness from external submission.
 
+Latest policy and audit: automatic demo fallback has been removed. **15 real-system checks passed** against actual CMC/DeepSeek and production browsers, including independently verified identities and genuine missing-credential failure servers. See [real-data verification](REAL_DATA_VERIFICATION.md) and evidence/real-system-verification.json. The older automated counts below are historical; mocked suites were not invoked as proof of the new real-provider audit.
+
 ## Financial/API tests
 
 All **64 Vitest tests passed**: 40 financial/domain and 24 API/cache/transport checks. Coverage includes reference exposure, multiple issuers, duplicate underlyings, partial/unmapped/unknown ETF data, invalid values, stable identities, add-capital/replacement invariants, observed CMC parsing, null/missing fields, HTTP/status errors, bounded retries, a real AbortSignal timeout, caching and in-flight deduplication. Typecheck, ESLint and production build passed. Formatting is checked separately. npm audit reported zero vulnerabilities. GitHub CI is configured but has not run remotely.

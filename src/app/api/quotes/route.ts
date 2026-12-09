@@ -18,7 +18,7 @@ export async function GET(request: NextRequest) {
       { status: 400 },
     );
   try {
-    // All requests share one fixed five-asset upstream batch, preventing parameter cache busting.
+    // All requests share one fixed six-asset upstream batch, preventing parameter cache busting.
     const catalog = await getQuotes();
     const selected = ids ? new Set(ids.split(',').map(Number)) : null;
     return NextResponse.json(
@@ -34,9 +34,9 @@ export async function GET(request: NextRequest) {
     return NextResponse.json(
       {
         state: 'unavailable',
-        error: `CMC data unavailable (${code}). You can use the labelled demo fixture.`,
+        error: `CMC data unavailable (${code}). Retry market data. Analysis requires a verified CMC response; no demo data is substituted.`,
       },
-      { status: 503 },
+      { status: 503, headers: { 'Cache-Control': 'no-store' } },
     );
   }
 }

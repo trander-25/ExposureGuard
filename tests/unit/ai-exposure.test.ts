@@ -1,6 +1,6 @@
 import { validReport } from '../fixtures/ai-report';
 import { describe, expect, it } from 'vitest';
-import { demoCatalog, aiExamplePositions } from '@/data/demo/catalog';
+import { demoCatalog, aiExamplePositions } from '../fixtures/catalog';
 import { buildEvidenceBundle } from '@/lib/ai/bundle';
 import { valuePositions } from '@/lib/exposure/valuation';
 import { analyzePortfolio } from '@/lib/exposure/engine';

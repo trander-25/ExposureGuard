@@ -2,6 +2,8 @@
 
 The existing Next.js backend performs valuation, identity resolution and all financial calculations before contacting DeepSeek. Client-supplied exposure reports, prices, model names and arbitrary URLs are never accepted as authoritative input.
 
+The analyst route now requires real, nonempty CMC catalog provenance with response/retrieval times within fifteen minutes before accessing the model or cached reports. Failed CMC access returns 503; no identity fixture is substituted and no AI request is started. The frontend follows the same real-only policy. See REAL_DATA_VERIFICATION.md for the fifteen actual-provider production checks.
+
 ## Configuration and genuine verification
 
 Server-only DEEPSEEK_API_KEY, DEEPSEEK_BASE_URL=https://api.deepseek.com and DEEPSEEK_MODEL=deepseek-flash. No alternate provider/model is permitted. POST /chat/completions uses thinking disabled, stream false, JSON Output and max_tokens 1800. Optional native tool planning uses max_tokens 550 and a 6.5-second timeout. Official references: [chat completions](https://api-docs.deepseek.com/api/create-chat-completion/), [JSON mode](https://api-docs.deepseek.com/guides/json_mode/), [non-thinking tools](https://api-docs.deepseek.com/guides/tool_calls/).

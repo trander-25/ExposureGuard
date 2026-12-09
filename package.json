@@ -17,7 +17,8 @@
     "capture:demo": "node scripts/capture-demo.mjs",
     "format:check": "prettier --check src scripts tests *.ts *.mjs package.json",
     "deepseek:smoke": "tsx scripts/deepseek-smoke-test.ts",
-    "ai:smoke": "tsx scripts/ai-http-smoke.ts"
+    "ai:smoke": "tsx scripts/ai-http-smoke.ts",
+    "verify:live": "tsx scripts/verify-real-system.ts"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.2",

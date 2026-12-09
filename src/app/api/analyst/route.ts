@@ -5,7 +5,8 @@ import { buildEvidenceBundle } from '@/lib/ai/bundle';
 import { generateAnalysis } from '@/lib/ai/analyst';
 import { AnalystStore } from '@/lib/ai/store';
 import { getQuotes } from '@/lib/cmc/service';
-import { demoCatalog } from '@/data/demo/catalog';
+import { requireRealCatalog } from '@/lib/cmc/catalog';
+import { CmcError } from '@/lib/cmc/client';
 export const runtime = 'nodejs';
 export const maxDuration = 60;
 const store = new AnalystStore();
@@ -73,7 +74,12 @@ export async function POST(request: NextRequest) {
     .update(request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'local')
     .digest('hex');
   try {
-    const catalog = await getQuotes().catch(() => demoCatalog);
+    let catalog;
+    try {
+      catalog = requireRealCatalog(await getQuotes());
+    } catch {
+      throw new CmcError('REAL_DATA_REQUIRED', 503);
+    }
     const bundle = buildEvidenceBundle(input.positions, input.trade, catalog);
     const generated = await store.run(
       session,
@@ -105,6 +111,15 @@ export async function POST(request: NextRequest) {
     });
     return response;
   } catch (error) {
+    if (error instanceof CmcError)
+      return NextResponse.json(
+        {
+          state: 'unavailable',
+          error:
+            'Verified CMC data is unavailable. AI analysis was not started. Retry market data; no demo or fixture is substituted.',
+        },
+        { status: 503, headers: { 'Cache-Control': 'no-store' } },
+      );
     if (error instanceof Error && error.message === 'AI_RATE_LIMIT')
       return NextResponse.json(
         {

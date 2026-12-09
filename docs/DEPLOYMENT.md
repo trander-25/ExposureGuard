@@ -19,7 +19,7 @@ DEEPSEEK_BASE_URL=https://api.deepseek.com
 DEEPSEEK_MODEL=deepseek-flash
 ```
 
-Never prefix credentials with NEXT_PUBLIC. Optional CMC_QUOTES_TTL_SECONDS is bounded to at least 300; metadata defaults to 86400. APP_ORIGINS can list additional explicitly approved application origins. Relative /api requests require no localhost URL in production.
+Never prefix credentials with NEXT_PUBLIC. Optional CMC_QUOTES_TTL_SECONDS is bounded to 300–900; metadata defaults to 86400. APP_ORIGINS can list additional explicitly approved application origins. Relative /api requests require no localhost URL in production.
 
 Production:
 
@@ -45,6 +45,8 @@ The existing Next.js app already supplies a backend. Deploy this **one applicati
 render.yaml defines the same Node web application, build command npm ci && npm run build, start npm start and health path /api/health. Node 24 is specified. Set the two keys as private environment values. Choose a hosting plan in your own account; no plan, service or credits have been purchased by this implementation. Next binds 0.0.0.0 and honors Render's PORT environment.
 
 After a cold start, wait for the real server response. Health reports configuration presence, not upstream connectivity. Validate an actual CMC/DeepSeek workflow before calling the deployment complete.
+
+Market data is real-only: missing/invalid CMC access returns 503 and blocks analysis. No demo catalog or expired-cache fallback is substituted. Run npm run verify:live against the local production app for the complete actual-provider verification, including isolated failure servers; see REAL_DATA_VERIFICATION.md.
 
 ## Traffic and provider budgets
 

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { writeFile } from 'node:fs/promises';
-import { aiExamplePositions } from '../src/data/demo/catalog';
+import { aiExamplePositions } from '../src/data/examples';
 const base = process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:3000';
 const investigate = process.argv.includes('--investigate');
 const response = await fetch(`${base}/api/analyst`, {

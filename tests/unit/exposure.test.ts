@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { analyzePortfolio } from '@/lib/exposure/engine';
 import { simulateTrade } from '@/lib/exposure/simulation';
-import { demoCatalog, examplePositions } from '@/data/demo/catalog';
+import { demoCatalog, examplePositions } from '../fixtures/catalog';
 import { compositions, spySnapshot } from '@/lib/etf/registry';
 import type { ETFComposition, PortfolioPosition, RwaToken } from '@/lib/exposure/types';
 const { tokens, assets } = demoCatalog;

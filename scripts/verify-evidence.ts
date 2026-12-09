@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { mapSchema, quotesSchema } from '../src/lib/cmc/schemas';
 import { normalizeQuotes } from '../src/lib/cmc/normalizers';
-import { demoCatalog } from '../src/data/demo/catalog';
+import { demoCatalog } from '../tests/fixtures/catalog';
 const hashes: Record<string, string> = {};
 const updateIntegrity = process.argv.includes('--update-integrity');
 for (const name of ['cmc-map', 'cmc-quotes', 'cmc-tesla']) {

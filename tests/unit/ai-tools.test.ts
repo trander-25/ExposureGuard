@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { executeAnalystTool, toolCallsSchema, type ToolCall } from '@/lib/ai/tools';
 import { buildEvidenceBundle } from '@/lib/ai/bundle';
-import { demoCatalog, aiExamplePositions } from '@/data/demo/catalog';
+import { demoCatalog, aiExamplePositions } from '../fixtures/catalog';
 const bundle = () =>
   buildEvidenceBundle(
     aiExamplePositions,

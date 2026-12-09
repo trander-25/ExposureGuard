@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { demoCatalog } from '../../src/data/demo/catalog';
+import { catalogFixture } from '../fixtures/catalog';
 test('workspace and impact have no serious accessibility violations', async ({ page }) => {
-  await page.route('**/api/quotes', (route) => route.fulfill({ json: demoCatalog }));
+  await page.route('**/api/quotes', (route) => route.fulfill({ json: catalogFixture() }));
   await page.goto('/');
   const initial = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
@@ -17,7 +17,7 @@ test('workspace and impact have no serious accessibility violations', async ({ p
   expect(analyzed.violations).toEqual([]);
 });
 test('keyboard focus and mobile controls remain usable', async ({ page }) => {
-  await page.route('**/api/quotes', (route) => route.fulfill({ json: demoCatalog }));
+  await page.route('**/api/quotes', (route) => route.fulfill({ json: catalogFixture() }));
   await page.goto('/');
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Skip to workspace' })).toBeFocused();
