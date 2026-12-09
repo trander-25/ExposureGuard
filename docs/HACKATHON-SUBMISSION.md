@@ -1,6 +1,6 @@
 # Hackathon submission checklist
 
-Track: **Real World Assets**. Product: **Exposure Guard — RWA Portfolio Risk Intelligence**.
+Track: **Real World Assets**. Product: **Exposure Guard — RWA Portfolio Exposure**.
 
 Official organizer page: [Build with CMC API Hackathon, Round 2](https://coinmarketcap.com/api/resources/api-hackathon-2026-11/). Submission portal: [DoraHacks](https://dorahacks.io/hackathon/coinmarketcap-api-202611).
 
@@ -10,9 +10,9 @@ The organizer lists submission close as **9 December 2026, 23:59 UTC**, which is
 
 | Deliverable | Local preparation | External/manual action |
 |---|---|---|
-| Working product | Implemented portfolio, explorer, methodology and data routes | Deploy and verify the public application, or confirm the portal accepts the supplied runnable project |
-| Public source | Local Git repository, environment example and secret scanner | Authorize/create a public repository and record its actual URL |
-| Demo | Actual screenshots and a prepared video script | Record/narrate, upload and verify the actual video URL |
+| Working product | [Verified live Vercel frontend](https://exposure-guard-tranders-projects.vercel.app), [Render backend](https://exposure-guard-api.onrender.com/api/health) | Include the live app URL in the entry |
+| Public source | [Published public GitHub repository](https://github.com/trander-25/ExposureGuard), complete English README, environment example and secret scanner | Include the repository URL |
+| Demo | Actual screenshots, a 62.44-second silent recording and English narration script | Narrate/review if desired, upload and verify the actual video URL |
 | Endpoint list | Exact map and quotes paths in README and Data & API | Include those two product endpoints in the submission |
 | Actual API evidence | In-product limited excerpt and local selected-field evidence | Include limited relevant evidence; review licensing of archived research dumps before public redistribution |
 | Feedback | API_FEEDBACK.md records observed benefits and limitations | Paste/link the actual feedback |
@@ -21,7 +21,7 @@ The organizer lists submission close as **9 December 2026, 23:59 UTC**, which is
 | X post URL | Not published | Paste the actual post URL into DoraHacks |
 | Submission | Draft below | Review the portal, submit and verify acceptance |
 
-No repository, hosting service, social post, video upload or hackathon entry has been published by the agent. There are no invented public URLs. External account actions require owner authorization.
+The owner authorized and completed GitHub publication and the Vercel/Render deployments through the agent. The actual app and repository URLs above were verified. No social post, uploaded video or hackathon entry has been published; those remain separate owner actions.
 
 ## Judging priorities
 
@@ -60,4 +60,4 @@ The bracketed text is a drafting instruction, not a published URL. Replace it be
 - Concentration is not an overall risk, safety or suitability assessment.
 - Cache and rate limits are per process. Basic endpoint availability is documented; the owner must retain valid account access.
 - No wireframe image was attached, so direct image comparison is unverified.
-- Public deployment, video, repository and submission URLs remain manual until verified.
+- App, backend and public repository URLs are verified. Uploaded video, X post and DoraHacks entry URLs remain owner actions until verified.

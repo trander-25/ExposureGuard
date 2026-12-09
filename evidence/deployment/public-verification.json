@@ -1,0 +1,83 @@
+{
+  "passed": true,
+  "verifiedAt": "2026-12-09T15:43:42.999Z",
+  "frontend": "https://exposure-guard-tranders-projects.vercel.app",
+  "backend": "https://exposure-guard-api.onrender.com",
+  "scope": "Actual public deployment, real CMC and DeepSeek, no fulfilled provider routes or fabricated responses",
+  "checks": [
+    {
+      "name": "Backend and proxied frontend report configured real-only APIs",
+      "detail": [
+        {
+          "base": "https://exposure-guard-api.onrender.com",
+          "status": "ok",
+          "service": "Exposure Guard",
+          "cmcConfigured": true,
+          "deepseekConfigured": true,
+          "aiModel": "deepseek-flash",
+          "dataPolicy": "real-only",
+          "demoFallbackEnabled": false,
+          "apiConnectivity": "not checked by this endpoint"
+        },
+        {
+          "base": "https://exposure-guard-tranders-projects.vercel.app",
+          "status": "ok",
+          "service": "Exposure Guard",
+          "cmcConfigured": true,
+          "deepseekConfigured": true,
+          "aiModel": "deepseek-flash",
+          "dataPolicy": "real-only",
+          "demoFallbackEnabled": false,
+          "apiConnectivity": "not checked by this endpoint"
+        }
+      ]
+    },
+    {
+      "name": "Actual frontend quotes match the Render snapshot and required token identities",
+      "detail": {
+        "assets": 231,
+        "tokens": 754,
+        "sourceTimestamp": "2026-12-09T15:40:57.838Z",
+        "upstreamStatus": 200
+      }
+    },
+    {
+      "name": "Exact-origin preflight works on both services; unapproved origins are rejected",
+      "detail": true
+    },
+    {
+      "name": "All public page routes support direct navigation",
+      "detail": [
+        "/",
+        "/explore",
+        "/methodology",
+        "/data",
+        "/guide"
+      ]
+    },
+    {
+      "name": "Actual DeepSeek response validates through the production proxy; session cookie is Secure, HttpOnly and SameSite=Strict",
+      "detail": {
+        "snapshotId": "f100852c94674787d2f8",
+        "sourceTimestamp": "2026-12-09T15:40:57.838Z",
+        "aiState": "generated",
+        "cookieFlags": {
+          "secure": true,
+          "httpOnly": true,
+          "sameSite": "Strict"
+        }
+      }
+    },
+    {
+      "name": "Public HTML, market/AI responses and loaded first-party scripts contain no configured credential",
+      "detail": {
+        "scriptCount": 19
+      }
+    },
+    {
+      "name": "Mobile page has no horizontal overflow or uncaught browser error",
+      "detail": true
+    }
+  ],
+  "errors": []
+}

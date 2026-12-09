@@ -20,7 +20,7 @@ MarketProvider shares the catalog across routes, refreshes every five minutes an
 
 ## AI interpretation
 
-Selecting Simulate investment posts the hypothetical scenario to `/api/analyst`. The server retrieves its verified CMC catalog, repeats calculations in reference mode, builds request-owned metric/evidence IDs and sends bounded context to DeepSeek Flash. Output must validate against the schema and citation ownership. Model prose cannot invent numerical claims. Invalid/unavailable output leaves deterministic insight usable.
+Selecting Simulate investment posts the hypothetical scenario to `/api/analyst`. The server retrieves its verified CMC catalog, repeats calculations in reference mode, builds request-owned metric/evidence IDs and sends bounded context to DeepSeek Flash. Output must validate against the schema, citation ownership and numerical rules. These checks do not independently prove every qualitative interpretation. Invalid/unavailable output leaves deterministic insight usable.
 
 The client aborts old requests and removes old insights after inputs change. Browser cancellation does not guarantee cancellation or refund of already accepted provider work. An existing optional API investigation protocol exposes at most four scoped read-only tools. No model receives shell, wallet, trading or cross-session access. Research settings do not clutter the product workspace.
 

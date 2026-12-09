@@ -1,0 +1,10 @@
+{
+  "id": "srv-dccncdec6qcc73eakhvg",
+  "name": "exposure-guard-api",
+  "url": "https://exposure-guard-api.onrender.com",
+  "dashboardUrl": "https://dashboard.render.com/web/srv-dccncdec6qcc73eakhvg",
+  "repo": "https://github.com/trander-25/ExposureGuard",
+  "branch": "main",
+  "plan": "free",
+  "region": "singapore"
+}

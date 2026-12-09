@@ -6,9 +6,9 @@ Exposure Guard is a portfolio exposure workspace powered by real CoinMarketCap R
 
 Built for **Build with CMC: API Hackathon (Plushie), Round 2 — Real World Assets track**. [Official event](https://coinmarketcap.com/api/resources/api-hackathon-2026-11/) · [Submission checklist](docs/HACKATHON-SUBMISSION.md).
 
-Deployment verification is in progress. Verified frontend/backend URLs and results will be recorded in [the release report](docs/RELEASE-REPORT.md).
+[Live application](https://exposure-guard-tranders-projects.vercel.app) · [Render API health](https://exposure-guard-api.onrender.com/api/health) · [Public source](https://github.com/trander-25/ExposureGuard) · [Verified release report](docs/RELEASE-REPORT.md)
 
-![Exposure Guard portfolio workspace using actual CMC data](docs/screenshots/release/portfolio-1440.png)
+![Public Exposure Guard workspace using actual CMC data](docs/screenshots/deployment/portfolio-1440.png)
 
 ## Why this exists
 
@@ -165,8 +165,7 @@ npm start -- --port 3001
 
 In another terminal:
 
-```bash
-# PowerShell environment setting:
+```powershell
 $env:PLAYWRIGHT_BASE_URL='http://localhost:3001'
 npm run test:e2e
 npm run verify:release
@@ -174,13 +173,15 @@ $env:SECURITY_SCAN_URL='http://localhost:3001'
 npm run security:scan
 ```
 
-The current suite includes 147 unit/integration tests, the A–E financial acceptance cases, snapshot validation, CORS and split-deployment configuration. Production browser checks cover initialization, ordinary/gold/zero scenarios, edits, quantities, empty/malformed storage, Explorer, export, selected axe accessibility checks, mobile/short-height chooser and all Methodology anchors.
+The current suite includes 147 unit/integration tests, the A–E financial acceptance cases, snapshot validation, CORS and split-deployment configuration. All 22 browser tests and a real DeepSeek report test passed on the public deployment. Checks cover initialization, ordinary/gold/zero scenarios, edits, quantities, empty/malformed storage, Explorer, export, selected axe accessibility checks, mobile/short-height chooser and all Methodology anchors.
 
 The real-provider release verifier uses actual CMC/DeepSeek responses, six viewport sizes, 80 genuine token identities with hypothetical quantities and genuinely unconfigured provider servers. Math fixtures are isolated reproducible tests; they are never runtime market data. [Executed results and review scope](docs/RELEASE-REPORT.md).
 
 ## Deployment and demo
 
 [Deployment instructions](docs/DEPLOYMENT.md) document the Render backend, Vercel frontend, environment placement, API rewrite, exact-origin CORS, PORT handling and post-deploy checks.
+
+Both services are connected to the public GitHub repository's main branch. [Public verification](evidence/deployment/public-verification.json) records matching frontend/backend CMC snapshots, allowed/denied CORS requests, actual AI output, secure session-cookie flags and client credential scanning. Reproduce with `npx tsx scripts/verify-deployment.ts` using private local keys for the credential-absence check.
 
 [Current screenshots](docs/screenshots/release/) · [English walkthrough](docs/DEMO_SCRIPT.md) · [UI review](docs/RELEASE-UI-REVIEW.md).
 
