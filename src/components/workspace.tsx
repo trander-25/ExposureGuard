@@ -21,7 +21,7 @@ import type { Catalog, PortfolioPosition } from '@/lib/exposure/types';
 import { analyzePortfolio } from '@/lib/exposure/engine';
 import { simulateTrade, type Trade } from '@/lib/exposure/simulation';
 import { readUsd } from '@/lib/exposure/validation';
-import { compositions, spySnapshot } from '@/lib/etf/registry';
+import { compositions } from '@/lib/etf/registry';
 import { dateTime, money, percent } from '@/lib/formatting';
 import { usePortfolio } from '@/hooks/use-portfolio';
 import { TokenPicker } from './ui/token-picker';
@@ -31,6 +31,7 @@ import { EvidencePanel } from './evidence/evidence-panel';
 import { AnalystPanel } from './ai/analyst-panel';
 import { IdentityMap } from './exposure/identity-map';
 import { valuePositions } from '@/lib/exposure/valuation';
+import { WorkflowGuide } from './ui/workflow-guide';
 
 export function Workspace() {
   const { positions, setPositions, ready, notice } = usePortfolio();
@@ -51,6 +52,7 @@ export function Workspace() {
   const [addAmount, setAddAmount] = useState('1000');
   const [inputMode, setInputMode] = useState<'usd' | 'quantity'>('usd');
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
+  const [undoPositions, setUndoPositions] = useState<PortfolioPosition[] | null>(null);
   const marketReady = useMemo(() => {
     if (loading || !clockNow) return false;
     try {
@@ -144,6 +146,7 @@ export function Workspace() {
       setPortfolioError('The example requires verified CMC token identities. Retry market data.');
       return;
     }
+    setUndoPositions(positions.map((p) => ({ ...p })));
     setPositions(example.map((p) => ({ ...p })));
     setMode('add');
     setSelectedToken(38093);
@@ -151,7 +154,9 @@ export function Workspace() {
     setAmount('2000');
     resetAnalysis();
     setPortfolioError(null);
-    setSaveMessage('Hypothetical example loaded. Your portfolio is saved in this browser.');
+    setSaveMessage(
+      'Sample portfolio ready. Next, try a proposed trade. Undo restores your previous holdings.',
+    );
     document.getElementById('workspace')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function addPosition(e: React.FormEvent) {
@@ -172,6 +177,7 @@ export function Workspace() {
       };
       const resolved = valuePositions([raw], catalog);
       if (resolved.unresolved.length) throw new Error(resolved.unresolved[0].reason);
+      setUndoPositions(positions.map((p) => ({ ...p })));
       setPositions([...positions, resolved.positions[0]]);
       setPortfolioError(null);
       setAdding(false);
@@ -187,10 +193,14 @@ export function Workspace() {
   }
   function editPosition(positionId: string, value: string) {
     try {
-      const valueUsd = readUsd(
-        value,
-        positions.find((p) => p.positionId === positionId)?.inputMode === 'quantity',
-      );
+      const current = positions.find((p) => p.positionId === positionId);
+      if (!current) return;
+      const valueUsd = readUsd(value, current.inputMode === 'quantity');
+      if (valueUsd === (current.inputMode === 'quantity' ? current.quantity : current.valueUsd)) {
+        setPortfolioError(null);
+        return;
+      }
+      setUndoPositions(positions.map((p) => ({ ...p })));
       setPositions((rows) =>
         rows.map((p) =>
           p.positionId === positionId
@@ -264,60 +274,63 @@ export function Workspace() {
             Workspace
           </a>
           <a href="#explorer">Exposure explorer</a>
-          <a href="#evidence">Evidence</a>
+          <a href="#how-it-works">How to use</a>
         </nav>
-        <a className="method-link" href="/methodology">
-          <CircleHelp size={16} /> Methodology <ArrowUpRight size={13} />
+        <a className="method-link" href="#how-it-works">
+          <CircleHelp size={16} /> Help <ArrowRight size={13} />
         </a>
       </header>
       <main id="main-content" className="page-wrap">
         <section className="hero" id="top">
           <div className="hero-copy">
             <h1>
-              See the exposure
+              Understand your portfolio
               <br />
-              <span>behind every token.</span>
+              <span>before your next trade.</span>
             </h1>
             <p>
-              See how your next RWA trade changes your underlying asset exposure and issuer
-              concentration.
+              See the assets and issuers behind your tokens, then compare how a purchase or switch
+              would change what your portfolio depends on.
             </p>
             <div className="hero-actions">
               <button
                 className="button primary"
-                onClick={() => loadExample()}
+                data-testid="try-example"
+                onClick={() => loadExample('ai')}
                 disabled={!ready || !marketReady}
               >
-                Load example portfolio <ArrowRight size={17} />
+                Try a sample portfolio <ArrowRight size={17} />
               </button>
               <button
                 className="button quiet"
+                data-testid="build-portfolio"
                 onClick={() => {
                   setAdding(true);
                   document.getElementById('workspace')?.scrollIntoView({ behavior: 'smooth' });
                 }}
               >
-                Build my portfolio <ChevronRight size={16} />
+                Add my holdings <ChevronRight size={16} />
               </button>
             </div>
             <button
               className="ai-example-link"
-              onClick={() => loadExample('ai')}
+              data-testid="load-etf-example"
+              onClick={() => loadExample('etf')}
               disabled={!ready || !marketReady}
             >
-              Load AI example: NVIDIA + Tesla + gold <ArrowRight size={13} />
+              Explore the ETF overlap example <ArrowRight size={13} />
             </button>
             <div className="hero-footnote">
-              <ShieldCheck size={14} /> Pre-trade intelligence. No wallet. No transactions.
+              <ShieldCheck size={14} /> No wallet needed. Nothing is bought or sold.
             </div>
           </div>
           <div
             className="exposure-map"
-            aria-label="Example exposure paths: NVDAx and NVDAon track NVIDIA. SPYon also contributes through its NVIDIA holding."
+            aria-label="Example: NVDAx and NVDAon are different tokens linked to the same NVIDIA stock."
           >
             <div className="map-caption">
               <Layers3 size={16} />
-              <span>Look beyond the wrapper</span>
+              <span>Different tokens can track the same stock.</span>
             </div>
             <div className="map-tokens">
               <div>
@@ -328,16 +341,10 @@ export function Workspace() {
                 <strong>NVDAon</strong>
                 <span>Ondo Assets</span>
               </div>
-              <div>
-                <strong>SPYon</strong>
-                <span>
-                  {percent(spySnapshot.holdings.find((h) => h.rwaId === 2)!.weight * 100)} NVIDIA¹
-                </span>
-              </div>
             </div>
             <div className="map-connectors">
               <svg viewBox="0 0 450 64" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M72 0 V24 Q72 34 82 34 H215 Q225 34 225 44 V64 M225 0 V64 M378 0 V24 Q378 34 368 34 H235 Q225 34 225 44" />
+                <path d="M112 0 V24 Q112 34 122 34 H215 Q225 34 225 44 V64 M338 0 V24 Q338 34 328 34 H235 Q225 34 225 44 V64" />
               </svg>
               <span>One underlying asset</span>
             </div>
@@ -345,11 +352,11 @@ export function Workspace() {
               <span className="asset-glyph">N</span>
               <div>
                 <strong>NVIDIA</strong>
-                <span>Different paths. Combined exposure.</span>
+                <span>Both tokens link to NVIDIA.</span>
               </div>
               <ArrowDown size={20} />
             </div>
-            <p className="map-source">¹ Partial SPY snapshot · {spySnapshot.asOfDate}</p>
+            <p className="map-source">Example relationships · verified CMC identifiers</p>
           </div>
         </section>
         <div className="data-strip">
@@ -374,12 +381,18 @@ export function Workspace() {
           <div className="notice" role="status">
             <Database size={18} />
             <p>
-              {dataError || 'The CMC response has expired.'} Verified CMC data is required for
-              exposure analysis. Your entered positions are retained; no demo data is substituted.
+              We could not verify current market data. Your entered holdings are saved. Retry to
+              continue with a real CoinMarketCap response.
             </p>
             <button className="button secondary" onClick={() => setRefreshKey((key) => key + 1)}>
               Retry market data
             </button>
+            {dataError && (
+              <details className="data-error-detail">
+                <summary>Data details</summary>
+                <p>{dataError}</p>
+              </details>
+            )}
           </div>
         )}
         {stale && catalog.state !== 'demo' && (
@@ -400,15 +413,42 @@ export function Workspace() {
             quantity or use a USD-notional position.
           </div>
         )}
+        <WorkflowGuide
+          hasHoldings={positions.length > 0}
+          hasComparison={!!analysis?.result && !pendingEdits}
+          marketReady={marketReady}
+        />
         <div className="workspace-grid" id="workspace">
           <section className="panel portfolio-panel" aria-labelledby="portfolio-title">
             <div className="panel-heading">
               <div className="step-title">
                 <span className="step">1</span>
-                <h2 id="portfolio-title">Your current portfolio</h2>
+                <h2 id="portfolio-title">What do you hold?</h2>
               </div>
               <span className="badge neutral">Hypothetical</span>
             </div>
+            <p className="panel-intro">
+              Add each token you hold. Use its total USD value or the number of tokens.
+            </p>
+            {saveMessage && (
+              <div className="portfolio-feedback" role="status">
+                <span>{saveMessage}</span>
+                {undoPositions && (
+                  <button
+                    type="button"
+                    className="button quiet"
+                    onClick={() => {
+                      setPositions(undoPositions);
+                      setUndoPositions(null);
+                      resetAnalysis();
+                      setSaveMessage('Your previous holdings have been restored.');
+                    }}
+                  >
+                    Undo
+                  </button>
+                )}
+              </div>
+            )}
             <div className="portfolio-summary">
               <span>
                 Known portfolio value<strong>{money(report.totalValueUsd, 0)}</strong>
@@ -438,25 +478,28 @@ export function Workspace() {
                   }
                   onEdit={editPosition}
                   onRemove={() => {
+                    setUndoPositions(positions.map((r) => ({ ...r })));
                     setPositions((rows) => rows.filter((r) => r.positionId !== p.positionId));
                     resetAnalysis();
+                    setSaveMessage('Holding removed. Use Undo to restore it.');
                   }}
                 />
               ))}
               {!positions.length && (
                 <div className="empty-portfolio">
                   <Layers3 size={31} />
-                  <h3>Start with what you hold.</h3>
+                  <h3>Your first comparison starts here.</h3>
                   <p>
-                    Add token positions in USD, or load a hypothetical $10,000 portfolio to uncover
-                    its hidden overlap.
+                    Add your holdings, or try a $10,000 sample with NVIDIA, Tesla and gold. Sample
+                    amounts are hypothetical; token data comes from CoinMarketCap.
                   </p>
                   <button
                     className="button secondary"
-                    onClick={() => loadExample()}
+                    data-testid="try-example"
+                    onClick={() => loadExample('ai')}
                     disabled={!ready || !marketReady}
                   >
-                    Load example portfolio <ArrowRight size={16} />
+                    Try a sample portfolio <ArrowRight size={16} />
                   </button>
                 </div>
               )}
@@ -477,9 +520,10 @@ export function Workspace() {
                 <button
                   className="button quiet muted"
                   onClick={() => {
+                    setUndoPositions(positions.map((r) => ({ ...r })));
                     setPositions([]);
                     resetAnalysis();
-                    setSaveMessage('Portfolio cleared.');
+                    setSaveMessage('Portfolio cleared. Use Undo to restore your holdings.');
                   }}
                 >
                   Clear portfolio
@@ -511,8 +555,8 @@ export function Workspace() {
                   value={inputMode}
                   onChange={(e) => setInputMode(e.target.value as 'usd' | 'quantity')}
                 >
-                  <option value="usd">USD notional · manually entered</option>
-                  <option value="quantity">Token quantity × current token quote</option>
+                  <option value="usd">Total value in USD</option>
+                  <option value="quantity">Number of tokens</option>
                 </select>
                 <label htmlFor="add-value">
                   {inputMode === 'usd' ? 'Position value (USD)' : 'Token quantity'}
@@ -528,12 +572,11 @@ export function Workspace() {
                   value={addAmount}
                   onChange={(e) => setAddAmount(e.target.value)}
                 />
-                {inputMode === 'quantity' && (
-                  <p className="field-help">
-                    Uses the individual token quote, never an underlying aggregate. Missing or stale
-                    quotes prevent valuation.
-                  </p>
-                )}
+                <p className="field-help">
+                  {inputMode === 'usd'
+                    ? 'Enter the whole position’s value. For tokens worth $1,000 in total, enter 1000.'
+                    : 'Enter how many tokens you hold. We multiply by the current price of this specific token. A missing or old quote cannot be used.'}
+                </p>
                 <button className="button primary" type="submit">
                   <Plus size={16} /> Add to portfolio
                 </button>
@@ -548,19 +591,21 @@ export function Workspace() {
               <Check size={14} />
               <span>
                 {notice ||
-                  saveMessage ||
-                  'Saved in this browser. Input modes are explicit for each position.'}
+                  'Saved in this browser. Your holdings are sent to DeepSeek only if you request an AI explanation.'}
               </span>
             </div>
           </section>
-          <section className="panel trade-panel" aria-labelledby="trade-title">
+          <section id="trade-panel" className="panel trade-panel" aria-labelledby="trade-title">
             <div className="panel-heading">
               <div className="step-title">
                 <span className="step">2</span>
-                <h2 id="trade-title">Your next trade</h2>
+                <h2 id="trade-title">What would you change?</h2>
               </div>
               <ArrowUpRight size={18} className="muted" />
             </div>
+            <p className="panel-intro">
+              Try a purchase or switch. This only compares scenarios; it never executes a trade.
+            </p>
             <form onSubmit={analyze}>
               <div className="segmented" aria-label="Transaction mode">
                 <button
@@ -572,7 +617,7 @@ export function Workspace() {
                     setTradeError(null);
                   }}
                 >
-                  Add capital
+                  Add new money
                 </button>
                 <button
                   type="button"
@@ -585,7 +630,7 @@ export function Workspace() {
                       setSourceId(positions[0]?.positionId || '');
                   }}
                 >
-                  Replace position
+                  Switch a holding
                 </button>
               </div>
               {mode === 'replace' && (
@@ -680,13 +725,35 @@ export function Workspace() {
                   {analysis.error}
                 </p>
               )}
+              {token &&
+                Number(amount) > 0 &&
+                Number.isFinite(Number(amount)) &&
+                Number(amount) <= (mode === 'replace' ? sourcePosition?.valueUsd || 0 : 1e12) && (
+                  <p className="trade-preview">
+                    {mode === 'add' ? (
+                      <>
+                        You would add <strong>{money(Number(amount))}</strong> of{' '}
+                        <strong>{token.symbol}</strong>. Your known portfolio value would become{' '}
+                        <strong>{money(report.totalValueUsd + Number(amount))}</strong>.
+                      </>
+                    ) : (
+                      <>
+                        You would move <strong>{money(Number(amount))}</strong> into{' '}
+                        <strong>{token.symbol}</strong>. Your known portfolio value would stay{' '}
+                        <strong>{money(report.totalValueUsd)}</strong>.
+                      </>
+                    )}
+                  </p>
+                )}
               <button
+                data-testid="compare-trade"
                 className="button primary analyze-button"
                 type="submit"
                 disabled={!marketReady || !positions.length || !token}
               >
-                {loading ? <Loader2 size={17} className="spin" /> : <Layers3 size={17} />} Analyze
-                transaction <ArrowRight size={17} />
+                {loading ? <Loader2 size={17} className="spin" /> : <Layers3 size={17} />}{' '}
+                {pendingEdits ? 'Update comparison' : 'Compare before & after'}{' '}
+                <ArrowRight size={17} />
               </button>
               <p className="trade-disclaimer">Simulation only. No trade is executed.</p>
             </form>
@@ -694,44 +761,45 @@ export function Workspace() {
         </div>
         {pendingEdits && (
           <div className="notice" role="status">
-            Trade inputs changed. Select “Analyze transaction” to update the report below.
+            Trade inputs changed. Select “Update comparison” to refresh the results below.
           </div>
         )}
-        <div className="portfolio-dimensions">
-          <span>
-            <strong>{marketReady ? report.tokenAllocation.length : '—'}</strong> token wrappers
-          </span>
-          <span>
-            <strong>{marketReady ? report.uniqueUnderlyingCount : '—'}</strong> reference assets
-          </span>
-          <span>
-            <strong>{marketReady ? report.uniqueIssuerCount : '—'}</strong> known issuers
-          </span>
-          <span>
-            Known underlying HHI{' '}
-            <strong>
-              {marketReady ? report.concentration.knownUnderlyingHhi.toFixed(4) : '—'}
-            </strong>
-          </span>
-          <span className="field-help">
-            HHI uses squared fractional weights. Unresolved exposure is excluded without
-            renormalizing; this is not a risk score.
-          </span>
-        </div>
+        <details className="advanced-portfolio">
+          <summary>Explore portfolio counts and concentration</summary>
+          <div className="portfolio-dimensions">
+            <span>
+              <strong>{marketReady ? report.tokenAllocation.length : '—'}</strong> token wrappers
+            </span>
+            <span>
+              <strong>{marketReady ? report.uniqueUnderlyingCount : '—'}</strong> reference assets
+            </span>
+            <span>
+              <strong>{marketReady ? report.uniqueIssuerCount : '—'}</strong> known issuers
+            </span>
+            <span>
+              Known underlying HHI{' '}
+              <strong>
+                {marketReady ? report.concentration.knownUnderlyingHhi.toFixed(4) : '—'}
+              </strong>
+            </span>
+            <span className="field-help">
+              HHI uses squared fractional weights. Unresolved exposure is excluded without
+              renormalizing; this is not a risk score.
+            </span>
+          </div>
+        </details>
         {analysis?.result ? (
           <Comparison result={analysis.result} catalog={catalog} />
         ) : (
           <section className="awaiting-analysis">
             <div className="step-title">
               <span className="step">3</span>
-              <h2>What changes?</h2>
+              <h2>Your comparison appears here</h2>
             </div>
-            <p>
-              Your before-and-after exposure report appears here after you analyze a transaction.
-            </p>
+            <p>Add your holdings, choose a proposed trade, then select “Compare before & after.”</p>
           </section>
         )}
-        {analysis?.result && trade && (
+        {analysis?.result && trade && !pendingEdits && (
           <AnalystPanel
             key={JSON.stringify({ positions, trade, timestamp: catalog.responseTimestamp })}
             positions={positions}

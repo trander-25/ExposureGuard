@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-09T10:30:56.593Z",
+  "checkedAt": "2026-12-09T11:46:45.441Z",
   "layout": [
     {
       "width": 1440,
@@ -32,8 +32,8 @@
   "aiState": "generated",
   "originalCmcCreditCount": 1,
   "finalCompletionUsage": {
-    "promptTokens": 8079,
-    "completionTokens": 1048,
-    "totalTokens": 9127
+    "promptTokens": 8200,
+    "completionTokens": 755,
+    "totalTokens": 8955
   }
 }

@@ -20,3 +20,7 @@ Equal outer edges at 1440, 1024, 768 and 390. Work columns stack below 1000px. P
 ## AI report extension
 
 Retain the same financial research palette and type system. The guided analyst follows the deterministic comparison, with explicit consent, optional read-only investigation and visible backend metric chips. Evidence and execution disclosures show actual records. The identity map uses accessible buttons for real token/reference/issuer links; unsupported chain metadata stays unknown.
+
+## Guided workflow
+
+English for international users. First use explains the task in plain language, then offers a sample or manual holdings. The three-step navigator reflects holdings, proposed trade and comparison. Contextual input help, a trade preview, reversible portfolio changes and plain-language result takeaways lead the experience. Counts/HHI, raw fields and processing details use native expandable sections. Help is replayable and never gates the task. The full guide opens separately to preserve the working comparison.

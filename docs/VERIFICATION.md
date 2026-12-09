@@ -4,6 +4,8 @@ Run date: 2026-12-09. This file reports actual checks and distinguishes local re
 
 Latest policy and audit: automatic demo fallback has been removed. **15 real-system checks passed** against actual CMC/DeepSeek and production browsers, including independently verified identities and genuine missing-credential failure servers. See [real-data verification](REAL_DATA_VERIFICATION.md) and evidence/real-system-verification.json. The older automated counts below are historical; mocked suites were not invoked as proof of the new real-provider audit.
 
+The subsequent guided-product update passed **eight actual-provider UX checks** and a repeat of all fifteen real-system checks on the new production build. It covers help/guide access, three-step navigation, all Undo actions, trade preview, stale-result handling, five responsive widths, desktop/mobile Axe checks and no automatic AI calls. See [product UX](PRODUCT_UX.md) and evidence/product-usability-verification.json.
+
 ## Financial/API tests
 
 All **64 Vitest tests passed**: 40 financial/domain and 24 API/cache/transport checks. Coverage includes reference exposure, multiple issuers, duplicate underlyings, partial/unmapped/unknown ETF data, invalid values, stable identities, add-capital/replacement invariants, observed CMC parsing, null/missing fields, HTTP/status errors, bounded retries, a real AbortSignal timeout, caching and in-flight deduplication. Typecheck, ESLint and production build passed. Formatting is checked separately. npm audit reported zero vulnerabilities. GitHub CI is configured but has not run remotely.
@@ -37,7 +39,7 @@ The expanded deterministic browser suite passes **24 checks** on desktop and mob
 
 Actual DeepSeek Flash requests succeeded with thinking disabled and JSON output. A native-tool investigation executed four scoped read-only tools before a validated report. The real browser workflow also succeeded with no provider mocks. Actual capture covered widths 1440, 1024, 768, 390 and 320 with no page overflow or uncaught client errors. See evidence/ai-ui-live.json and evidence/ai-browser-inspection.json for timestamps and final-completion usage, which excludes planner/retry costs.
 
-The final production AI recording is 129.84 seconds (WebM and H.264 MP4), verified with ffprobe. It is silent, local and ignored by Git. The actual captured report used 8,079 prompt plus 1,048 completion tokens for the final completion, excluding its planner call.
+The final production AI recording is 129.72 seconds (WebM and H.264 MP4), verified with ffprobe. It is silent, local and ignored by Git. The latest captured report used 8,200 prompt plus 755 completion tokens for the final completion, excluding its planner call.
 
 Real integration exposed two defects beyond the mocked workflow. An early completion exceeded per-block metric limits and was correctly rejected; explicit prompt/repair bounds resolved the observed issue. A browser POST initially failed same-origin validation because Next's internal binding origin differed from the public Host; the route now validates against the actual Host and safe protocol, with a regression test. Foreign-origin requests remain rejected.
 

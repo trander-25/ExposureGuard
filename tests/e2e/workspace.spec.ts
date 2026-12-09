@@ -7,10 +7,10 @@ test.beforeEach(async ({ page }) => {
 
 test('exported impact report includes the calculation and source state', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Load example portfolio' }).first().click();
-  await page.getByRole('button', { name: 'Analyze transaction' }).click();
+  await page.getByTestId('load-etf-example').click();
+  await page.getByTestId('compare-trade').click();
   const downloaded = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Export report' }).click();
+  await page.getByRole('button', { name: 'Download report' }).click();
   const file = await downloaded;
   const exported = JSON.parse(await readFile((await file.path())!, 'utf8'));
   expect(exported.after.totalValueUsd).toBe(12000);
@@ -23,27 +23,27 @@ test('exported impact report includes the calculation and source state', async (
 });
 test('purchase and replacement explain different asset and issuer effects', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('behind every token');
-  await page.getByRole('button', { name: 'Load example portfolio' }).first().click();
-  await page.getByRole('button', { name: 'Analyze transaction' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('before your next trade');
+  await page.getByTestId('load-etf-example').click();
+  await page.getByTestId('compare-trade').click();
   await expect(page.locator('#impact')).toContainText('51.69%');
   await expect(page.locator('#impact')).toContainText('+9.66 pp');
   await expect(page.locator('#impact')).toContainText('50.00%');
-  await page.getByRole('button', { name: 'Replace position', exact: true }).click();
-  await page.getByRole('button', { name: 'Analyze transaction' }).click();
+  await page.getByRole('button', { name: 'Switch a holding', exact: true }).click();
+  await page.getByTestId('compare-trade').click();
   await expect(page.locator('#impact')).toContainText('Same underlying exposure');
   await expect(page.locator('#impact')).toContainText('60.00%');
   await expect(page.locator('#impact')).toContainText('$10,000');
   await page.getByLabel('Amount to replace (USD)').fill('1000');
   await expect(page.getByRole('status').filter({ hasText: 'Trade inputs changed' })).toBeVisible();
-  await page.getByRole('button', { name: 'Analyze transaction' }).click();
+  await page.getByTestId('compare-trade').click();
   await expect(page.locator('#impact')).toContainText('50.00%');
 });
 test('portfolio builder searches, adds, edits, removes and persists positions', async ({
   page,
 }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Build my portfolio' }).click();
+  await page.getByTestId('build-portfolio').click();
   const addForm = page.locator('.add-form');
   await addForm.getByLabel('Search underlying asset or token').fill('Apple');
   await addForm.getByLabel('Position token', { exact: true }).selectOption('38037');
@@ -60,7 +60,7 @@ test('portfolio builder searches, adds, edits, removes and persists positions', 
 });
 test('evidence, allocation tabs and contribution breakdown are usable', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Load example portfolio' }).first().click();
+  await page.getByTestId('load-etf-example').click();
   await page.locator('#explorer summary').filter({ hasText: 'NVDA' }).click();
   await expect(page.locator('#explorer')).toContainText('SPYon · indirect');
   await expect(page.locator('#explorer')).toContainText('$202.80');
@@ -85,8 +85,8 @@ test('unavailable API and malformed saved data recover without hiding limitation
   await page.goto('/');
   await expect(page.locator('.data-strip')).toContainText('CMC unavailable');
   await expect(page.getByRole('status').filter({ hasText: 'HTTP_401' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Analyze transaction' })).toBeDisabled();
-  await expect(page.getByRole('button', { name: 'Load example portfolio' }).first()).toBeDisabled();
+  await expect(page.getByTestId('compare-trade')).toBeDisabled();
+  await expect(page.getByTestId('load-etf-example')).toBeDisabled();
   await expect(page.locator('#impact')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Retry market data' })).toBeVisible();
 });
@@ -96,8 +96,8 @@ test('layout stays within the viewport and there are no client runtime errors', 
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/');
-  await page.getByRole('button', { name: 'Load example portfolio' }).first().click();
-  await page.getByRole('button', { name: 'Analyze transaction' }).click();
+  await page.getByTestId('load-etf-example').click();
+  await page.getByTestId('compare-trade').click();
   await expect(page.locator('#impact')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
     true,

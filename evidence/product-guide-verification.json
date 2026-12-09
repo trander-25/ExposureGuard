@@ -1,0 +1,25 @@
+{
+  "checkedAt": "2026-12-09T11:46:59.088Z",
+  "url": "http://localhost:3001/guide",
+  "httpStatus": 200,
+  "widths": [
+    {
+      "width": 320,
+      "scrollWidth": 320
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440
+    }
+  ],
+  "mobileAxeViolations": [],
+  "errors": []
+}

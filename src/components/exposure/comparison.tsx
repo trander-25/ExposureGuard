@@ -23,7 +23,7 @@ export function Comparison({ result, catalog }: { result: SimulationResult; cata
         etfAsOf: '2026-12-07',
       },
       assumptions: [
-        'Entered USD position values',
+        'USD notionals or quantities valued with individual current CMC token quotes',
         'Linear unleveraged reference sensitivity',
         'No fees, tax, slippage or currency changes',
         'Partial SPY fund snapshot as of 2026-12-07; unresolved residual retained',
@@ -42,11 +42,11 @@ export function Comparison({ result, catalog }: { result: SimulationResult; cata
     <section id="impact" className="impact-section" aria-labelledby="impact-title">
       <div className="section-heading">
         <div>
-          <h2 id="impact-title">What changes?</h2>
-          <p>The same portfolio, seen through your proposed trade.</p>
+          <h2 id="impact-title">Here is what would change</h2>
+          <p>Start with the asset mix and issuer mix. Then compare the percentages below.</p>
         </div>
         <button className="button quiet" onClick={exportReport}>
-          <ArrowDownToLine size={16} /> Export report
+          <ArrowDownToLine size={16} /> Download report
         </button>
       </div>
       <div className="insight" role="status">
@@ -56,13 +56,34 @@ export function Comparison({ result, catalog }: { result: SimulationResult; cata
         <div>
           <h3>
             {main && main.changePp > 0
-              ? `${main.symbol} exposure increases. Your token count tells only part of the story.`
-              : 'A change in tokens. See what changes underneath.'}
+              ? `More of your portfolio would depend on ${main.name}.`
+              : 'See how the assets and issuers behind your tokens would change.'}
           </h3>
           <p>{result.explanation}</p>
         </div>
         <span className="badge amber">Hypothetical analysis</span>
       </div>
+      <dl className="result-takeaways">
+        <div>
+          <dt>Asset mix</dt>
+          <dd>
+            {result.introducesUnderlying
+              ? 'Adds a new underlying asset'
+              : 'No new verified underlying asset'}
+          </dd>
+        </div>
+        <div>
+          <dt>Issuer mix</dt>
+          <dd>{result.introducesIssuer ? 'Adds a new issuer' : 'No new verified issuer'}</dd>
+        </div>
+        <div>
+          <dt>Portfolio value</dt>
+          <dd>
+            {money(result.before.totalValueUsd, 0)} <ArrowRight size={14} />{' '}
+            {money(result.after.totalValueUsd, 0)}
+          </dd>
+        </div>
+      </dl>
       <div className="comparison-grid">
         <div className="panel comparison-panel">
           <div className="panel-heading">
@@ -78,6 +99,9 @@ export function Comparison({ result, catalog }: { result: SimulationResult; cata
               </span>
             </div>
           </div>
+          <p className="field-help">
+            The share of your portfolio linked to each stock, fund or commodity.
+          </p>
           <div className="comparison-rows">
             {known.slice(0, 3).map((row) => (
               <ChangeRow key={row.id} row={row} />
@@ -103,7 +127,8 @@ export function Comparison({ result, catalog }: { result: SimulationResult; cata
             <Info size={17} className="muted" />
           </div>
           <p className="field-help">
-            Issuer dependence is separate from asset exposure. It is not a default-risk score.
+            The share linked to each token provider. A different issuer can still offer exposure to
+            the same asset.
           </p>
           <div className="comparison-rows">
             {result.issuerChanges.map((row) => (
@@ -122,29 +147,36 @@ export function Comparison({ result, catalog }: { result: SimulationResult; cata
           </div>
         </div>
       </div>
-      <div className="dimension-comparison">
-        <div>
-          <h3>Reference assets</h3>
-          <strong>
-            {result.before.uniqueUnderlyingCount} <ArrowRight size={14} />{' '}
-            {result.after.uniqueUnderlyingCount}
-          </strong>
+      <details className="advanced-measures">
+        <summary>Advanced: asset counts and concentration</summary>
+        <p className="field-help">
+          Counts track verified assets and issuers. HHI summarizes how concentrated known exposure
+          is; it does not measure every risk.
+        </p>
+        <div className="dimension-comparison">
+          <div>
+            <h3>Reference assets</h3>
+            <strong>
+              {result.before.uniqueUnderlyingCount} <ArrowRight size={14} />{' '}
+              {result.after.uniqueUnderlyingCount}
+            </strong>
+          </div>
+          <div>
+            <h3>Known issuers</h3>
+            <strong>
+              {result.before.uniqueIssuerCount} <ArrowRight size={14} />{' '}
+              {result.after.uniqueIssuerCount}
+            </strong>
+          </div>
+          <div>
+            <h3>Known underlying HHI</h3>
+            <strong>
+              {result.before.concentration.knownUnderlyingHhi.toFixed(4)} <ArrowRight size={14} />{' '}
+              {result.after.concentration.knownUnderlyingHhi.toFixed(4)}
+            </strong>
+          </div>
         </div>
-        <div>
-          <h3>Known issuers</h3>
-          <strong>
-            {result.before.uniqueIssuerCount} <ArrowRight size={14} />{' '}
-            {result.after.uniqueIssuerCount}
-          </strong>
-        </div>
-        <div>
-          <h3>Known underlying HHI</h3>
-          <strong>
-            {result.before.concentration.knownUnderlyingHhi.toFixed(4)} <ArrowRight size={14} />{' '}
-            {result.after.concentration.knownUnderlyingHhi.toFixed(4)}
-          </strong>
-        </div>
-      </div>
+      </details>
       <details className="category-comparison">
         <summary>Compare reference asset categories</summary>
         <p className="field-help">
@@ -160,11 +192,15 @@ export function Comparison({ result, catalog }: { result: SimulationResult; cata
       <div className="coverage-note">
         <Info size={17} />
         <p>
-          Resolved underlying coverage:{' '}
+          Underlying exposure we can explain:{' '}
           <strong>{percent(result.before.dataCoveragePercent)}</strong> before →{' '}
           <strong>{percent(result.after.dataCoveragePercent)}</strong> after. Unresolved value:{' '}
           {money(result.before.unresolvedExposureUsd)} → {money(result.after.unresolvedExposureUsd)}
-          . Includes undisclosed SPY holdings and constituents without a verified CMC mapping.
+          .{' '}
+          {result.before.tokenAllocation.some((t) => t.id === '38067') ||
+          result.after.tokenAllocation.some((t) => t.id === '38067')
+            ? 'SPY includes undisclosed holdings and constituents without a verified CMC mapping.'
+            : 'Amounts without verified mappings remain unexplained; they are never assigned an invented asset.'}
         </p>
       </div>
       <details className="change-table">

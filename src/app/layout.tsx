@@ -5,6 +5,7 @@ import '@fontsource/ibm-plex-sans/600.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import './globals.css';
 import './ai.css';
+import './usability.css';
 export const metadata: Metadata = {
   title: 'ExposureGuard AI — See the exposure behind every token.',
   description:

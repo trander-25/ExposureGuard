@@ -4,7 +4,7 @@
 
 “Different tokens do not necessarily mean different financial exposure. ExposureGuard AI reveals hidden dependencies across tokenized real-world assets before users make their next trade. Traditional portfolio tools already analyze overlapping holdings. We apply that idea to tokenized identities, issuer allocation and pre-trade decisions.”
 
-**0:20 — Click Load AI example: NVIDIA + Tesla + gold.**
+**0:20 — Click Try a sample portfolio.**
 
 “This is a hypothetical ten-thousand-dollar portfolio: three thousand in NVIDIA xStock, two thousand in Tesla xStock, and five thousand in PAX Gold. CoinMarketCap verifies the token, underlying and issuer relationships. The two stocks are different assets, but share one issuer.
 
@@ -16,7 +16,7 @@ Positions use explicit USD notional or a quantity multiplied by a current indivi
 
 Reference assets stay at three, while known issuers increase from two to three. The existing Backed issuer allocation falls from fifty to about forty-one point six seven percent. Adding an issuer did not add a different underlying stock.”
 
-**1:15 — Review the provider disclosure; select Analyze with AI.**
+**1:15 — Review the provider disclosure; select Explain this comparison.**
 
 “DeepSeek Flash receives only this relevant hypothetical portfolio, deterministic metrics and source evidence. It explains the trade-off; it does not calculate the authoritative numbers or decide what to buy.
 
@@ -40,7 +40,7 @@ The original ETF example also remains available. Its SPY look-through is deliber
 
 ## Recording assets
 
-The production AI walkthrough is docs/demo-recording/exposureguard-ai-walkthrough.mp4 (129.84 seconds, also saved as WebM). It shows an actual CMC/DeepSeek browser workflow without provider mocks. The original deterministic walkthrough remains in docs/demo-recording/exposure-guard-walkthrough.* (143.8 seconds). The AI capture script is scripts/capture-ai-demo.mjs; run with --record for paced recording, otherwise it captures screenshots and live evidence quickly. Recordings are local and ignored by Git; no video URL is fabricated. The scripts produce silent video; add/review narration using this script before publishing.
+The production AI walkthrough is docs/demo-recording/exposureguard-ai-walkthrough.mp4 (129.72 seconds, also saved as WebM). It shows an actual CMC/DeepSeek browser workflow without provider mocks. The original deterministic walkthrough remains in docs/demo-recording/exposure-guard-walkthrough.* (143.8 seconds). The AI capture script is scripts/capture-ai-demo.mjs; run with --record for paced recording, otherwise it captures screenshots and live evidence quickly. Recordings are local and ignored by Git; no video URL is fabricated. The scripts produce silent video; add/review narration using this script before publishing.
 
 ```
 node scripts/capture-ai-demo.mjs --record

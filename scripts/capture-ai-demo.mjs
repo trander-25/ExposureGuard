@@ -22,20 +22,21 @@ try {
   await page.getByText('Connecting to CoinMarketCap').waitFor({ state: 'hidden' });
   await page.screenshot({ path: 'docs/screenshots/ai-home.png' });
   await hold(12);
-  await page.getByRole('button', { name: 'Load AI example:' }).click();
+  await page.getByTestId('try-example').first().click();
   await page.locator('#workspace').scrollIntoViewIfNeeded();
   await hold(15);
-  await page.getByRole('button', { name: 'Analyze transaction' }).click();
+  await page.getByTestId('compare-trade').click();
   await page.locator('#impact').scrollIntoViewIfNeeded();
   await page.screenshot({ path: 'docs/screenshots/ai-golden-impact.png' });
   await hold(20);
-  await page.getByLabel('Send the relevant hypothetical portfolio').check();
-  await page.getByLabel('Investigate relationships with read-only tools').check();
+  await page.getByTestId('ai-consent').check();
+  await page.getByTestId('ai-options').locator('summary').click();
+  await page.getByTestId('ai-investigate').check();
   const requested = page.waitForResponse(
     (r) => r.url().endsWith('/api/analyst') && r.request().method() === 'POST',
     { timeout: 65000 },
   );
-  await page.getByRole('button', { name: 'Analyze with AI', exact: true }).click();
+  await page.getByTestId('ai-explain').click();
   const response = await requested;
   const report = await response.json();
   await writeFile(

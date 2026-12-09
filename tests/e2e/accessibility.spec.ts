@@ -8,8 +8,8 @@ test('workspace and impact have no serious accessibility violations', async ({ p
     .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
     .analyze();
   expect(initial.violations).toEqual([]);
-  await page.getByRole('button', { name: 'Load example portfolio' }).first().click();
-  await page.getByRole('button', { name: 'Analyze transaction' }).click();
+  await page.getByTestId('load-etf-example').click();
+  await page.getByTestId('compare-trade').click();
   await page.locator('#evidence > details > summary').click();
   const analyzed = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
@@ -22,7 +22,7 @@ test('keyboard focus and mobile controls remain usable', async ({ page }) => {
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Skip to workspace' })).toBeFocused();
   await expect(page.getByRole('link', { name: 'Skip to workspace' })).toBeInViewport();
-  await page.getByRole('button', { name: 'Load example portfolio' }).first().click();
+  await page.getByTestId('load-etf-example').click();
   const remove = page.getByRole('button', { name: 'Remove NVDAX' });
   await remove.focus();
   // Activate keyboard modality; pointer-triggered programmatic focus intentionally

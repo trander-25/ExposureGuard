@@ -5,11 +5,13 @@ Local AI upgrade and production verification complete. External publication rema
 
 Latest audit: **15 real-system checks passed** with actual CMC/DeepSeek requests and production browsers; no response mocking or request interception. Automatic demo fallback was removed from both frontend and analyst API. See docs/REAL_DATA_VERIFICATION.md and evidence/real-system-verification.json. Historical automated counts below describe the prior AI upgrade, not this live audit.
 
+Product UX update: English guided workflow, contextual forms, reversible portfolio changes, plain-language takeaways, expandable advanced details and /guide implemented. **Eight actual-provider UX checks pass**, followed by another successful full fifteen-check real-system run. See docs/PRODUCT_UX.md and evidence/product-usability-verification.json.
+
 ## Completed
 - Upgrade baseline: existing 64 tests passed before changes; prior production build was verified.
 - DeepSeek key saved server-side in ignored .env; Flash-only, thinking disabled, JSON mode verified through a real HTTP 200 request.
 - Tesla token/underlying/issuer identities verified through real CMC quotes (one reported credit).
-- Real DeepSeek reports and optional native tools succeeded for the NVIDIA/Tesla/gold scenario. The final production browser report recorded 9,127 final-completion tokens, excluding the planner call. Earlier invalid output was rejected honestly.
+- Real DeepSeek reports and optional native tools succeeded for the NVIDIA/Tesla/gold scenario. A prior production browser report recorded 9,127 final-completion tokens, excluding the planner call. Earlier invalid output was rejected honestly.
 - Implemented backend evidence bundles, strict citations/metric validation, private cache, bounded provider retries, consent and rate limits; real desktop/mobile UI verification completed.
 - Added quantity valuation with quote freshness, reference categories, counts, known HHI and an interactive token/reference/issuer map. Optional investigation is limited to four scoped read-only calls.
 - Inspected empty workspace; existing local credential retained and ignored.
@@ -25,7 +27,7 @@ Latest audit: **15 real-system checks passed** with actual CMC/DeepSeek requests
 - Axe WCAG-tagged checks returned no violations in empty and analyzed/evidence-open states. Keyboard navigation, tab selection and 44px delete targets verified.
 - Both provider keys passed source/build/Git-history and four public-response secret scans. No npm audit vulnerabilities were observed in the base dependency audit.
 - README, research, methodology, API integration/feedback, judge guide, demo script, submission draft, X post draft, deployment and verification docs completed.
-- Real AI screenshots and a 129.84-second silent production AI workflow recording captured in WebM/H.264 MP4. The original 143.8-second deterministic recording is preserved. Videos are local and ignored by Git; upload remains external.
+- Real AI screenshots and a 129.72-second silent production AI workflow recording captured in WebM/H.264 MP4. The original 143.8-second deterministic recording is preserved. Videos are local and ignored by Git; upload remains external.
 - Base implementation and AI upgrade recorded as local delivery commits. No remote created or pushed.
 
 ## Remaining

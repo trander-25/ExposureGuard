@@ -23,10 +23,10 @@ type Response = {
   };
 };
 const questions = [
-  ['trade-offs', 'What changes across exposure dimensions?'],
+  ['trade-offs', 'Explain the main trade-offs'],
   ['underlying-overlap', 'Does this purchase add a new underlying?'],
   ['issuer-dependence', 'How does issuer dependence change?'],
-  ['token-versus-asset', 'Why do different tokens share exposure?'],
+  ['token-versus-asset', 'Why can different tokens track the same asset?'],
   ['missing-data', 'What is missing from this analysis?'],
 ] as const;
 export function AnalystPanel({
@@ -115,16 +115,19 @@ export function AnalystPanel({
       <div className="section-heading">
         <div>
           <h2 id="analyst-title">
-            <BrainCircuit size={23} /> AI Exposure Analyst
+            <BrainCircuit size={23} /> Want the comparison explained?
           </h2>
-          <p>Research your scenario. Every number comes from backend calculations.</p>
+          <p>
+            Optional. Get a plain-language explanation of the changes, trade-offs and missing
+            information.
+          </p>
         </div>
-        <span className="badge neutral">deepseek-flash</span>
+        <span className="badge neutral">Optional AI explanation</span>
       </div>
       <div className="panel">
         <form className="analyst-form" onSubmit={analyze}>
           <div>
-            <label htmlFor="research-objective">Research objective</label>
+            <label htmlFor="research-objective">What would you like to understand?</label>
             <select
               id="research-objective"
               value={objective}
@@ -143,20 +146,22 @@ export function AnalystPanel({
           <label className="ai-consent">
             <input
               type="checkbox"
+              data-testid="ai-consent"
               checked={consent}
               onChange={(e) => setConsent(e.target.checked)}
               required
             />
-            Send the relevant hypothetical portfolio, token identities, calculated metrics and
-            evidence to DeepSeek. No wallet data or API credentials are included.
+            Send this hypothetical portfolio and comparison to DeepSeek for an explanation. No
+            wallet connection or API credentials are shared.
           </label>
           <button
             type="submit"
+            data-testid="ai-explain"
             className="button primary"
             disabled={loading || positions.length > 30}
           >
             {loading ? <Loader2 size={17} className="spin" /> : <BrainCircuit size={17} />}{' '}
-            {loading ? 'Generating grounded report…' : 'Analyze with AI'}{' '}
+            {loading ? 'Writing your explanation…' : 'Explain this comparison'}{' '}
             {!loading && <ArrowRight size={17} />}
           </button>
           {positions.length > 30 && (
@@ -166,21 +171,25 @@ export function AnalystPanel({
             </p>
           )}
         </form>
-        <label className="ai-investigate">
-          <input
-            type="checkbox"
-            checked={investigate}
-            onChange={(e) => {
-              setInvestigate(e.target.checked);
-              setResult(null);
-            }}
-          />{' '}
-          Investigate relationships with read-only tools (one additional bounded AI request)
-        </label>
+        <details className="ai-options" data-testid="ai-options">
+          <summary>Include a deeper look at token relationships</summary>
+          <label className="ai-investigate">
+            <input
+              type="checkbox"
+              data-testid="ai-investigate"
+              checked={investigate}
+              onChange={(e) => {
+                setInvestigate(e.target.checked);
+                setResult(null);
+              }}
+            />{' '}
+            Inspect related token relationships before explaining (one extra AI request).
+          </label>
+        </details>
         {loading && (
           <p className="analyst-loading" role="status">
-            The server is validating this scenario and awaiting a bounded DeepSeek response. The
-            comparison above stays usable.
+            Generating your explanation from the verified comparison. You can still use the results
+            above.
           </p>
         )}
         {error && (
@@ -201,9 +210,6 @@ export function AnalystPanel({
               <span>
                 {dateTime(result.generatedAt)} · CMC {result.dataState}
               </span>
-              <span>
-                Snapshot <code>{result.snapshotId}</code>
-              </span>
             </div>
             {result.ai.report ? (
               <>
@@ -217,7 +223,17 @@ export function AnalystPanel({
                     <FileSearch size={14} /> Inspect summary evidence
                   </button>
                 </div>
-                <div className="ai-findings">{result.ai.report.findings.map(block)}</div>
+                <div className="ai-findings">
+                  {result.ai.report.findings.slice(0, 3).map(block)}
+                </div>
+                {result.ai.report.findings.length > 3 && (
+                  <details className="ai-more">
+                    <summary>More findings ({result.ai.report.findings.length - 3})</summary>
+                    <div className="ai-findings">
+                      {result.ai.report.findings.slice(3).map(block)}
+                    </div>
+                  </details>
+                )}
                 {result.ai.report.trade_offs.length > 0 && (
                   <>
                     <h3 className="ai-section-title">Diversification trade-offs</h3>
@@ -230,22 +246,29 @@ export function AnalystPanel({
                     <div className="ai-findings">{result.ai.report.unknowns.map(block)}</div>
                   </>
                 )}
-                <div className="ai-research">
-                  <h3>Further research</h3>
+                <details className="ai-research">
+                  <summary>Questions to research before deciding</summary>
                   <ul>
                     {result.ai.report.research_questions.map((q) => (
                       <li key={q}>{q}</li>
                     ))}
                   </ul>
                   <p>{result.ai.report.limitations.join(' ')}</p>
-                </div>
+                </details>
               </>
             ) : (
               <div className="notice">
                 <p>
-                  DeepSeek analysis is unavailable ({result.ai.reason}). No generated narrative is
-                  substituted. Server-validated result: {result.result.explanation}
+                  We could not generate an AI explanation. Your verified comparison above is still
+                  available.
                 </p>
+                <details>
+                  <summary>Explanation details</summary>
+                  <p>
+                    DeepSeek analysis is unavailable ({result.ai.reason}). No generated narrative is
+                    substituted.
+                  </p>
+                </details>
               </div>
             )}
             <details className="ai-trusted-metrics">
@@ -292,7 +315,7 @@ export function AnalystPanel({
             {evidenceIds.length > 0 && (
               <div id="ai-evidence-detail" className="ai-evidence-detail" tabIndex={-1}>
                 <div className="form-heading">
-                  <h3>Evidence for this finding</h3>
+                  <h3>Sources behind this explanation</h3>
                   <button className="button quiet" onClick={() => setEvidenceIds([])}>
                     Close evidence
                   </button>
@@ -310,18 +333,21 @@ export function AnalystPanel({
                         {e.httpStatus ?? 'not a current request'} · {e.cacheState}
                       </p>
                       {e.formula && <p>{e.formula}</p>}
-                      <pre>
-                        {JSON.stringify(
-                          {
-                            params: e.params,
-                            sourceTimestamp: e.responseTimestamp,
-                            retrievedAt: e.retrievedAt,
-                            fields: e.fields,
-                          },
-                          null,
-                          2,
-                        )}
-                      </pre>
+                      <details>
+                        <summary>View source fields and identifiers</summary>
+                        <pre>
+                          {JSON.stringify(
+                            {
+                              params: e.params,
+                              sourceTimestamp: e.responseTimestamp,
+                              retrievedAt: e.retrievedAt,
+                              fields: e.fields,
+                            },
+                            null,
+                            2,
+                          )}
+                        </pre>
+                      </details>
                     </article>
                   ))}
                 <p className="field-help">
@@ -331,7 +357,10 @@ export function AnalystPanel({
               </div>
             )}
             <details className="ai-execution">
-              <summary>Actual execution record & limitations</summary>
+              <summary>Sources and processing details</summary>
+              <p>
+                Snapshot <code>{result.snapshotId}</code> · model deepseek-flash
+              </p>
               <ul>
                 {result.ai.execution.map((e, i) => (
                   <li key={i}>

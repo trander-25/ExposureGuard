@@ -1,0 +1,39 @@
+{
+  "checkedAt": "2026-12-09T11:49:10.308Z",
+  "base": "http://localhost:3001",
+  "mode": "Actual browser with real CMC data; no request interception or mocked responses",
+  "checks": [
+    "English first-use explanation and clear empty state with actual CMC data",
+    "Replayable three-step help, plain-language glossary and accessible guide page",
+    "Sample portfolio can be undone without trapping the first-time user",
+    "Delete, edit, clear and example replacement all support Undo",
+    "Trade preview, plain-language outcome and optional advanced figures",
+    "Changed inputs clearly require refreshed results and hide the outdated AI panel",
+    "Five responsive widths and real-page desktop/mobile accessibility",
+    "No runtime errors; onboarding and edits never trigger an AI request"
+  ],
+  "layout": [
+    {
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "width": 320,
+      "scrollWidth": 320
+    }
+  ],
+  "errors": [],
+  "automaticAiRequests": 0
+}

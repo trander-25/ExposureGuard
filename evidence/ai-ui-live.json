@@ -1,8 +1,8 @@
 {
-  "capturedAt": "2026-12-09T10:29:43.782Z",
+  "capturedAt": "2026-12-09T11:45:32.912Z",
   "request": "Real browser /api/analyst on the hypothetical NVIDIA/Tesla/gold example; no provider mocks",
   "httpStatus": 200,
-  "snapshotId": "27b2b1f260cef2b60a41",
+  "snapshotId": "735acea3f2d5c9185263",
   "sourceRequest": {
     "endpoint": "/v5/real-world-assets/quotes/latest",
     "params": {
@@ -10,8 +10,8 @@
       "convert": "USD"
     },
     "httpStatus": 200,
-    "responseTimestamp": "2026-12-09T10:28:47.535Z",
-    "retrievedAt": "2026-12-09T10:28:47.211Z",
+    "responseTimestamp": "2026-12-09T11:43:42.490Z",
+    "retrievedAt": "2026-12-09T11:43:42.161Z",
     "cacheState": "cached",
     "originalRequestCreditCount": 1
   },
@@ -955,7 +955,7 @@
   "evidence": [
     {
       "id": "cmc-4705",
-      "snapshotId": "27b2b1f260cef2b60a41",
+      "snapshotId": "735acea3f2d5c9185263",
       "provider": "CoinMarketCap",
       "endpoint": "/v5/real-world-assets/quotes/latest",
       "params": {
@@ -963,8 +963,8 @@
         "convert": "USD"
       },
       "httpStatus": 200,
-      "responseTimestamp": "2026-12-09T10:28:47.535Z",
-      "retrievedAt": "2026-12-09T10:28:47.211Z",
+      "responseTimestamp": "2026-12-09T11:43:42.490Z",
+      "retrievedAt": "2026-12-09T11:43:42.161Z",
       "cacheState": "cached",
       "fields": {
         "crypto_id": 4705,
@@ -972,14 +972,14 @@
         "issuer_id": "68904c24abae9b5b9fb35815",
         "symbol": "PAXG",
         "asset_type": "commodity",
-        "token_price_usd": 3755.40621929552,
-        "source_update": "2026-12-09T10:28:12.084Z",
+        "token_price_usd": 3753.643520529282,
+        "source_update": "2026-12-09T11:43:11.482Z",
         "support": "direct"
       }
     },
     {
       "id": "cmc-36992",
-      "snapshotId": "27b2b1f260cef2b60a41",
+      "snapshotId": "735acea3f2d5c9185263",
       "provider": "CoinMarketCap",
       "endpoint": "/v5/real-world-assets/quotes/latest",
       "params": {
@@ -987,8 +987,8 @@
         "convert": "USD"
       },
       "httpStatus": 200,
-      "responseTimestamp": "2026-12-09T10:28:47.535Z",
-      "retrievedAt": "2026-12-09T10:28:47.211Z",
+      "responseTimestamp": "2026-12-09T11:43:42.490Z",
+      "retrievedAt": "2026-12-09T11:43:42.161Z",
       "cacheState": "cached",
       "fields": {
         "crypto_id": 36992,
@@ -996,14 +996,14 @@
         "issuer_id": "6878977dcbbf471de3366e85",
         "symbol": "NVDAX",
         "asset_type": "stock",
-        "token_price_usd": 128.47165066991928,
-        "source_update": "2026-12-09T10:28:12.088Z",
+        "token_price_usd": 128.94973447368469,
+        "source_update": "2026-12-09T11:43:11.488Z",
         "support": "direct"
       }
     },
     {
       "id": "cmc-38093",
-      "snapshotId": "27b2b1f260cef2b60a41",
+      "snapshotId": "735acea3f2d5c9185263",
       "provider": "CoinMarketCap",
       "endpoint": "/v5/real-world-assets/quotes/latest",
       "params": {
@@ -1011,8 +1011,8 @@
         "convert": "USD"
       },
       "httpStatus": 200,
-      "responseTimestamp": "2026-12-09T10:28:47.535Z",
-      "retrievedAt": "2026-12-09T10:28:47.211Z",
+      "responseTimestamp": "2026-12-09T11:43:42.490Z",
+      "retrievedAt": "2026-12-09T11:43:42.161Z",
       "cacheState": "cached",
       "fields": {
         "crypto_id": 38093,
@@ -1020,14 +1020,14 @@
         "issuer_id": "688ca4ccabae9b5b9fb3167a",
         "symbol": "NVDAon",
         "asset_type": "stock",
-        "token_price_usd": 128.4860762299228,
-        "source_update": "2026-12-09T10:28:12.088Z",
+        "token_price_usd": 128.94963761597467,
+        "source_update": "2026-12-09T11:43:11.488Z",
         "support": "direct"
       }
     },
     {
       "id": "cmc-37004",
-      "snapshotId": "27b2b1f260cef2b60a41",
+      "snapshotId": "735acea3f2d5c9185263",
       "provider": "CoinMarketCap",
       "endpoint": "/v5/real-world-assets/quotes/latest",
       "params": {
@@ -1035,8 +1035,8 @@
         "convert": "USD"
       },
       "httpStatus": 200,
-      "responseTimestamp": "2026-12-09T10:28:47.535Z",
-      "retrievedAt": "2026-12-09T10:28:47.211Z",
+      "responseTimestamp": "2026-12-09T11:43:42.490Z",
+      "retrievedAt": "2026-12-09T11:43:42.161Z",
       "cacheState": "cached",
       "fields": {
         "crypto_id": 37004,
@@ -1044,20 +1044,20 @@
         "issuer_id": "6878977dcbbf471de3366e85",
         "symbol": "TSLAX",
         "asset_type": "stock",
-        "token_price_usd": 357.31176345227476,
-        "source_update": "2026-12-09T10:28:12.075Z",
+        "token_price_usd": 357.2554741621271,
+        "source_update": "2026-12-09T11:43:11.469Z",
         "support": "direct"
       }
     },
     {
       "id": "input-values",
-      "snapshotId": "27b2b1f260cef2b60a41",
+      "snapshotId": "735acea3f2d5c9185263",
       "provider": "User-entered hypothetical portfolio / validated token valuation",
       "endpoint": null,
       "params": {},
       "httpStatus": null,
       "responseTimestamp": null,
-      "retrievedAt": "2026-12-09T10:29:36.630Z",
+      "retrievedAt": "2026-12-09T11:45:27.731Z",
       "cacheState": "request-local",
       "fields": {
         "portfolio": [
@@ -1091,13 +1091,13 @@
     },
     {
       "id": "calc-total",
-      "snapshotId": "27b2b1f260cef2b60a41",
+      "snapshotId": "735acea3f2d5c9185263",
       "provider": "ExposureGuard deterministic engine",
       "endpoint": null,
       "params": {},
       "httpStatus": null,
       "responseTimestamp": null,
-      "retrievedAt": "2026-12-09T10:29:36.630Z",
+      "retrievedAt": "2026-12-09T11:45:27.731Z",
       "cacheState": "request-local calculation",
       "formula": "sum of valued entered notionals and valid token quantity × token-specific price",
       "fields": {
@@ -1115,13 +1115,13 @@
     },
     {
       "id": "calc-asset-count",
-      "snapshotId": "27b2b1f260cef2b60a41",
+      "snapshotId": "735acea3f2d5c9185263",
       "provider": "ExposureGuard deterministic engine",
       "endpoint": null,
       "params": {},
       "httpStatus": null,
       "responseTimestamp": null,
-      "retrievedAt": "2026-12-09T10:29:36.630Z",
+      "retrievedAt": "2026-12-09T11:45:27.731Z",
       "cacheState": "request-local calculation",
       "formula": "count of distinct verified token reference rwa_id; excludes unresolved identities; not ETF constituent count",
       "fields": {
@@ -1139,13 +1139,13 @@
     },
     {
       "id": "calc-issuer-count",
-      "snapshotId": "27b2b1f260cef2b60a41",
+      "snapshotId": "735acea3f2d5c9185263",
       "provider": "ExposureGuard deterministic engine",
       "endpoint": null,
       "params": {},
       "httpStatus": null,
       "responseTimestamp": null,
-      "retrievedAt": "2026-12-09T10:29:36.630Z",
+      "retrievedAt": "2026-12-09T11:45:27.731Z",
       "cacheState": "request-local calculation",
       "formula": "count of distinct non-null issuer_id",
       "fields": {
@@ -1163,13 +1163,13 @@
     },
     {
       "id": "calc-new-underlying",
-      "snapshotId": "27b2b1f260cef2b60a41",
+      "snapshotId": "735acea3f2d5c9185263",
       "provider": "ExposureGuard deterministic engine",
       "endpoint": null,
       "params": {},
       "httpStatus": null,
       "responseTimestamp": null,
-      "retrievedAt": "2026-12-09T10:29:36.630Z",
+      "retrievedAt": "2026-12-09T11:45:27.731Z",
       "cacheState": "request-local calculation",
       "formula": "whether after has a known underlying exposure absent before",
       "fields": {
@@ -1187,13 +1187,13 @@
     },
     {
       "id": "calc-new-issuer",
-      "snapshotId": "27b2b1f260cef2b60a41",
+      "snapshotId": "735acea3f2d5c9185263",
       "provider": "ExposureGuard deterministic engine",
       "endpoint": null,
       "params": {},
       "httpStatus": null,
       "responseTimestamp": null,
-      "retrievedAt": "2026-12-09T10:29:36.630Z",
+      "retrievedAt": "2026-12-09T11:45:27.731Z",
       "cacheState": "request-local calculation",
       "formula": "whether destination issuer_id is absent from the current portfolio",
       "fields": {
@@ -1211,13 +1211,13 @@
     },
     {
       "id": "calc-underlying-0",
-      "snapshotId": "27b2b1f260cef2b60a41",
+      "snapshotId": "735acea3f2d5c9185263",
       "provider": "ExposureGuard deterministic engine",
       "endpoint": null,
       "params": {},
       "httpStatus": null,
       "responseTimestamp": null,
-      "retrievedAt": "2026-12-09T10:29:36.630Z",
+      "retrievedAt": "2026-12-09T11:45:27.731Z",
       "cacheState": "request-local calculation",
       "formula": "group USD / known portfolio USD × 100; change is percentage points; dimensions are separate",
       "fields": {
@@ -1233,13 +1233,13 @@
     },
     {
       "id": "calc-underlying-0-usd",
-      "snapshotId": "27b2b1f260cef2b60a41",
+      "snapshotId": "735acea3f2d5c9185263",
       "provider": "ExposureGuard deterministic engine",
       "endpoint": null,
       "params": {},
       "httpStatus": null,
       "responseTimestamp": null,
-      "retrievedAt": "2026-12-09T10:29:36.630Z",
+      "retrievedAt": "2026-12-09T11:45:27.731Z",
       "cacheState": "request-local calculation",
       "formula": "sum of direct contributions and supported dated ETF contributions; unresolved buckets preserved",
       "fields": {
@@ -1255,13 +1255,13 @@
     },
     {
       "id": "calc-underlying-1",
-      "snapshotId": "27b2b1f260cef2b60a41",
+      "snapshotId": "735acea3f2d5c9185263",
       "provider": "ExposureGuard deterministic engine",
       "endpoint": null,
       "params": {},
       "httpStatus": null,
       "responseTimestamp": null,
-      "retrievedAt": "2026-12-09T10:29:36.630Z",
+      "retrievedAt": "2026-12-09T11:45:27.731Z",
       "cacheState": "request-local calculation",
       "formula": "group USD / known portfolio USD × 100; change is percentage points; dimensions are separate",
       "fields": {
@@ -1276,13 +1276,13 @@
     },
     {
       "id": "calc-underlying-1-usd",
-      "snapshotId": "27b2b1f260cef2b60a41",
+      "snapshotId": "735acea3f2d5c9185263",
       "provider": "ExposureGuard deterministic engine",
       "endpoint": null,
       "params": {},
       "httpStatus": null,
       "responseTimestamp": null,
-      "retrievedAt": "2026-12-09T10:29:36.630Z",
+      "retrievedAt": "2026-12-09T11:45:27.731Z",
       "cacheState": "request-local calculation",
       "formula": "sum of direct contributions and supported dated ETF contributions; unresolved buckets preserved",
       "fields": {
@@ -1297,13 +1297,13 @@
     },
     {
       "id": "calc-underlying-2",
-      "snapshotId": "27b2b1f260cef2b60a41",
+      "snapshotId": "735acea3f2d5c9185263",
       "provider": "ExposureGuard deterministic engine",
       "endpoint": null,
       "params": {},
       "httpStatus": null,
       "responseTimestamp": null,
-      "retrievedAt": "2026-12-09T10:29:36.630Z",
+      "retrievedAt": "2026-12-09T11:45:27.731Z",
       "cacheState": "request-local calculation",
       "formula": "group USD / known portfolio USD × 100; change is percentage points; dimensions are separate",
       "fields": {
@@ -1318,13 +1318,13 @@
     },
     {
       "id": "calc-underlying-2-usd",
-      "snapshotId": "27b2b1f260cef2b60a41",
+      "snapshotId": "735acea3f2d5c9185263",
       "provider": "ExposureGuard deterministic engine",
       "endpoint": null,
       "params": {},
       "httpStatus": null,
       "responseTimestamp": null,
-      "retrievedAt": "2026-12-09T10:29:36.630Z",
+      "retrievedAt": "2026-12-09T11:45:27.731Z",
       "cacheState": "request-local calculation",
       "formula": "sum of direct contributions and supported dated ETF contributions; unresolved buckets preserved",
       "fields": {
@@ -1339,13 +1339,13 @@
     },
     {
       "id": "calc-issuer-0",
-      "snapshotId": "27b2b1f260cef2b60a41",
+      "snapshotId": "735acea3f2d5c9185263",
       "provider": "ExposureGuard deterministic engine",
       "endpoint": null,
       "params": {},
       "httpStatus": null,
       "responseTimestamp": null,
-      "retrievedAt": "2026-12-09T10:29:36.630Z",
+      "retrievedAt": "2026-12-09T11:45:27.731Z",
       "cacheState": "request-local calculation",
       "formula": "group USD / known portfolio USD × 100; change is percentage points; dimensions are separate",
       "fields": {
@@ -1360,13 +1360,13 @@
     },
     {
       "id": "calc-issuer-0-usd",
-      "snapshotId": "27b2b1f260cef2b60a41",
+      "snapshotId": "735acea3f2d5c9185263",
       "provider": "ExposureGuard deterministic engine",
       "endpoint": null,
       "params": {},
       "httpStatus": null,
       "responseTimestamp": null,
-      "retrievedAt": "2026-12-09T10:29:36.630Z",
+      "retrievedAt": "2026-12-09T11:45:27.731Z",
       "cacheState": "request-local calculation",
       "formula": "sum of direct contributions and supported dated ETF contributions; unresolved buckets preserved",
       "fields": {
@@ -1381,13 +1381,13 @@
     },
     {
       "id": "calc-issuer-1",
-      "snapshotId": "27b2b1f260cef2b60a41",
+      "snapshotId": "735acea3f2d5c9185263",
       "provider": "ExposureGuard deterministic engine",
       "endpoint": null,
       "params": {},
       "httpStatus": null,
       "responseTimestamp": null,
-      "retrievedAt": "2026-12-09T10:29:36.630Z",
+      "retrievedAt": "2026-12-09T11:45:27.731Z",
       "cacheState": "request-local calculation",
       "formula": "group USD / known portfolio USD × 100; change is percentage points; dimensions are separate",
       "fields": {
@@ -1403,13 +1403,13 @@
     },
     {
       "id": "calc-issuer-1-usd",
-      "snapshotId": "27b2b1f260cef2b60a41",
+      "snapshotId": "735acea3f2d5c9185263",
       "provider": "ExposureGuard deterministic engine",
       "endpoint": null,
       "params": {},
       "httpStatus": null,
       "responseTimestamp": null,
-      "retrievedAt": "2026-12-09T10:29:36.630Z",
+      "retrievedAt": "2026-12-09T11:45:27.731Z",
       "cacheState": "request-local calculation",
       "formula": "sum of direct contributions and supported dated ETF contributions; unresolved buckets preserved",
       "fields": {
@@ -1425,13 +1425,13 @@
     },
     {
       "id": "calc-issuer-2",
-      "snapshotId": "27b2b1f260cef2b60a41",
+      "snapshotId": "735acea3f2d5c9185263",
       "provider": "ExposureGuard deterministic engine",
       "endpoint": null,
       "params": {},
       "httpStatus": null,
       "responseTimestamp": null,
-      "retrievedAt": "2026-12-09T10:29:36.630Z",
+      "retrievedAt": "2026-12-09T11:45:27.731Z",
       "cacheState": "request-local calculation",
       "formula": "group USD / known portfolio USD × 100; change is percentage points; dimensions are separate",
       "fields": {
@@ -1446,13 +1446,13 @@
     },
     {
       "id": "calc-issuer-2-usd",
-      "snapshotId": "27b2b1f260cef2b60a41",
+      "snapshotId": "735acea3f2d5c9185263",
       "provider": "ExposureGuard deterministic engine",
       "endpoint": null,
       "params": {},
       "httpStatus": null,
       "responseTimestamp": null,
-      "retrievedAt": "2026-12-09T10:29:36.630Z",
+      "retrievedAt": "2026-12-09T11:45:27.731Z",
       "cacheState": "request-local calculation",
       "formula": "sum of direct contributions and supported dated ETF contributions; unresolved buckets preserved",
       "fields": {
@@ -1467,13 +1467,13 @@
     },
     {
       "id": "calc-asset_class-0",
-      "snapshotId": "27b2b1f260cef2b60a41",
+      "snapshotId": "735acea3f2d5c9185263",
       "provider": "ExposureGuard deterministic engine",
       "endpoint": null,
       "params": {},
       "httpStatus": null,
       "responseTimestamp": null,
-      "retrievedAt": "2026-12-09T10:29:36.630Z",
+      "retrievedAt": "2026-12-09T11:45:27.731Z",
       "cacheState": "request-local calculation",
       "formula": "group USD / known portfolio USD × 100; change is percentage points; dimensions are separate",
       "fields": {
@@ -1490,13 +1490,13 @@
     },
     {
       "id": "calc-asset_class-0-usd",
-      "snapshotId": "27b2b1f260cef2b60a41",
+      "snapshotId": "735acea3f2d5c9185263",
       "provider": "ExposureGuard deterministic engine",
       "endpoint": null,
       "params": {},
       "httpStatus": null,
       "responseTimestamp": null,
-      "retrievedAt": "2026-12-09T10:29:36.630Z",
+      "retrievedAt": "2026-12-09T11:45:27.731Z",
       "cacheState": "request-local calculation",
       "formula": "sum of direct contributions and supported dated ETF contributions; unresolved buckets preserved",
       "fields": {
@@ -1513,13 +1513,13 @@
     },
     {
       "id": "calc-asset_class-1",
-      "snapshotId": "27b2b1f260cef2b60a41",
+      "snapshotId": "735acea3f2d5c9185263",
       "provider": "ExposureGuard deterministic engine",
       "endpoint": null,
       "params": {},
       "httpStatus": null,
       "responseTimestamp": null,
-      "retrievedAt": "2026-12-09T10:29:36.630Z",
+      "retrievedAt": "2026-12-09T11:45:27.731Z",
       "cacheState": "request-local calculation",
       "formula": "group USD / known portfolio USD × 100; change is percentage points; dimensions are separate",
       "fields": {
@@ -1534,13 +1534,13 @@
     },
     {
       "id": "calc-asset_class-1-usd",
-      "snapshotId": "27b2b1f260cef2b60a41",
+      "snapshotId": "735acea3f2d5c9185263",
       "provider": "ExposureGuard deterministic engine",
       "endpoint": null,
       "params": {},
       "httpStatus": null,
       "responseTimestamp": null,
-      "retrievedAt": "2026-12-09T10:29:36.630Z",
+      "retrievedAt": "2026-12-09T11:45:27.731Z",
       "cacheState": "request-local calculation",
       "formula": "sum of direct contributions and supported dated ETF contributions; unresolved buckets preserved",
       "fields": {
@@ -1555,13 +1555,13 @@
     },
     {
       "id": "calc-coverage",
-      "snapshotId": "27b2b1f260cef2b60a41",
+      "snapshotId": "735acea3f2d5c9185263",
       "provider": "ExposureGuard deterministic engine",
       "endpoint": null,
       "params": {},
       "httpStatus": null,
       "responseTimestamp": null,
-      "retrievedAt": "2026-12-09T10:29:36.630Z",
+      "retrievedAt": "2026-12-09T11:45:27.731Z",
       "cacheState": "request-local calculation",
       "formula": "resolved USD / known portfolio USD × 100",
       "fields": {
@@ -1579,13 +1579,13 @@
     },
     {
       "id": "calc-unresolved",
-      "snapshotId": "27b2b1f260cef2b60a41",
+      "snapshotId": "735acea3f2d5c9185263",
       "provider": "ExposureGuard deterministic engine",
       "endpoint": null,
       "params": {},
       "httpStatus": null,
       "responseTimestamp": null,
-      "retrievedAt": "2026-12-09T10:29:36.630Z",
+      "retrievedAt": "2026-12-09T11:45:27.731Z",
       "cacheState": "request-local calculation",
       "formula": "sum of unresolved supported-model buckets, excluding unvalued quantity positions",
       "fields": {
@@ -1603,13 +1603,13 @@
     },
     {
       "id": "calc-unvalued-count",
-      "snapshotId": "27b2b1f260cef2b60a41",
+      "snapshotId": "735acea3f2d5c9185263",
       "provider": "ExposureGuard deterministic engine",
       "endpoint": null,
       "params": {},
       "httpStatus": null,
       "responseTimestamp": null,
-      "retrievedAt": "2026-12-09T10:29:36.630Z",
+      "retrievedAt": "2026-12-09T11:45:27.731Z",
       "cacheState": "request-local calculation",
       "formula": "count of quantities excluded because their individual quotes are missing, stale or invalid",
       "fields": {
@@ -1627,13 +1627,13 @@
     },
     {
       "id": "calc-underlying-hhi",
-      "snapshotId": "27b2b1f260cef2b60a41",
+      "snapshotId": "735acea3f2d5c9185263",
       "provider": "ExposureGuard deterministic engine",
       "endpoint": null,
       "params": {},
       "httpStatus": null,
       "responseTimestamp": null,
-      "retrievedAt": "2026-12-09T10:29:36.630Z",
+      "retrievedAt": "2026-12-09T11:45:27.731Z",
       "cacheState": "request-local calculation",
       "formula": "sum((resolved group USD / full known portfolio USD)^2); no redistribution of unresolved amounts",
       "fields": {
@@ -1651,13 +1651,13 @@
     },
     {
       "id": "calc-issuer-hhi",
-      "snapshotId": "27b2b1f260cef2b60a41",
+      "snapshotId": "735acea3f2d5c9185263",
       "provider": "ExposureGuard deterministic engine",
       "endpoint": null,
       "params": {},
       "httpStatus": null,
       "responseTimestamp": null,
-      "retrievedAt": "2026-12-09T10:29:36.630Z",
+      "retrievedAt": "2026-12-09T11:45:27.731Z",
       "cacheState": "request-local calculation",
       "formula": "sum((known issuer USD / full known portfolio USD)^2); unknown bucket excluded",
       "fields": {
@@ -1680,202 +1680,155 @@
     "Blockchain/platform relationships are unavailable in the used response and remain unknown."
   ],
   "dataState": "cached",
-  "retrievedAt": "2026-12-09T10:28:47.211Z",
+  "retrievedAt": "2026-12-09T11:43:42.161Z",
   "ai": {
     "state": "generated",
     "report": {
       "summary": {
-        "description": "Adding the proposed token deepens an existing underlying exposure while also bringing in a new issuer, since the destination reference asset is already held through another token. The underlying count is unchanged, so the trade-off is added issuer diversification within a single underlying position that becomes a larger share of known value.",
+        "description": "The proposed token adds exposure to an underlying already held, so the reference asset set is unchanged while the underlying weight rises. It also introduces a new issuer, adding a third known issuer and shifting issuer concentration.",
         "metric_ids": [
           "new-underlying",
-          "new-issuer",
-          "asset-count",
-          "issuer-count"
+          "new-issuer"
         ],
         "evidence_ids": [
           "calc-new-underlying",
-          "calc-new-issuer",
-          "calc-asset-count",
-          "calc-issuer-count"
+          "calc-new-issuer"
         ]
       },
       "findings": [
         {
-          "description": "No new reference underlying is introduced; the destination asset already appears in the snapshot. The same underlying now has a larger value and share of the known portfolio, while the other underlying positions keep their values but lose share because the denominator grows.",
+          "description": "The addition introduces no new reference underlying, so the unique underlying count stays the same while the existing share of that underlying grows and the other underlying allocations dilute. Underlying HHI declines slightly, which describes a concentration change rather than any risk reduction.",
           "metric_ids": [
             "new-underlying",
             "underlying-0",
-            "underlying-0-usd",
-            "underlying-1"
+            "underlying-1",
+            "underlying-hhi"
           ],
           "evidence_ids": [
             "calc-new-underlying",
             "calc-underlying-0",
-            "calc-underlying-0-usd",
-            "calc-underlying-1"
+            "calc-underlying-1",
+            "calc-underlying-hhi"
           ],
           "type": "underlying",
-          "title": "Underlying remains held, exposure grows"
+          "title": "Underlying exposure becomes more weighted to an existing asset"
         },
         {
-          "description": "The destination issuer is absent from the current snapshot, so issuer count rises. The new allocation is carved out of the existing issuer shares, which are unchanged in value but smaller as a share of the larger known portfolio.",
+          "description": "The destination issuer is absent from the current snapshot, so a new issuer appears and the known issuer count increases. The new issuer takes a share of the larger known portfolio, while the two existing issuer shares dilute and known issuer HHI falls, reflecting a spread across more issuers.",
           "metric_ids": [
             "new-issuer",
-            "issuer-count",
             "issuer-0",
-            "issuer-1"
-          ],
-          "evidence_ids": [
-            "calc-new-issuer",
-            "calc-issuer-count",
-            "calc-issuer-0",
-            "calc-issuer-1"
-          ],
-          "type": "issuer",
-          "title": "New issuer alongside existing allocations"
-        },
-        {
-          "description": "Known issuer HHI declines, a concentration change reflecting the spread across an additional known issuer rather than any judgement about risk. Unknown issuer amounts are excluded without renormalizing, and the portfolio total also grows.",
-          "metric_ids": [
-            "issuer-hhi",
-            "issuer-2-usd",
-            "issuer-2"
-          ],
-          "evidence_ids": [
-            "calc-issuer-hhi",
-            "calc-issuer-2-usd",
-            "calc-issuer-2"
-          ],
-          "type": "issuer",
-          "title": "Known issuer concentration shifts"
-        },
-        {
-          "description": "Known underlying HHI moves only slightly, consistent with two tokens sharing the same reference asset. This measures reference-asset concentration only and does not reflect token-level or wrapper-level differences.",
-          "metric_ids": [
-            "underlying-hhi",
-            "underlying-0"
-          ],
-          "evidence_ids": [
-            "calc-underlying-hhi",
-            "calc-underlying-0"
-          ],
-          "type": "underlying",
-          "title": "Known underlying concentration roughly steady"
-        },
-        {
-          "description": "The stock reference-asset class grows in value and share, while the commodity class keeps its value but a smaller share. Categories follow the reference asset type and are not a full constituent analysis.",
-          "metric_ids": [
-            "asset_class-0",
-            "asset_class-0-usd",
-            "asset_class-1"
-          ],
-          "evidence_ids": [
-            "calc-asset_class-0",
-            "calc-asset_class-0-usd",
-            "calc-asset_class-1"
-          ],
-          "type": "asset_class",
-          "title": "Reference asset class weight grows"
-        },
-        {
-          "description": "Resolved underlying coverage and unresolved value are unchanged, and no positions lack a valid valuation. Full resolution of amounts does not establish backing, ownership or liquidity.",
-          "metric_ids": [
-            "coverage",
-            "unresolved",
-            "unvalued-count"
-          ],
-          "evidence_ids": [
-            "calc-coverage",
-            "calc-unresolved",
-            "calc-unvalued-count"
-          ],
-          "type": "coverage",
-          "title": "Coverage unchanged in this snapshot"
-        }
-      ],
-      "trade_offs": [
-        {
-          "description": "Spreading across an additional known issuer changes issuer concentration, but the added capital goes to an underlying already held, so reference-asset concentration barely shifts. The two dimensions move differently and neither direction implies lower overall risk.",
-          "metric_ids": [
-            "new-issuer",
-            "new-underlying",
+            "issuer-1",
             "issuer-hhi"
           ],
           "evidence_ids": [
             "calc-new-issuer",
-            "calc-new-underlying",
+            "calc-issuer-0",
+            "calc-issuer-1",
             "calc-issuer-hhi"
           ],
           "type": "issuer",
-          "title": "Issuer spread versus same-underlying depth"
+          "title": "A new issuer enters the allocation"
+        },
+        {
+          "description": "With the addition, the stock reference class share rises while the commodity share dilutes, even though the commodity notional is unchanged. This is a mix shift in reference asset classes, not an assessment of the riskiness of either class.",
+          "metric_ids": [
+            "asset_class-0",
+            "asset_class-1"
+          ],
+          "evidence_ids": [
+            "calc-asset_class-0",
+            "calc-asset_class-1"
+          ],
+          "type": "asset_class",
+          "title": "Reference asset class mix shifts toward stock exposure"
+        }
+      ],
+      "trade_offs": [
+        {
+          "description": "The known portfolio value increases with the addition. The offsetting trade-off is higher weight in an already-held underlying alongside a lower known issuer HHI, so the issuer spread widens while underlying concentration in that reference asset grows.",
+          "metric_ids": [
+            "total",
+            "underlying-0-usd",
+            "issuer-hhi"
+          ],
+          "evidence_ids": [
+            "calc-total",
+            "calc-underlying-0-usd",
+            "calc-issuer-hhi"
+          ],
+          "type": "portfolio",
+          "title": "Larger known portfolio with more issuer spread"
         }
       ],
       "unknowns": [
         {
-          "description": "Blockchain and platform relationships for these tokens are not present in the used evidence and remain unknown. Findings describe allocation only, not settlement or custody arrangements.",
+          "description": "Resolved underlying coverage is complete and no value is unresolved in this snapshot, yet blockchain and platform relationships are unavailable, so token-level dependency and redemption features are not established.",
           "metric_ids": [
-            "coverage"
+            "coverage",
+            "unresolved"
           ],
           "evidence_ids": [
-            "calc-coverage"
+            "calc-coverage",
+            "calc-unresolved"
           ],
           "type": "coverage",
-          "title": "Chain and wrap details unavailable"
+          "title": "Wrapper and platform details remain unknown"
         }
       ],
       "research_questions": [
-        "What redemption terms and settlement venues apply to each token wrapper?",
-        "How do the two tokens referencing the same underlying asset differ in holder rights and fees?",
-        "Are the token-level issuer and reference-asset classifications independently verified?"
+        "What redemption terms and settlement mechanics apply to each issuer wrapper?",
+        "How do the tokens track their reference asset, and what tracking risk applies?",
+        "What platform or blockchain dependencies apply to each holding?"
       ],
       "limitations": [
         "Exposure is an estimate, not an assessment of every investment risk.",
-        "Reference sensitivity estimates do not establish legal ownership, backing, solvency or liquidity.",
-        "HHI values describe concentration of known amounts only and exclude unresolved amounts without renormalizing.",
-        "Asset categories follow the reference asset type, not a full constituent analysis.",
-        "Only one current hypothetical snapshot is in scope; no price or default forecasting is performed."
+        "Reference sensitivity estimates do not establish legal ownership, backing, solvency, or liquidity.",
+        "Asset categories follow the reference asset type and are not a full constituent analysis.",
+        "Blockchain and platform metadata are unavailable and remain unknown.",
+        "HHI figures describe concentration only and exclude unresolved amounts without renormalizing."
       ]
     },
     "reason": null,
     "execution": [
       {
         "step": "Backend valuation, identity resolution and deterministic comparison completed",
-        "completedAt": "2026-12-09T10:29:36.657Z"
+        "completedAt": "2026-12-09T11:45:27.732Z"
       },
       {
         "step": "Read-only tool executed: resolve_rwa_token",
-        "completedAt": "2026-12-09T10:29:38.184Z"
+        "completedAt": "2026-12-09T11:45:28.761Z"
+      },
+      {
+        "step": "Read-only tool executed: get_related_tokens",
+        "completedAt": "2026-12-09T11:45:28.761Z"
       },
       {
         "step": "Read-only tool executed: get_portfolio_snapshot",
-        "completedAt": "2026-12-09T10:29:38.184Z"
+        "completedAt": "2026-12-09T11:45:28.761Z"
       },
       {
         "step": "Read-only tool executed: get_exposure_breakdown",
-        "completedAt": "2026-12-09T10:29:38.184Z"
-      },
-      {
-        "step": "Read-only tool executed: get_exposure_breakdown",
-        "completedAt": "2026-12-09T10:29:38.184Z"
+        "completedAt": "2026-12-09T11:45:28.761Z"
       },
       {
         "step": "DeepSeek Flash response received (attempt 1)",
-        "completedAt": "2026-12-09T10:29:43.747Z"
+        "completedAt": "2026-12-09T11:45:32.896Z"
       },
       {
         "step": "Schema, snapshot ownership, relevant citations and narrative constraints validated",
-        "completedAt": "2026-12-09T10:29:43.750Z"
+        "completedAt": "2026-12-09T11:45:32.896Z"
       }
     ],
     "usage": {
-      "promptTokens": 8079,
-      "completionTokens": 1048,
-      "totalTokens": 9127
+      "promptTokens": 8200,
+      "completionTokens": 755,
+      "totalTokens": 8955
     },
     "returnedModel": "deepseek-flash"
   },
   "model": "deepseek-flash",
   "cached": false,
-  "generatedAt": "2026-12-09T10:29:43.751Z",
+  "generatedAt": "2026-12-09T11:45:32.896Z",
   "disclosure": "Relevant hypothetical portfolio values, token identities, calculated metrics and evidence were sent to DeepSeek. No wallet, personal identity or credentials are included."
 }

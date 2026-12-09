@@ -4,7 +4,13 @@
 
 A portfolio-aware RWA pre-trade research application. CoinMarketCap establishes token → underlying → issuer relationships. A deterministic engine calculates exposure; DeepSeek Flash investigates and explains the actual scenario with traceable evidence. No wallet, account login or trade execution.
 
-![Actual production application and DeepSeek report](docs/screenshots/real-only-report.png)
+![ExposureGuard guided product workflow](docs/screenshots/product-home-1440.png)
+
+## Start a comparison
+
+Choose **Try a sample portfolio** or **Add my holdings**, enter a proposed purchase or switch, then select **Compare before & after**. Start with the plain-language asset/issuer summary; advanced figures and source details are expandable. The in-app **Help** link opens the three-step guide and glossary. A full English user guide is available at `/guide`. Example loads, edits, deletions and clearing all support **Undo**.
+
+AI is optional: review the disclosure and choose **Explain this comparison** when useful. Changing trade inputs marks the comparison out of date and hides its AI panel until you update the results. Ordinary onboarding and edits never trigger an AI request.
 
 ## A focused problem
 
@@ -27,7 +33,7 @@ Different token wrappers can reference the same stock. Different assets can shar
 
 ## Main AI demonstration
 
-Click **Load AI example: NVIDIA + Tesla + gold**, then analyze adding $2,000 NVDAon.
+Click **Try a sample portfolio**, then analyze adding $2,000 NVDAon.
 
 | Measure | Before | After |
 |---|---:|---:|
@@ -39,9 +45,9 @@ Click **Load AI example: NVIDIA + Tesla + gold**, then analyze adding $2,000 NVD
 
 The initial positions are $3,000 NVDAx, $2,000 TSLAx and $5,000 PAXG. NVIDIA rises **11.6667 percentage points** while a new issuer is introduced. This is a trade-off, not a recommendation or proof of lower overall risk.
 
-Check the provider disclosure, then select **Analyze with AI**. Figures are rendered from backend metric IDs; model prose is qualitative. Expand supporting evidence and the real execution record. Optional investigation allows one planning round and at most four read-only tool calls.
+Check the provider disclosure, then select **Explain this comparison**. Figures are rendered from backend metric IDs; model prose is qualitative. Expand supporting evidence and the real execution record. Optional investigation allows one planning round and at most four read-only tool calls.
 
-The original **Load example portfolio** preserves the ETF demonstration: $4,000 NVDAx + $4,000 SPYon + $2,000 PAXG. NVIDIA goes from 42.028% to 51.69% when adding $2,000 NVDAon. Replacing $2,000 NVDAx instead preserves NVIDIA exposure and moves Ondo allocation 40% → 60%.
+The original **Explore the ETF overlap example** preserves the ETF demonstration: $4,000 NVDAx + $4,000 SPYon + $2,000 PAXG. NVIDIA goes from 42.028% to 51.69% when adding $2,000 NVDAon. Replacing $2,000 NVDAx instead preserves NVIDIA exposure and moves Ondo allocation 40% → 60%.
 
 ## Run locally
 

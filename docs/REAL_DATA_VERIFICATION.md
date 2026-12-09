@@ -1,6 +1,6 @@
 # Production verification with actual providers
 
-Verified on 9 December 2026 at 18:30 Vietnam time. The application now has a real-only market-data policy. Previous automatic demo-catalog initialization and the analyst route's demo fallback were removed. Market-data fixtures live under tests/fixtures and have no application import path.
+First verified on 9 December 2026 at 18:30 Vietnam time, then re-run successfully after the guided product UX update. The latest exact timestamp is recorded in evidence/real-system-verification.json. The application has a real-only market-data policy. Previous automatic demo-catalog initialization and the analyst route's demo fallback were removed. Market-data fixtures live under tests/fixtures and have no application import path.
 
 ## Actual verification
 

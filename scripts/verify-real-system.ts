@@ -102,20 +102,21 @@ try {
       requests.push({ path: new URL(r.url()).pathname, status: r.status() });
   });
   await page.goto(base);
-  await expect(page.getByRole('button', { name: 'Load AI example:' })).toBeEnabled();
+  await expect(page.getByTestId('try-example').first()).toBeEnabled();
   await expect(page.locator('.data-strip')).toContainText('CoinMarketCap RWA');
-  await page.getByRole('button', { name: 'Load AI example:' }).click();
-  await page.getByRole('button', { name: 'Analyze transaction' }).click();
+  await page.getByTestId('try-example').first().click();
+  await page.getByTestId('compare-trade').click();
   await expect(page.locator('#impact')).toContainText('41.67%');
   await expect(page.locator('#impact')).toContainText('+11.67 pp');
   record('Real browser golden add-capital scenario');
-  await page.getByLabel('Send the relevant hypothetical portfolio').check();
-  await page.getByLabel('Investigate relationships with read-only tools').check();
+  await page.getByTestId('ai-consent').check();
+  await page.getByTestId('ai-options').locator('summary').click();
+  await page.getByTestId('ai-investigate').check();
   const pending = page.waitForResponse(
     (r) => r.url().endsWith('/api/analyst') && r.request().method() === 'POST',
     { timeout: 65000 },
   );
-  await page.getByRole('button', { name: 'Analyze with AI', exact: true }).click();
+  await page.getByTestId('ai-explain').click();
   const aiResponse = await pending;
   assert.equal(aiResponse.status(), 200);
   const report = await aiResponse.json();
@@ -180,25 +181,25 @@ try {
   const aiCount = requests.filter((r) => r.path === '/api/analyst').length;
   await page.reload();
   await expect(page.getByLabel('USD value for NVDAX')).toHaveValue('3000');
-  await expect(page.getByRole('button', { name: 'Load AI example:' })).toBeEnabled();
+  await expect(page.getByTestId('try-example').first()).toBeEnabled();
   assert.equal(requests.filter((r) => r.path === '/api/analyst').length, aiCount);
   record('Portfolio persists; reload makes no automatic paid AI request');
-  await page.getByRole('button', { name: 'Replace position', exact: true }).click();
+  await page.getByRole('button', { name: 'Switch a holding', exact: true }).click();
   await page.getByLabel('Position to reduce').selectOption('ai-nvidia');
-  await page.getByRole('button', { name: 'Analyze transaction' }).click();
+  await page.getByTestId('compare-trade').click();
   await expect(page.locator('#impact')).toContainText('Same underlying exposure');
   await expect(page.locator('#impact')).toContainText('$10,000');
   await expect(page.locator('#impact')).toContainText('30.00%');
   const download = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Export report' }).click();
+  await page.getByRole('button', { name: 'Download report' }).click();
   const { readFile } = await import('node:fs/promises');
   const exported = JSON.parse(await readFile((await (await download).path())!, 'utf8'));
   assert.ok(['live', 'cached'].includes(exported.sources.dataState));
   assert.equal(exported.after.totalValueUsd, 10000);
   record('Real-catalog replacement and exported provenance');
 
-  await page.getByRole('button', { name: 'Load example portfolio' }).first().click();
-  await page.getByRole('button', { name: 'Analyze transaction' }).click();
+  await page.getByTestId('load-etf-example').click();
+  await page.getByTestId('compare-trade').click();
   await expect(page.locator('#impact')).toContainText('51.69%');
   await expect(page.locator('#impact')).toContainText('72.76%');
   record(
@@ -240,8 +241,8 @@ try {
   const loaded = entry.waitForResponse((r) => r.url().endsWith('/api/quotes'));
   await entry.goto(base);
   const entryCatalog = requireRealCatalog(await (await loaded).json());
-  await expect(entry.getByRole('button', { name: 'Load AI example:' })).toBeEnabled();
-  await entry.getByRole('button', { name: 'Build my portfolio' }).click();
+  await expect(entry.getByTestId('try-example').first()).toBeEnabled();
+  await entry.getByTestId('build-portfolio').click();
   const form = entry.locator('.add-form');
   await form.getByLabel('Position token', { exact: true }).selectOption('4705');
   await form.getByLabel('Position input mode').selectOption('quantity');
@@ -319,8 +320,8 @@ try {
   const failurePage = await fail.newPage();
   await failurePage.goto('http://127.0.0.1:3002');
   await expect(failurePage.locator('.data-strip')).toContainText('CMC unavailable');
-  await expect(failurePage.getByRole('button', { name: 'Load AI example:' })).toBeDisabled();
-  await expect(failurePage.getByRole('button', { name: 'Analyze transaction' })).toBeDisabled();
+  await expect(failurePage.getByTestId('try-example').first()).toBeDisabled();
+  await expect(failurePage.getByTestId('compare-trade')).toBeDisabled();
   const blocked = await fail.request.post('http://127.0.0.1:3002/api/analyst', {
     data: {
       positions: aiExamplePositions,
@@ -343,11 +344,11 @@ try {
   const noAi = await browser.newContext();
   const noAiPage = await noAi.newPage();
   await noAiPage.goto('http://127.0.0.1:3002');
-  await expect(noAiPage.getByRole('button', { name: 'Load AI example:' })).toBeEnabled();
-  await noAiPage.getByRole('button', { name: 'Load AI example:' }).click();
-  await noAiPage.getByRole('button', { name: 'Analyze transaction' }).click();
-  await noAiPage.getByLabel('Send the relevant hypothetical portfolio').check();
-  await noAiPage.getByRole('button', { name: 'Analyze with AI', exact: true }).click();
+  await expect(noAiPage.getByTestId('try-example').first()).toBeEnabled();
+  await noAiPage.getByTestId('try-example').first().click();
+  await noAiPage.getByTestId('compare-trade').click();
+  await noAiPage.getByTestId('ai-consent').check();
+  await noAiPage.getByTestId('ai-explain').click();
   await expect(noAiPage.locator('#ai-analyst')).toContainText('AI_KEY_NOT_CONFIGURED');
   await expect(noAiPage.locator('#impact')).toContainText('+11.67 pp');
   await expect(noAiPage.getByRole('heading', { name: 'Decision summary' })).toHaveCount(0);
