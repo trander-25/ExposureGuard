@@ -1,3 +1,4 @@
+import { openDetails, chooseToken } from './browser-actions.mjs';
 import nextEnv from '@next/env';
 import { chromium, expect as baseExpect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
@@ -103,7 +104,7 @@ try {
   });
   await page.goto(base);
   await expect(page.getByTestId('try-example').first()).toBeEnabled();
-  await expect(page.locator('.data-strip')).toContainText('CoinMarketCap RWA');
+  await expect(page.locator('.data-strip')).toContainText('CoinMarketCap');
   await page.getByTestId('try-example').first().click();
   await page.getByTestId('compare-trade').click();
   await expect(page.locator('#impact')).toContainText('41.67%');
@@ -153,10 +154,10 @@ try {
     finalCompletionUsage: report.ai.usage,
     tools,
   });
-  await expect(page.getByRole('heading', { name: 'Decision summary' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'What changed?', exact: true })).toBeVisible();
   await page.locator('.ai-summary').scrollIntoViewIfNeeded();
   await page.screenshot({ path: 'docs/screenshots/real-only-report.png' });
-  await page.getByRole('button', { name: 'Inspect summary evidence' }).click();
+  await page.getByTestId('insight-sources').click();
   await expect(page.locator('#ai-evidence-detail')).toContainText(report.snapshotId);
   for (const width of [1440, 390, 320]) {
     await page.setViewportSize({ width, height: width < 500 ? 844 : 1000 });
@@ -165,7 +166,7 @@ try {
       false,
     );
     if (width === 390) {
-      await page.getByRole('button', { name: 'Close evidence' }).click();
+      await page.getByRole('button', { name: 'Close sources' }).click();
       await page.locator('.ai-summary').scrollIntoViewIfNeeded();
       await page.screenshot({ path: 'docs/screenshots/real-only-mobile.png' });
     }
@@ -198,6 +199,7 @@ try {
   assert.equal(exported.after.totalValueUsd, 10000);
   record('Real-catalog replacement and exported provenance');
 
+  await openDetails(page, '#detailed-analysis');
   await page.getByTestId('load-etf-example').click();
   await page.getByTestId('compare-trade').click();
   await expect(page.locator('#impact')).toContainText('51.69%');
@@ -242,12 +244,13 @@ try {
   await entry.goto(base);
   const entryCatalog = requireRealCatalog(await (await loaded).json());
   await expect(entry.getByTestId('try-example').first()).toBeEnabled();
+  await entry.getByRole('button', { name: 'Clear portfolio', exact: true }).click();
   await entry.getByTestId('build-portfolio').click();
   const form = entry.locator('.add-form');
-  await form.getByLabel('Position token', { exact: true }).selectOption('4705');
-  await form.getByLabel('Position input mode').selectOption('quantity');
-  await form.getByLabel('Token quantity', { exact: true }).fill('2');
-  await form.getByRole('button', { name: 'Add to portfolio' }).click();
+  await chooseToken(entry, 'Token you own', 'PAXG');
+  await form.getByLabel('Value or quantity').selectOption('quantity');
+  await form.getByLabel('Number of tokens', { exact: true }).fill('2');
+  await form.getByRole('button', { name: 'Save holding' }).click();
   await expect(entry.getByLabel('Quantity for PAXG')).toHaveValue('2');
   const quote = entryCatalog.tokens.find((t) => t.cryptoId === 4705)!;
   assert.ok(quote.marketPriceUsd && quote.sourceTimestamp);
@@ -258,11 +261,11 @@ try {
       maximumFractionDigits: 0,
     }).format(2 * quote.marketPriceUsd),
   );
-  await entry.getByRole('button', { name: 'Add position', exact: true }).click();
-  await form.getByLabel('Position input mode').selectOption('usd');
-  await form.getByLabel('Position token', { exact: true }).selectOption('36992');
-  await form.getByLabel('Position value (USD)').fill('3000');
-  await form.getByRole('button', { name: 'Add to portfolio' }).click();
+  await entry.getByRole('button', { name: 'Add holding', exact: true }).click();
+  await form.getByLabel('Value or quantity').selectOption('usd');
+  await chooseToken(entry, 'Token you own', 'NVDAX');
+  await form.getByLabel('Holding value (USD)').fill('3000');
+  await form.getByRole('button', { name: 'Save holding' }).click();
   await expect(entry.getByLabel('USD value for NVDAX')).toHaveValue('3000');
   await entry.getByLabel('USD value for NVDAX').fill('3100');
   await entry.getByLabel('USD value for NVDAX').press('Tab');
@@ -319,9 +322,14 @@ try {
   const fail = await browser.newContext();
   const failurePage = await fail.newPage();
   await failurePage.goto('http://127.0.0.1:3002');
-  await expect(failurePage.locator('.data-strip')).toContainText('CMC unavailable');
+  await expect(failurePage.locator('.data-strip')).toContainText('Market data unavailable');
   await expect(failurePage.getByTestId('try-example').first()).toBeDisabled();
   await expect(failurePage.getByTestId('compare-trade')).toBeDisabled();
+  assert.equal(
+    await failurePage.evaluate(() => localStorage.getItem('exposure-guard:portfolio:v1')),
+    null,
+  );
+  await expect(failurePage.locator('.position-row')).toHaveCount(0);
   const blocked = await fail.request.post('http://127.0.0.1:3002/api/analyst', {
     data: {
       positions: aiExamplePositions,
@@ -351,7 +359,12 @@ try {
   await noAiPage.getByTestId('ai-explain').click();
   await expect(noAiPage.locator('#ai-analyst')).toContainText('AI_KEY_NOT_CONFIGURED');
   await expect(noAiPage.locator('#impact')).toContainText('+11.67 pp');
-  await expect(noAiPage.getByRole('heading', { name: 'Decision summary' })).toHaveCount(0);
+  await expect(noAiPage.getByRole('button', { name: 'Retry insights' })).toBeVisible();
+  await noAiPage.locator('#ai-analyst').scrollIntoViewIfNeeded();
+  await noAiPage.screenshot({ path: 'docs/screenshots/commercial-ai-unavailable.png' });
+  await expect(noAiPage.getByRole('heading', { name: 'What changed?', exact: true })).toHaveCount(
+    0,
+  );
   record(
     'Actual missing-DeepSeek production configuration preserves real-CMC calculations without fake AI',
   );

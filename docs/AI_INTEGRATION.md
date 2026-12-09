@@ -2,6 +2,8 @@
 
 The existing Next.js backend performs valuation, identity resolution and all financial calculations before contacting DeepSeek. Client-supplied exposure reports, prices, model names and arbitrary URLs are never accepted as authoritative input.
 
+The refined workspace can include an explanation in Analyze investment after the user checks the explicit DeepSeek consent option. A request counter and exact scenario fingerprint authorize that one action only. Edits, background refreshes and returning to previous field values cannot silently repeat the request. Deterministic results appear first; the concise AI view uses three sections, with all findings/research/tools still accessible through secondary interactions. The server contract, model, budgets, citation validation and fallback remain unchanged.
+
 The analyst route now requires real, nonempty CMC catalog provenance with response/retrieval times within fifteen minutes before accessing the model or cached reports. Failed CMC access returns 503; no identity fixture is substituted and no AI request is started. The frontend follows the same real-only policy. See REAL_DATA_VERIFICATION.md for the fifteen actual-provider production checks.
 
 ## Configuration and genuine verification

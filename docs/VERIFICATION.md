@@ -2,9 +2,11 @@
 
 Run date: 2026-12-09. This file reports actual checks and distinguishes local readiness from external submission.
 
+Latest final-product refinement: **12 product UX, 12 commercial UI and 15 real-system checks passed** on production with actual CMC/DeepSeek. The first visit initializes verified starter inputs; persisted edits, explicit empty portfolios, older storage and malformed stored content are protected. The main action is Analyze investment. Investor-facing copy, readable type, real AI pending/results/failure, source disclosures, five widths and a 200% zoom-equivalent layout were checked. See [Final product polish](FINAL_PRODUCT_POLISH.md). The financial engine and validation are unchanged; analyst prompt/repair instructions were tightened after an observed provider schema rejection.
+
 Latest policy and audit: automatic demo fallback has been removed. **15 real-system checks passed** against actual CMC/DeepSeek and production browsers, including independently verified identities and genuine missing-credential failure servers. See [real-data verification](REAL_DATA_VERIFICATION.md) and evidence/real-system-verification.json. The older automated counts below are historical; mocked suites were not invoked as proof of the new real-provider audit.
 
-The subsequent guided-product update passed **eight actual-provider UX checks** and a repeat of all fifteen real-system checks on the new production build. It covers help/guide access, three-step navigation, all Undo actions, trade preview, stale-result handling, five responsive widths, desktop/mobile Axe checks and no automatic AI calls. See [product UX](PRODUCT_UX.md) and evidence/product-usability-verification.json.
+The earlier guided-product update passed **eight actual-provider UX checks** and a repeat of all fifteen real-system checks on the new production build. It covers help/guide access, three-step navigation, all Undo actions, trade preview, stale-result handling, five responsive widths, desktop/mobile Axe checks and no automatic AI calls. See [product UX](PRODUCT_UX.md) and evidence/product-usability-verification.json.
 
 ## Financial/API tests
 

@@ -3,9 +3,11 @@
 ## Current phase
 Local AI upgrade and production verification complete. External publication remains outstanding.
 
+Final product refinement: automatic CMC-verified Starter portfolio on first visit, preserved saved portfolios (including empty), Analyze investment, concise Investment insights, secondary Data sources and no public development/hackathon language. **12 product UX + 12 commercial UI + 15 real-system checks pass** against production with real providers. See docs/FINAL_PRODUCT_POLISH.md. Financial calculations and evidence validation were preserved; analyst prompt/repair instructions now enforce a more concise report after an observed provider schema rejection.
+
 Latest audit: **15 real-system checks passed** with actual CMC/DeepSeek requests and production browsers; no response mocking or request interception. Automatic demo fallback was removed from both frontend and analyst API. See docs/REAL_DATA_VERIFICATION.md and evidence/real-system-verification.json. Historical automated counts below describe the prior AI upgrade, not this live audit.
 
-Product UX update: English guided workflow, contextual forms, reversible portfolio changes, plain-language takeaways, expandable advanced details and /guide implemented. **Eight actual-provider UX checks pass**, followed by another successful full fifteen-check real-system run. See docs/PRODUCT_UX.md and evidence/product-usability-verification.json.
+Earlier product UX update: English guided workflow, contextual forms, reversible portfolio changes, plain-language takeaways, expandable advanced details and /guide implemented. **Eight actual-provider UX checks pass**, followed by another successful full fifteen-check real-system run. See docs/PRODUCT_UX.md and evidence/product-usability-verification.json.
 
 ## Completed
 - Upgrade baseline: existing 64 tests passed before changes; prior production build was verified.

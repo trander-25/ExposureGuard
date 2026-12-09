@@ -1,3 +1,4 @@
+import { openDetails } from './browser-actions.mjs';
 import { chromium } from '@playwright/test';
 import assert from 'node:assert/strict';
 import { mkdir, writeFile, unlink } from 'node:fs/promises';
@@ -54,19 +55,22 @@ try {
     ),
   );
   assert.equal(report.ai?.state, 'generated', `Real UI analyst returned ${report.ai?.reason}`);
-  await page.getByRole('heading', { name: 'Decision summary' }).waitFor();
+  await page.getByRole('heading', { name: 'What changed?', exact: true }).waitFor();
   await page.locator('.ai-summary').scrollIntoViewIfNeeded();
   await page.screenshot({ path: 'docs/screenshots/ai-report.png' });
   await hold(25);
+  await openDetails(page, '.ai-report-details');
   await page.locator('.ai-execution > summary').click();
   await page.locator('.ai-execution').scrollIntoViewIfNeeded();
   await page.screenshot({ path: 'docs/screenshots/ai-execution.png' });
   await hold(10);
-  await page.getByRole('button', { name: 'Inspect summary evidence' }).click();
+  await page.getByTestId('insight-sources').click();
   await page.locator('#ai-evidence-detail').scrollIntoViewIfNeeded();
   await page.screenshot({ path: 'docs/screenshots/ai-evidence.png' });
   await hold(15);
+  await openDetails(page, '#detailed-analysis');
   await page.locator('.identity-section').scrollIntoViewIfNeeded();
+  await openDetails(page, '#detailed-analysis');
   await page.locator('.identity-row').first().getByRole('button').last().click();
   await page.screenshot({ path: 'docs/screenshots/ai-identity.png' });
   await hold(10);

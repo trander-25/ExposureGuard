@@ -6,10 +6,12 @@ import '@fontsource/ibm-plex-mono/400.css';
 import './globals.css';
 import './ai.css';
 import './usability.css';
+import './workspace.css';
+import './design-system.css';
 export const metadata: Metadata = {
-  title: 'ExposureGuard AI — See the exposure behind every token.',
+  title: 'ExposureGuard — Portfolio exposure',
   description:
-    'See how your next RWA trade changes your underlying asset exposure and issuer concentration. Built with the CoinMarketCap RWA API.',
+    'Understand the assets and issuers behind your token portfolio. Compare a hypothetical investment before you buy.',
   openGraph: {
     title: 'ExposureGuard AI',
     description: 'See the exposure behind every token.',

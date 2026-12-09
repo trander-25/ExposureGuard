@@ -1,11 +1,12 @@
 'use client';
-import { useState } from 'react';
-import { BrainCircuit, ArrowRight, Check, FileSearch, Loader2 } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ArrowRight, FileSearch, Loader2 } from 'lucide-react';
 import type { PortfolioPosition, SimulationResult } from '@/lib/exposure/types';
 import type { Trade } from '@/lib/exposure/simulation';
 import type { AiReport, Evidence, Finding, Metric } from '@/lib/ai/contracts';
 import { money, percent, pp, dateTime } from '@/lib/formatting';
-type Response = {
+
+type AnalysisResponse = {
   snapshotId: string;
   result: SimulationResult;
   metrics: Metric[];
@@ -24,256 +25,302 @@ type Response = {
 };
 const questions = [
   ['trade-offs', 'Explain the main trade-offs'],
-  ['underlying-overlap', 'Does this purchase add a new underlying?'],
+  ['underlying-overlap', 'Does this add a new underlying asset?'],
   ['issuer-dependence', 'How does issuer dependence change?'],
   ['token-versus-asset', 'Why can different tokens track the same asset?'],
   ['missing-data', 'What is missing from this analysis?'],
 ] as const;
+
 export function AnalystPanel({
   positions,
   trade,
+  autoRequestId,
 }: {
   positions: PortfolioPosition[];
   trade: Trade;
+  autoRequestId?: number;
 }) {
   const [objective, setObjective] = useState('trade-offs');
-  const [consent, setConsent] = useState(false);
+  const [consent, setConsent] = useState(!!autoRequestId);
   const [investigate, setInvestigate] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<Response | null>(null);
+  const [result, setResult] = useState<AnalysisResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [evidenceIds, setEvidenceIds] = useState<string[]>([]);
-  async function analyze(event: React.FormEvent) {
-    event.preventDefault();
-    if (!consent || loading) return;
-    setLoading(true);
-    setError(null);
-    setResult(null);
-    setEvidenceIds([]);
-    try {
-      const response = await fetch('/api/analyst', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ positions, trade, objective, consent: true, investigate }),
-        signal: AbortSignal.timeout(60000),
-      });
-      const body = await response.json();
-      if (!response.ok) throw new Error(body.error || 'AI analysis is unavailable.');
-      setResult(body);
-    } catch (e) {
-      setError(
-        e instanceof Error && !/timeout|abort/i.test(e.name)
-          ? e.message
-          : 'The AI request timed out. The deterministic comparison above remains available.',
-      );
-    } finally {
-      setLoading(false);
+  const pending = useRef(false);
+  const started = useRef<number | undefined>(undefined);
+  const runAnalysis = useCallback(
+    async (authorized: boolean) => {
+      if (!authorized || pending.current) return;
+      pending.current = true;
+      setLoading(true);
+      setError(null);
+      setResult(null);
+      setEvidenceIds([]);
+      try {
+        const response = await fetch('/api/analyst', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ positions, trade, objective, consent: true, investigate }),
+          signal: AbortSignal.timeout(60000),
+        });
+        const body = await response.json();
+        if (!response.ok) throw new Error(body.error || 'The explanation is unavailable.');
+        setResult(body);
+      } catch (e) {
+        setError(
+          e instanceof Error && !/timeout|abort/i.test(e.name)
+            ? e.message
+            : 'The AI request timed out. Your comparison above is still available.',
+        );
+      } finally {
+        pending.current = false;
+        setLoading(false);
+      }
+    },
+    [positions, trade, objective, investigate],
+  );
+  useEffect(() => {
+    // A one-shot authorization is created only by the user's Analyze exposure action.
+    if (autoRequestId && started.current !== autoRequestId) {
+      started.current = autoRequestId;
+      void runAnalysis(true);
     }
-  }
+  }, [autoRequestId, runAnalysis]);
+
   function showEvidence(ids: string[]) {
     setEvidenceIds(ids);
     setTimeout(
       () =>
         document
           .getElementById('ai-evidence-detail')
-          ?.scrollIntoView({ behavior: 'smooth', block: 'center' }),
+          ?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }),
       20,
     );
   }
-  function block(finding: Finding, index: number) {
+  function citations(ids: string[], summary = false) {
     return (
-      <article key={`${finding.title}-${index}`} className="ai-finding">
-        <span className="badge neutral">{finding.type.replaceAll('_', ' ')}</span>
-        <h4>{finding.title}</h4>
-        <p>{finding.description}</p>
-        <div className="ai-metric-chips">
-          {finding.metric_ids.map((id) => {
-            const metric = result!.metrics.find((m) => m.id === id)!;
-            return (
-              <div key={id}>
-                <span>{metric.label}</span>
-                <strong>
-                  {formatMetric(metric, metric.before)} <ArrowRight size={12} />{' '}
-                  {formatMetric(metric, metric.after)}
-                </strong>
-                {metric.unit === 'percent' && <small>{pp(metric.change)}</small>}
-              </div>
-            );
-          })}
-        </div>
-        <button
-          className="button quiet evidence-action"
-          onClick={() => showEvidence(finding.evidence_ids)}
-        >
-          <FileSearch size={14} /> Inspect supporting evidence
-        </button>
+      <button
+        type="button"
+        className="button quiet evidence-action"
+        data-testid={summary ? 'insight-sources' : undefined}
+        onClick={() => showEvidence(ids)}
+      >
+        <FileSearch size={14} /> View sources
+      </button>
+    );
+  }
+  function metrics(ids: string[]) {
+    return (
+      <div className="ai-metric-chips">
+        {ids.map((id) => {
+          const metric = result?.metrics.find((m) => m.id === id);
+          return metric ? (
+            <div key={id}>
+              <span>
+                {metric.id === 'new-underlying'
+                  ? 'New underlying asset'
+                  : metric.id === 'new-issuer'
+                    ? 'New issuer'
+                    : metric.label}
+              </span>
+              <strong>
+                {metric.unit !== 'boolean' && (
+                  <>
+                    {formatMetric(metric, metric.before)} <ArrowRight size={12} />{' '}
+                  </>
+                )}
+                {formatMetric(metric, metric.after)}
+              </strong>
+              {metric.unit === 'percent' && <small>{pp(metric.change)}</small>}
+            </div>
+          ) : null;
+        })}
+      </div>
+    );
+  }
+  function finding(item: Finding, index: number) {
+    return (
+      <article key={`${item.title}-${index}`} className="ai-finding">
+        <h4>{item.title}</h4>
+        <p>{item.description}</p>
+        {metrics(item.metric_ids)}
+        {citations(item.evidence_ids)}
       </article>
     );
   }
+  const controls = (
+    <form
+      className="analyst-form"
+      onSubmit={(e) => {
+        e.preventDefault();
+        void runAnalysis(consent);
+      }}
+    >
+      <label className="ai-consent">
+        <input
+          data-testid="ai-consent"
+          type="checkbox"
+          required
+          checked={consent}
+          onChange={(e) => setConsent(e.target.checked)}
+        />
+        Send this hypothetical portfolio and investment to DeepSeek to generate insights.
+      </label>
+      <button
+        data-testid="ai-explain"
+        type="submit"
+        className="button secondary"
+        disabled={loading || positions.length > 30}
+      >
+        {loading ? <Loader2 className="spin" size={17} /> : <FileSearch size={17} />} Generate
+        insights
+      </button>
+      <details className="ai-options" data-testid="ai-options">
+        <summary>Additional questions</summary>
+        <label htmlFor="research-objective">What would you like to understand?</label>
+        <select
+          id="research-objective"
+          value={objective}
+          onChange={(e) => setObjective(e.target.value)}
+        >
+          {questions.map(([id, label]) => (
+            <option key={id} value={id}>
+              {label}
+            </option>
+          ))}
+        </select>
+        <label className="ai-investigate">
+          <input
+            data-testid="ai-investigate"
+            type="checkbox"
+            checked={investigate}
+            onChange={(e) => setInvestigate(e.target.checked)}
+          />
+          Inspect related token relationships first (one extra AI request).
+        </label>
+      </details>
+      {positions.length > 30 && (
+        <p className="field-help">
+          AI supports up to thirty holdings. Your full deterministic comparison remains available.
+        </p>
+      )}
+    </form>
+  );
+  const report = result?.ai.report;
+  const why = report?.trade_offs[0] || report?.findings[0];
+  const unknown = report?.unknowns[0];
   return (
     <section id="ai-analyst" className="analyst-section" aria-labelledby="analyst-title">
       <div className="section-heading">
         <div>
-          <h2 id="analyst-title">
-            <BrainCircuit size={23} /> Want the comparison explained?
-          </h2>
-          <p>
-            Optional. Get a plain-language explanation of the changes, trade-offs and missing
-            information.
-          </p>
+          <h2 id="analyst-title">Investment insights</h2>
         </div>
-        <span className="badge neutral">Optional AI explanation</span>
       </div>
-      <div className="panel">
-        <form className="analyst-form" onSubmit={analyze}>
-          <div>
-            <label htmlFor="research-objective">What would you like to understand?</label>
-            <select
-              id="research-objective"
-              value={objective}
-              onChange={(e) => {
-                setObjective(e.target.value);
-                setResult(null);
-              }}
-            >
-              {questions.map(([id, label]) => (
-                <option key={id} value={id}>
-                  {label}
-                </option>
-              ))}
-            </select>
+      {loading && (
+        <div className="ai-pending" role="status">
+          <Loader2 className="spin" size={19} />
+          <p>Generating investment insights. Your exposure analysis is ready.</p>
+        </div>
+      )}
+      {error && (
+        <div className="notice" role="alert">
+          <p>Investment insights are unavailable. Your exposure analysis is still available.</p>
+          <details>
+            <summary>Explanation details</summary>
+            <p>{error}</p>
+          </details>
+        </div>
+      )}
+      {!result && !loading && controls}
+      {result && (
+        <div className="analyst-results">
+          <div className="analyst-meta">
+            <span className="insight-status">
+              {report
+                ? result.cached
+                  ? 'Insights reused'
+                  : 'Insights ready'
+                : 'Insights unavailable'}
+            </span>
+            <span>{dateTime(result.generatedAt)}</span>
           </div>
-          <label className="ai-consent">
-            <input
-              type="checkbox"
-              data-testid="ai-consent"
-              checked={consent}
-              onChange={(e) => setConsent(e.target.checked)}
-              required
-            />
-            Send this hypothetical portfolio and comparison to DeepSeek for an explanation. No
-            wallet connection or API credentials are shared.
-          </label>
-          <button
-            type="submit"
-            data-testid="ai-explain"
-            className="button primary"
-            disabled={loading || positions.length > 30}
-          >
-            {loading ? <Loader2 size={17} className="spin" /> : <BrainCircuit size={17} />}{' '}
-            {loading ? 'Writing your explanation…' : 'Explain this comparison'}{' '}
-            {!loading && <ArrowRight size={17} />}
-          </button>
-          {positions.length > 30 && (
-            <p className="field-help">
-              AI reports support up to thirty positions. Your full deterministic portfolio remains
-              available.
-            </p>
-          )}
-        </form>
-        <details className="ai-options" data-testid="ai-options">
-          <summary>Include a deeper look at token relationships</summary>
-          <label className="ai-investigate">
-            <input
-              type="checkbox"
-              data-testid="ai-investigate"
-              checked={investigate}
-              onChange={(e) => {
-                setInvestigate(e.target.checked);
-                setResult(null);
-              }}
-            />{' '}
-            Inspect related token relationships before explaining (one extra AI request).
-          </label>
-        </details>
-        {loading && (
-          <p className="analyst-loading" role="status">
-            Generating your explanation from the verified comparison. You can still use the results
-            above.
-          </p>
-        )}
-        {error && (
-          <p className="error-message analyst-message" role="alert">
-            {error}
-          </p>
-        )}
-        {result && (
-          <div className="analyst-results">
-            <div className="analyst-meta">
-              <span className={`badge ${result.ai.state === 'generated' ? 'neutral' : 'amber'}`}>
-                {result.ai.state === 'generated'
-                  ? result.cached
-                    ? 'Cached AI report'
-                    : 'Generated by DeepSeek Flash'
-                  : 'AI unavailable · deterministic results'}
-              </span>
-              <span>
-                {dateTime(result.generatedAt)} · CMC {result.dataState}
-              </span>
+          {report ? (
+            <div className="ai-brief">
+              <section className="ai-summary" data-testid="ai-summary">
+                <h3>What changed?</h3>
+                <p>{report.summary.description}</p>
+                {metrics(report.summary.metric_ids)}
+                {citations(report.summary.evidence_ids, true)}
+              </section>
+              <section className="ai-brief-section">
+                <h3>Why does it matter?</h3>
+                {why && (
+                  <>
+                    <p>{why.description}</p>
+                    {citations(why.evidence_ids)}
+                  </>
+                )}
+              </section>
+              <section className="ai-brief-section">
+                <h3>What remains unknown?</h3>
+                <p>{unknown?.description || report.limitations[0]}</p>
+                {unknown && citations(unknown.evidence_ids)}
+              </section>
             </div>
-            {result.ai.report ? (
+          ) : (
+            <div className="notice">
+              <p>Investment insights are unavailable. Your exposure analysis is still available.</p>
+              <button
+                type="button"
+                className="button secondary"
+                onClick={() => void runAnalysis(consent || !!autoRequestId)}
+                disabled={loading || (!consent && !autoRequestId)}
+              >
+                Retry insights
+              </button>
+              <details>
+                <summary>Explanation details</summary>
+                <p>{result.ai.reason}</p>
+              </details>
+            </div>
+          )}
+          <details className="ai-report-details">
+            <summary>Insight details</summary>
+            {report && (
               <>
-                <div className="ai-summary">
-                  <h3>Decision summary</h3>
-                  <p>{result.ai.report.summary.description}</p>
-                  <button
-                    className="button quiet evidence-action"
-                    onClick={() => showEvidence(result.ai.report!.summary.evidence_ids)}
-                  >
-                    <FileSearch size={14} /> Inspect summary evidence
-                  </button>
-                </div>
-                <div className="ai-findings">
-                  {result.ai.report.findings.slice(0, 3).map(block)}
-                </div>
-                {result.ai.report.findings.length > 3 && (
-                  <details className="ai-more">
-                    <summary>More findings ({result.ai.report.findings.length - 3})</summary>
-                    <div className="ai-findings">
-                      {result.ai.report.findings.slice(3).map(block)}
-                    </div>
-                  </details>
-                )}
-                {result.ai.report.trade_offs.length > 0 && (
+                <div className="ai-findings">{report.findings.map(finding)}</div>
+                {!!report.trade_offs.length && (
                   <>
-                    <h3 className="ai-section-title">Diversification trade-offs</h3>
-                    <div className="ai-findings">{result.ai.report.trade_offs.map(block)}</div>
+                    <h3>Diversification trade-offs</h3>
+                    <div className="ai-findings">{report.trade_offs.map(finding)}</div>
                   </>
                 )}
-                {result.ai.report.unknowns.length > 0 && (
+                {!!report.unknowns.length && (
                   <>
-                    <h3 className="ai-section-title">Information gaps</h3>
-                    <div className="ai-findings">{result.ai.report.unknowns.map(block)}</div>
+                    <h3>Information gaps</h3>
+                    <div className="ai-findings">{report.unknowns.map(finding)}</div>
                   </>
                 )}
-                <details className="ai-research">
-                  <summary>Questions to research before deciding</summary>
+                <div className="ai-research">
+                  <h3>Questions to research</h3>
                   <ul>
-                    {result.ai.report.research_questions.map((q) => (
+                    {report.research_questions.map((q) => (
                       <li key={q}>{q}</li>
                     ))}
                   </ul>
-                  <p>{result.ai.report.limitations.join(' ')}</p>
-                </details>
+                  <p>{report.limitations.join(' ')}</p>
+                </div>
               </>
-            ) : (
-              <div className="notice">
-                <p>
-                  We could not generate an AI explanation. Your verified comparison above is still
-                  available.
-                </p>
-                <details>
-                  <summary>Explanation details</summary>
-                  <p>
-                    DeepSeek analysis is unavailable ({result.ai.reason}). No generated narrative is
-                    substituted.
-                  </p>
-                </details>
-              </div>
             )}
             <details className="ai-trusted-metrics">
-              <summary>Inspect all trusted backend metrics</summary>
-              <div className="table-scroll" tabIndex={0} role="region" aria-label="Backend metrics">
+              <summary>Verified calculations</summary>
+              <div
+                className="table-scroll"
+                tabIndex={0}
+                role="region"
+                aria-label="Verified calculations"
+              >
                 <table>
                   <thead>
                     <tr>
@@ -303,7 +350,7 @@ export function AnalystPanel({
                             onClick={() => showEvidence(m.evidenceIds)}
                             aria-label={`Evidence for ${m.label}`}
                           >
-                            <FileSearch size={14} /> View
+                            View
                           </button>
                         </td>
                       </tr>
@@ -312,61 +359,16 @@ export function AnalystPanel({
                 </table>
               </div>
             </details>
-            {evidenceIds.length > 0 && (
-              <div id="ai-evidence-detail" className="ai-evidence-detail" tabIndex={-1}>
-                <div className="form-heading">
-                  <h3>Sources behind this explanation</h3>
-                  <button className="button quiet" onClick={() => setEvidenceIds([])}>
-                    Close evidence
-                  </button>
-                </div>
-                {result.evidence
-                  .filter((e) => evidenceIds.includes(e.id))
-                  .map((e) => (
-                    <article key={e.id}>
-                      <strong>{e.provider}</strong>
-                      <code>
-                        {e.id} · snapshot {e.snapshotId}
-                      </code>
-                      <p>
-                        {e.endpoint || 'Deterministic calculation / dated source'} · HTTP{' '}
-                        {e.httpStatus ?? 'not a current request'} · {e.cacheState}
-                      </p>
-                      {e.formula && <p>{e.formula}</p>}
-                      <details>
-                        <summary>View source fields and identifiers</summary>
-                        <pre>
-                          {JSON.stringify(
-                            {
-                              params: e.params,
-                              sourceTimestamp: e.responseTimestamp,
-                              retrievedAt: e.retrievedAt,
-                              fields: e.fields,
-                            },
-                            null,
-                            2,
-                          )}
-                        </pre>
-                      </details>
-                    </article>
-                  ))}
-                <p className="field-help">
-                  These references verify lineage and calculation relevance. They do not certify
-                  every model interpretation.
-                </p>
-              </div>
-            )}
             <details className="ai-execution">
               <summary>Sources and processing details</summary>
               <p>
                 Snapshot <code>{result.snapshotId}</code> · model deepseek-flash
               </p>
               <ul>
-                {result.ai.execution.map((e, i) => (
+                {result.ai.execution.map((step, i) => (
                   <li key={i}>
-                    <Check size={13} />
-                    <span>{e.step}</span>
-                    <time>{dateTime(e.completedAt)}</time>
+                    <span>{step.step}</span>
+                    <time>{dateTime(step.completedAt)}</time>
                   </li>
                 ))}
               </ul>
@@ -376,14 +378,61 @@ export function AnalystPanel({
                   : 'No successful usage summary is available.'}
               </p>
               <ul>
-                {result.limitations.map((l) => (
-                  <li key={l}>{l}</li>
+                {result.limitations.map((item) => (
+                  <li key={item}>{item}</li>
                 ))}
               </ul>
             </details>
-          </div>
-        )}
-      </div>
+          </details>
+          <details className="ai-followup">
+            <summary>Ask a question</summary>
+            {controls}
+          </details>
+          {evidenceIds.length > 0 && (
+            <div id="ai-evidence-detail" className="ai-evidence-detail" tabIndex={-1}>
+              <div className="form-heading">
+                <h3>Sources</h3>
+                <button className="button quiet" onClick={() => setEvidenceIds([])}>
+                  Close sources
+                </button>
+              </div>
+              {result.evidence
+                .filter((e) => evidenceIds.includes(e.id))
+                .map((e) => (
+                  <article key={e.id}>
+                    <strong>{e.provider}</strong>
+                    {e.formula && <p>{e.formula}</p>}
+                    <p>
+                      {e.endpoint || 'Calculation / dated source'} · {e.cacheState}
+                    </p>
+                    <details>
+                      <summary>View source fields and identifiers</summary>
+                      <pre>
+                        {JSON.stringify(
+                          {
+                            id: e.id,
+                            snapshot: e.snapshotId,
+                            httpStatus: e.httpStatus,
+                            params: e.params,
+                            sourceTimestamp: e.responseTimestamp,
+                            retrievedAt: e.retrievedAt,
+                            fields: e.fields,
+                          },
+                          null,
+                          2,
+                        )}
+                      </pre>
+                    </details>
+                  </article>
+                ))}
+              <p className="field-help">
+                Source references verify lineage and calculation relevance. They do not certify
+                every model interpretation.
+              </p>
+            </div>
+          )}
+        </div>
+      )}
     </section>
   );
 }

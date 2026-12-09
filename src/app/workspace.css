@@ -1,0 +1,231 @@
+/* One task, one workspace. Preserve the established accessible navy/teal identity. */
+.site-header {
+  height: 72px;
+}
+.workspace-intro {
+  padding: 30px 0 24px;
+}
+.workspace-intro h1 {
+  font-size: clamp(26px, 2.5vw, 36px);
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.workspace-intro p {
+  margin-top: 9px;
+  max-width: 80ch;
+  font-size: 15px;
+}
+.data-strip {
+  min-height: 50px;
+  padding-block: 12px;
+}
+.workspace-grid {
+  grid-template-columns: 1.2fr 1fr;
+  margin-top: 22px;
+}
+.workspace-grid .panel-heading {
+  padding: 18px 22px;
+}
+.workspace-grid .panel-intro {
+  font-size: 13px;
+  padding: 0 22px 15px;
+}
+.example-button {
+  font-size: 12px;
+  padding-inline: 12px;
+  flex-shrink: 0;
+}
+.analysis-ai-consent {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 16px 0;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.analysis-ai-consent input {
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+  accent-color: var(--teal);
+  margin-top: 3px;
+}
+.analysis-ai-consent small {
+  display: block;
+  font-size: 11px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin-top: 4px;
+  font-weight: 400;
+}
+.trade-preview {
+  margin-block: 14px;
+  padding: 11px 13px;
+  font-size: 13px;
+}
+.detailed-analysis,
+.workspace-help {
+  margin-top: 28px;
+  border-top: 1px solid var(--border);
+}
+.detailed-analysis > summary,
+.workspace-help > summary {
+  min-height: 58px;
+  padding: 17px 0;
+  font-size: 15px;
+  color: var(--text);
+}
+.detailed-analysis > summary > span {
+  font-size: 12px;
+  color: var(--muted);
+  margin-left: 16px;
+}
+.detailed-analysis[open] > summary {
+  margin-bottom: 14px;
+}
+.workspace-help {
+  margin-top: 0;
+}
+.workspace-help > summary {
+  font-size: 13px;
+  color: var(--muted);
+}
+.workspace-help .workflow-guide {
+  margin-top: 0;
+}
+.ai-pending {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 0;
+  border-block: 1px solid var(--border);
+}
+.ai-pending > svg {
+  color: var(--teal);
+}
+.ai-pending p {
+  font-size: 14px;
+}
+.analyst-section .analyst-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  padding: 18px 0;
+}
+.analyst-form .ai-consent {
+  flex: 1 1 420px;
+  margin: 0;
+}
+.analyst-form > .button {
+  flex-shrink: 0;
+}
+.analyst-form > .ai-options {
+  flex-basis: 100%;
+  margin: 0;
+}
+.ai-options > select {
+  max-width: 650px;
+}
+.analyst-section .analyst-results {
+  padding: 20px 0;
+}
+.ai-brief .ai-summary {
+  padding: 0 0 16px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+}
+.ai-brief h3 {
+  font-size: 17px;
+  color: var(--text);
+  margin: 0 0 8px;
+}
+.ai-brief p {
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 85ch;
+  color: var(--muted);
+}
+.ai-brief-section {
+  padding: 18px 0 8px;
+  border-bottom: 1px solid var(--border);
+}
+.ai-brief .ai-metric-chips {
+  margin-top: 14px;
+}
+.ai-report-details > summary,
+.ai-followup > summary {
+  min-height: 48px;
+  padding: 13px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.ai-report-details[open] > summary {
+  color: var(--text);
+}
+.ai-report-details > h3 {
+  margin-top: 22px;
+}
+.ai-followup {
+  border-top: 1px solid var(--border);
+}
+.token-options {
+  color: var(--muted);
+  font-size: 12px;
+}
+.token-options > summary {
+  min-height: 36px;
+  padding-block: 8px;
+}
+@media (max-width: 1000px) {
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+  .workspace-intro {
+    padding-top: 26px;
+  }
+}
+@media (max-width: 600px) {
+  .site-header {
+    height: 66px;
+  }
+  .workspace-intro {
+    padding-block: 25px 20px;
+  }
+  .workspace-intro h1 {
+    font-size: 28px;
+    max-width: 20ch;
+  }
+  .workspace-intro p {
+    font-size: 14px;
+  }
+  .workspace-grid .panel-heading {
+    padding: 17px 16px;
+    gap: 9px;
+  }
+  .workspace-grid .panel-heading h2 {
+    font-size: 17px;
+  }
+  .workspace-grid .panel-intro {
+    padding-inline: 16px;
+  }
+  .detailed-analysis > summary > span {
+    display: block;
+    margin: 6px 0 0 18px;
+  }
+  .analyst-section .section-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+  .analyst-section .analyst-form > .button {
+    width: 100%;
+  }
+  .analyst-form .ai-consent {
+    flex-basis: 100%;
+  }
+}

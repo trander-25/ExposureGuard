@@ -10,7 +10,7 @@ export function EvidencePanel({ catalog, report }: { catalog: Catalog; report: E
           <span>
             <FileCheck2 size={22} />
             <span>
-              <strong>Evidence & methodology</strong>
+              <strong>Data sources</strong>
               <small>Follow the identifiers, sources and assumptions behind the numbers.</small>
             </span>
           </span>
@@ -39,9 +39,8 @@ export function EvidencePanel({ catalog, report }: { catalog: Catalog; report: E
                 <dd>{catalog.creditCount ?? 'Unavailable'}</dd>
               </dl>
               <p className="field-help">
-                Discovery uses /v5/real-world-assets/map in the smoke test and asset search route.
-                Quotes provide token → underlying → issuer relationships. Cached responses keep
-                their original times.
+                CoinMarketCap supplies token, asset and issuer relationships. Cached data retains
+                its original timestamps.
               </p>
             </div>
             <div>

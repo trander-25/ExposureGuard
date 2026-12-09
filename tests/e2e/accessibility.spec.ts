@@ -1,3 +1,4 @@
+import { openDetails } from '../../scripts/browser-actions.mjs';
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { catalogFixture } from '../fixtures/catalog';
@@ -8,6 +9,7 @@ test('workspace and impact have no serious accessibility violations', async ({ p
     .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
     .analyze();
   expect(initial.violations).toEqual([]);
+  await openDetails(page, '#detailed-analysis');
   await page.getByTestId('load-etf-example').click();
   await page.getByTestId('compare-trade').click();
   await page.locator('#evidence > details > summary').click();
@@ -22,6 +24,7 @@ test('keyboard focus and mobile controls remain usable', async ({ page }) => {
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Skip to workspace' })).toBeFocused();
   await expect(page.getByRole('link', { name: 'Skip to workspace' })).toBeInViewport();
+  await openDetails(page, '#detailed-analysis');
   await page.getByTestId('load-etf-example').click();
   const remove = page.getByRole('button', { name: 'Remove NVDAX' });
   await remove.focus();

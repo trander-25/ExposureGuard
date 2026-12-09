@@ -1,0 +1,107 @@
+{
+  "verifiedAt": "2026-12-09T12:47:31.262Z",
+  "base": "http://localhost:3001",
+  "checks": [
+    {
+      "name": "Immediate single workspace, minimal navigation, genuine CMC data and no forced tutorial",
+      "detail": {
+        "state": "cached",
+        "retrievedAt": "2026-12-09T12:47:08.439Z"
+      }
+    },
+    {
+      "name": "Readable centralized typography and CMC-verified starter holdings",
+      "detail": {
+        "body": 16,
+        "heading": 34,
+        "financial": 36,
+        "label": 15,
+        "input": 16,
+        "button": 15
+      }
+    },
+    {
+      "name": "Unavailable preferred wrapper resolves to a supported same-underlying alternative",
+      "detail": {
+        "method": "Resolver restricted to a subset of actual current CMC tokens; no fake provider response",
+        "proposedSymbol": "TSLAon",
+        "underlyingId": 14
+      }
+    },
+    {
+      "name": "Accessible search, no-results recovery, Escape focus restoration and no CMC request per search",
+      "detail": true
+    },
+    {
+      "name": "Analyze investment immediately renders deterministic results while a real consented AI request is pending",
+      "detail": true
+    },
+    {
+      "name": "Real Flash interpretation uses three concise sections, validated citations and expandable complete findings",
+      "detail": {
+        "snapshotId": "e0dad309350af3dd014d",
+        "finalCompletionUsage": {
+          "promptTokens": 7488,
+          "completionTokens": 656,
+          "totalTokens": 8144
+        }
+      }
+    },
+    {
+      "name": "Edits, returning to previous inputs and opt-out analysis never silently re-run AI",
+      "detail": true
+    },
+    {
+      "name": "Data Sources opens the full evidence without changing pages or removing capabilities",
+      "detail": true
+    },
+    {
+      "name": "Five requested viewport sizes, exact bar labels/scales and desktop/mobile WCAG-tagged checks",
+      "detail": [
+        {
+          "width": 1440,
+          "scrollWidth": 1440
+        },
+        {
+          "width": 1280,
+          "scrollWidth": 1280
+        },
+        {
+          "width": 768,
+          "scrollWidth": 768
+        },
+        {
+          "width": 390,
+          "scrollWidth": 390
+        },
+        {
+          "width": 320,
+          "scrollWidth": 320
+        }
+      ]
+    },
+    {
+      "name": "200% zoom-equivalent layout retains analysis and keyboard token selection",
+      "detail": {
+        "physicalViewport": "1440x900",
+        "cssViewport": "720x450",
+        "deviceScaleFactor": 2,
+        "method": "Half CSS viewport at twice pixel density, matching 200% browser zoom layout"
+      }
+    },
+    {
+      "name": "Actual partial SPY holdings retain unresolved exposure and clearly disclosed coverage",
+      "detail": true
+    },
+    {
+      "name": "Genuine recorded CMC data is rejected once expired; an old quantity quote is never treated as current",
+      "detail": {
+        "originalRetrievedAt": "2026-12-09T09:18:18.709Z",
+        "validationTime": "2026-12-09T12:47:31.262Z",
+        "source": "Actual archived CMC response, not a mocked endpoint or a fabricated quote"
+      }
+    }
+  ],
+  "errors": [],
+  "providerMocks": false
+}

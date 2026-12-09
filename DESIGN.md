@@ -2,7 +2,9 @@
 
 Mode: Operate. Kind: software / financial exposure analysis.
 
-The user's explicit financial research brief controls palette and experience. A compact top bar, typographic opening, two-column portfolio/trade work area and a wide comparison report support a fast judging path. Avoid marketing templates and decorative market charts.
+Current refinement: the main view is the compact two-column workspace, with no marketing hero or mandatory tutorial. src/app/design-system.css owns the rem-based typography, semantic spacing and control tokens. Body/inputs 1rem, labels/buttons/tables .9375rem, secondary .875rem, component titles 1.125rem, section titles 1.5rem, page title 2.125rem and the principal financial value 2.25rem. The original dark neutral/teal brand remains; no light-theme migration was necessary. Radix Popover + cmdk own searchable selection behavior. Advanced views and all evidence remain behind secondary disclosures.
+
+The user's explicit financial research brief controls palette and experience. A compact top bar, typographic opening, two-column portfolio/trade work area and a wide comparison report support investment analysis. Avoid marketing templates and decorative market charts.
 
 ## Tokens
 - Background #0b1015; surfaces #111a21 and #16222c; border #2b3944.
@@ -23,4 +25,4 @@ Retain the same financial research palette and type system. The guided analyst f
 
 ## Guided workflow
 
-English for international users. First use explains the task in plain language, then offers a sample or manual holdings. The three-step navigator reflects holdings, proposed trade and comparison. Contextual input help, a trade preview, reversible portfolio changes and plain-language result takeaways lead the experience. Counts/HHI, raw fields and processing details use native expandable sections. Help is replayable and never gates the task. The full guide opens separately to preserve the working comparison.
+English for international users. First use shows a subtle Starter portfolio, populated only from verified current CMC identities, with a proposed investment ready to analyze. Existing saved portfolios are preserved, including explicit empty portfolios. No tutorial or step navigator gates use. Contextual input help, a trade preview, reversible portfolio changes and plain-language result takeaways lead the experience. Counts/HHI, raw fields and processing details use native expandable sections. Help is replayable and never gates the task. The full guide opens separately to preserve the working comparison.

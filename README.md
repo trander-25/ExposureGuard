@@ -4,13 +4,17 @@
 
 A portfolio-aware RWA pre-trade research application. CoinMarketCap establishes token → underlying → issuer relationships. A deterministic engine calculates exposure; DeepSeek Flash investigates and explains the actual scenario with traceable evidence. No wallet, account login or trade execution.
 
-![ExposureGuard guided product workflow](docs/screenshots/product-home-1440.png)
+![ExposureGuard focused analysis workspace](docs/screenshots/final-starter-1440.png)
 
 ## Start a comparison
 
-Choose **Try a sample portfolio** or **Add my holdings**, enter a proposed purchase or switch, then select **Compare before & after**. Start with the plain-language asset/issuer summary; advanced figures and source details are expandable. The in-app **Help** link opens the three-step guide and glossary. A full English user guide is available at `/guide`. Example loads, edits, deletions and clearing all support **Undo**.
+On the first visit, current CMC data verifies the editable **Starter portfolio**: $3,000 NVIDIA xStock, $2,000 Tesla xStock and $5,000 PAX Gold. The proposed investment is already NVDAon for $2,000. Select **Analyze investment** to see its effect. Existing saved portfolios, including deliberately cleared empty portfolios, are never initialized again.
 
-AI is optional: review the disclosure and choose **Explain this comparison** when useful. Changing trade inputs marks the comparison out of date and hides its AI panel until you update the results. Ordinary onboarding and edits never trigger an AI request.
+Use **Add holding**, edit values, remove positions, clear or **Reset portfolio**. Changes are saved in this browser; **Undo** restores the previous holdings and portfolio name. Starter positions are hypothetical inputs, not verified personal investments or imported wallet balances.
+
+AI is optional: select **Include investment insights** before **Analyze investment**, or consent and choose **Generate insights** from the results. Calculations appear immediately while DeepSeek works. The concise explanation covers what changes, why it matters and what remains unknown. Edits and reloads never silently make a paid AI request.
+
+Graphs, concentration, calculation formulas and provider fields remain under **View details** or **Data sources**. **Help** opens the English guide separately. [Final product refinement](docs/FINAL_PRODUCT_POLISH.md) records the actual browser review and verification. The latest production checks comprise 12 product UX, 12 commercial UI and 15 real-system checks with actual providers.
 
 ## A focused problem
 
@@ -33,7 +37,7 @@ Different token wrappers can reference the same stock. Different assets can shar
 
 ## Main AI demonstration
 
-Click **Try a sample portfolio**, then analyze adding $2,000 NVDAon.
+On a first visit, analyze the preselected $2,000 NVDAon investment. Use **Reset portfolio** to restore the starter inputs when needed.
 
 | Measure | Before | After |
 |---|---:|---:|
@@ -45,9 +49,9 @@ Click **Try a sample portfolio**, then analyze adding $2,000 NVDAon.
 
 The initial positions are $3,000 NVDAx, $2,000 TSLAx and $5,000 PAXG. NVIDIA rises **11.6667 percentage points** while a new issuer is introduced. This is a trade-off, not a recommendation or proof of lower overall risk.
 
-Check the provider disclosure, then select **Explain this comparison**. Figures are rendered from backend metric IDs; model prose is qualitative. Expand supporting evidence and the real execution record. Optional investigation allows one planning round and at most four read-only tool calls.
+Check the provider disclosure, then select **Generate insights**. Figures are rendered from backend metric IDs; model prose is qualitative. Expand supporting evidence and the real execution record. Optional investigation allows one planning round and at most four read-only tool calls.
 
-The original **Explore the ETF overlap example** preserves the ETF demonstration: $4,000 NVDAx + $4,000 SPYon + $2,000 PAXG. NVIDIA goes from 42.028% to 51.69% when adding $2,000 NVDAon. Replacing $2,000 NVDAx instead preserves NVIDIA exposure and moves Ondo allocation 40% → 60%.
+The original **Load ETF portfolio** preserves the ETF demonstration: $4,000 NVDAx + $4,000 SPYon + $2,000 PAXG. NVIDIA goes from 42.028% to 51.69% when adding $2,000 NVDAon. Replacing $2,000 NVDAx instead preserves NVIDIA exposure and moves Ondo allocation 40% → 60%.
 
 ## Run locally
 

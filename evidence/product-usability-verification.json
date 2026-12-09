@@ -1,16 +1,20 @@
 {
-  "checkedAt": "2026-12-09T11:49:10.308Z",
+  "checkedAt": "2026-12-09T12:47:15.103Z",
   "base": "http://localhost:3001",
-  "mode": "Actual browser with real CMC data; no request interception or mocked responses",
+  "mode": "Actual production browser with real CMC data; no request interception or mocked provider responses",
   "checks": [
-    "English first-use explanation and clear empty state with actual CMC data",
-    "Replayable three-step help, plain-language glossary and accessible guide page",
-    "Sample portfolio can be undone without trapping the first-time user",
-    "Delete, edit, clear and example replacement all support Undo",
-    "Trade preview, plain-language outcome and optional advanced figures",
-    "Changed inputs clearly require refreshed results and hide the outdated AI panel",
-    "Five responsive widths and real-page desktop/mobile accessibility",
-    "No runtime errors; onboarding and edits never trigger an AI request"
+    "First visit initializes three editable CMC-verified holdings and a meaningful investment",
+    "One-click analysis runs actual exposure calculations with secondary technical details",
+    "Edited portfolio survives reload and is not replaced by starter initialization",
+    "Deliberately cleared empty portfolio stays empty across reload",
+    "Manual holding entry uses the real individual token price and preserves quantity",
+    "Reset, remove and ETF replacement support Undo, including portfolio name",
+    "Existing older saved portfolio is preserved without optional name metadata",
+    "Unreadable saved content is preserved until the user explicitly resets",
+    "Changed investment requires new analysis and hides outdated insights",
+    "Public workspace, working Help and methodology use investor-facing language",
+    "Desktop, laptop, tablet and two mobile widths: no overflow; desktop/mobile axe checks",
+    "No runtime errors or unsolicited AI requests during first use, edits, reloads or reset"
   ],
   "layout": [
     {
@@ -18,8 +22,8 @@
       "scrollWidth": 1440
     },
     {
-      "width": 1024,
-      "scrollWidth": 1024
+      "width": 1280,
+      "scrollWidth": 1280
     },
     {
       "width": 768,

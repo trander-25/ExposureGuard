@@ -114,7 +114,7 @@ export async function generateAnalysis(
             content:
               context +
               (attempt
-                ? `\nPrevious output failed validation (${lastCode}). Each block allows at most FOUR metric_ids and SIX evidence_ids. Split longer findings. Follow the JSON contract exactly; cite calc evidence for each metric; no digits in narrative.`
+                ? `\nPrevious output failed validation (${lastCode}). Return a compact replacement report, not an expanded report. Use one to three findings, zero to two trade_offs, zero to two unknowns, zero to four research_questions and one to five limitations. Each block allows at most FOUR metric_ids and SIX evidence_ids. Select fewer relevant metrics or merge related discussion to stay within every array limit. Follow the JSON contract exactly; cite calc evidence for each metric; no digits in narrative.`
                 : ''),
           },
         ],

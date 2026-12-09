@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-12-09T11:44:09.244Z",
+  "verifiedAt": "2026-12-09T12:47:55.048Z",
   "base": "http://localhost:3001",
   "mode": "Real upstream HTTP + actual production browsers. No network interception, route fulfillment, canned provider response or test fixture import.",
   "checks": [
@@ -20,8 +20,8 @@
       "name": "Actual CMC-backed catalog with fresh retrieval",
       "details": {
         "state": "cached",
-        "retrievedAt": "2026-12-09T11:43:42.161Z",
-        "responseTimestamp": "2026-12-09T11:43:42.490Z",
+        "retrievedAt": "2026-12-09T12:47:08.439Z",
+        "responseTimestamp": "2026-12-09T12:47:08.765Z",
         "tokens": 55
       }
     },
@@ -30,83 +30,83 @@
       "details": {
         "httpStatus": 200,
         "status": {
-          "timestamp": "2026-12-09T11:43:42.812Z",
+          "timestamp": "2026-12-09T12:47:33.887Z",
           "error_code": "0",
           "error_message": "",
           "elapsed": 6,
-          "credit_count": 0
+          "credit_count": 1
         },
-        "retrievedAt": "2026-12-09T11:43:42.483Z",
+        "retrievedAt": "2026-12-09T12:47:33.553Z",
         "reviewedTokens": [
           {
             "cryptoId": 4705,
             "rwaId": 1,
             "issuerId": "68904c24abae9b5b9fb35815",
-            "priceUsd": 3753.643520529282,
-            "sourceTimestamp": "2026-12-09T11:43:11.482Z"
+            "priceUsd": 3753.170231380894,
+            "sourceTimestamp": "2026-12-09T12:47:11.531Z"
           },
           {
             "cryptoId": 36992,
             "rwaId": 2,
             "issuerId": "6878977dcbbf471de3366e85",
-            "priceUsd": 128.94973447368469,
-            "sourceTimestamp": "2026-12-09T11:43:11.488Z"
+            "priceUsd": 131.43809282375935,
+            "sourceTimestamp": "2026-12-09T12:47:11.535Z"
           },
           {
             "cryptoId": 38093,
             "rwaId": 2,
             "issuerId": "688ca4ccabae9b5b9fb3167a",
-            "priceUsd": 128.94958735338733,
-            "sourceTimestamp": "2026-12-09T11:43:11.488Z"
+            "priceUsd": 131.55698288693426,
+            "sourceTimestamp": "2026-12-09T12:47:11.535Z"
           },
           {
             "cryptoId": 36994,
             "rwaId": 3,
             "issuerId": "6878977dcbbf471de3366e85",
-            "priceUsd": 352.66688083244355,
-            "sourceTimestamp": "2026-12-09T11:43:11.493Z"
+            "priceUsd": 352.8859406146353,
+            "sourceTimestamp": "2026-12-09T12:47:11.539Z"
           },
           {
             "cryptoId": 38037,
             "rwaId": 3,
             "issuerId": "688ca4ccabae9b5b9fb3167a",
-            "priceUsd": 352.8245602194305,
-            "sourceTimestamp": "2026-12-09T11:43:11.493Z"
+            "priceUsd": 353.00726202704857,
+            "sourceTimestamp": "2026-12-09T12:47:11.539Z"
           },
           {
             "cryptoId": 37056,
             "rwaId": 7,
             "issuerId": "6878977dcbbf471de3366e85",
-            "priceUsd": 470.19832091825623,
-            "sourceTimestamp": "2026-12-09T11:43:11.453Z"
+            "priceUsd": 465.88260406258854,
+            "sourceTimestamp": "2026-12-09T12:47:11.510Z"
           },
           {
             "cryptoId": 38086,
             "rwaId": 7,
             "issuerId": "688ca4ccabae9b5b9fb3167a",
-            "priceUsd": 468.3445261189763,
-            "sourceTimestamp": "2026-12-09T11:43:11.453Z"
+            "priceUsd": 463.61691594987735,
+            "sourceTimestamp": "2026-12-09T12:47:11.510Z"
           },
           {
             "cryptoId": 37004,
             "rwaId": 14,
             "issuerId": "6878977dcbbf471de3366e85",
-            "priceUsd": 357.2554741621271,
-            "sourceTimestamp": "2026-12-09T11:43:11.469Z"
+            "priceUsd": 359.23822229279256,
+            "sourceTimestamp": "2026-12-09T12:47:11.523Z"
           },
           {
             "cryptoId": 38029,
             "rwaId": 14,
             "issuerId": "688ca4ccabae9b5b9fb3167a",
-            "priceUsd": 357.2658540615686,
-            "sourceTimestamp": "2026-12-09T11:43:11.469Z"
+            "priceUsd": 359.52177727789245,
+            "sourceTimestamp": "2026-12-09T12:47:11.523Z"
           },
           {
             "cryptoId": 38067,
             "rwaId": 86,
             "issuerId": "688ca4ccabae9b5b9fb3167a",
-            "priceUsd": 722.8791960788128,
-            "sourceTimestamp": "2026-12-09T11:43:11.482Z"
+            "priceUsd": 723.403077579189,
+            "sourceTimestamp": "2026-12-09T12:47:11.531Z"
           }
         ]
       }
@@ -115,7 +115,7 @@
       "name": "Live CMC asset lookup",
       "details": {
         "state": "live",
-        "responseTimestamp": "2026-12-09T11:43:43.083Z"
+        "responseTimestamp": "2026-12-09T12:47:34.168Z"
       }
     },
     {
@@ -125,30 +125,22 @@
     {
       "name": "Real DeepSeek Flash report, owned citations and bounded native tools",
       "details": {
-        "snapshotId": "735acea3f2d5c9185263",
+        "snapshotId": "e0dad309350af3dd014d",
         "dataState": "cached",
         "returnedModel": "deepseek-flash",
         "finalCompletionUsage": {
-          "promptTokens": 8014,
-          "completionTokens": 1135,
-          "totalTokens": 9149
+          "promptTokens": 7766,
+          "completionTokens": 918,
+          "totalTokens": 8684
         },
         "tools": [
           {
             "step": "Read-only tool executed: resolve_rwa_token",
-            "completedAt": "2026-12-09T11:43:46.624Z"
+            "completedAt": "2026-12-09T12:47:36.550Z"
           },
           {
             "step": "Read-only tool executed: get_portfolio_snapshot",
-            "completedAt": "2026-12-09T11:43:46.624Z"
-          },
-          {
-            "step": "Read-only tool executed: get_portfolio_snapshot",
-            "completedAt": "2026-12-09T11:43:46.624Z"
-          },
-          {
-            "step": "Read-only tool executed: get_exposure_breakdown",
-            "completedAt": "2026-12-09T11:43:46.624Z"
+            "completedAt": "2026-12-09T12:47:36.551Z"
           }
         ]
       }
@@ -172,11 +164,11 @@
     {
       "name": "Second real AI scenario: new underlying from an existing issuer",
       "details": {
-        "snapshotId": "98f466478840e1c8d423",
+        "snapshotId": "1d63571ce67cc9364d66",
         "finalCompletionUsage": {
-          "promptTokens": 7337,
-          "completionTokens": 861,
-          "totalTokens": 8198
+          "promptTokens": 7378,
+          "completionTokens": 510,
+          "totalTokens": 7888
         }
       }
     },
@@ -185,9 +177,9 @@
       "details": {
         "cryptoId": 4705,
         "quantity": 2,
-        "priceUsd": 3753.643520529282,
-        "calculatedUsd": 7507.287041058564,
-        "sourceTimestamp": "2026-12-09T11:43:11.482Z"
+        "priceUsd": 3753.109255396813,
+        "calculatedUsd": 7506.218510793626,
+        "sourceTimestamp": "2026-12-09T12:46:12.317Z"
       }
     },
     {

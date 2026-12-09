@@ -4,7 +4,7 @@ export default function Methodology() {
   return (
     <main id="main-content" className="document-page">
       <Link href="/">← Back to ExposureGuard AI</Link>
-      <h1>Follow the exposure.</h1>
+      <h1>How exposure is calculated.</h1>
       <p className="document-lead">
         An estimate of underlying economic sensitivity, with every assumption visible.
       </p>
@@ -20,7 +20,7 @@ export default function Methodology() {
         USD notionals are explicit hypothetical inputs. Quantity mode uses quantity × the individual
         token’s positive USD quote, with both source and retrieval times within fifteen minutes.
         Missing or stale quotes leave quantity positions explicitly unvalued and outside known USD
-        totals. Aggregate asset prices and demo prices are never substituted.
+        totals. The calculation uses the individual token quote.
       </p>
       <h2>Direct and indirect exposure</h2>
       <p>
@@ -67,10 +67,10 @@ export default function Methodology() {
       <p>
         Quotes are cached for at least five minutes. Metadata is cached for 24 hours. The
         application requires real CMC responses and distinguishes live retrievals, cached responses
-        and unavailable data. No demo catalog is substituted when CMC fails. Catalog retrieval and
-        response times must be within fifteen minutes; the interface refreshes every five minutes.
-        CMC source-update timestamps and retrieval timestamps are separate. A recent fetch does not
-        guarantee the underlying quote has updated. Market prices are references; quantity
+        and unavailable data. Analysis pauses if current CMC data is unavailable. Catalog retrieval
+        and response times must be within fifteen minutes; the interface refreshes every five
+        minutes. CMC source-update timestamps and retrieval timestamps are separate. A recent fetch
+        does not guarantee the underlying quote has updated. Market prices are references; quantity
         calculations require a fresh individual token quote.
       </p>
       <h2>Counts and concentration</h2>
@@ -83,11 +83,11 @@ export default function Methodology() {
       <h2>AI interpretation and privacy</h2>
       <p>
         DeepSeek Flash receives the relevant hypothetical scenario only after explicit consent.
-        Authoritative numbers come from backend calculations. Report metric and evidence IDs must
-        belong to the current snapshot; invalid output is rejected. Optional investigation permits
-        at most four scoped read-only tool calls. AI failure leaves the deterministic analysis
-        usable. Valid citations do not prove every interpretation is correct. No wallet or trading
-        access is requested.
+        Figures come from the exposure calculations. Report metric and evidence IDs must belong to
+        the current snapshot; invalid output is rejected. Optional investigation permits at most
+        four scoped read-only tool calls. AI failure leaves the deterministic analysis usable. Valid
+        citations do not prove every interpretation is correct. No wallet or trading access is
+        requested.
       </p>
       <h2>Sources</h2>
       <ul>

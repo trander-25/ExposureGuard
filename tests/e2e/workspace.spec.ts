@@ -1,3 +1,4 @@
+import { openDetails, chooseToken } from '../../scripts/browser-actions.mjs';
 import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { catalogFixture } from '../fixtures/catalog';
@@ -7,6 +8,7 @@ test.beforeEach(async ({ page }) => {
 
 test('exported impact report includes the calculation and source state', async ({ page }) => {
   await page.goto('/');
+  await openDetails(page, '#detailed-analysis');
   await page.getByTestId('load-etf-example').click();
   await page.getByTestId('compare-trade').click();
   const downloaded = page.waitForEvent('download');
@@ -23,7 +25,8 @@ test('exported impact report includes the calculation and source state', async (
 });
 test('purchase and replacement explain different asset and issuer effects', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('before your next trade');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Portfolio exposure');
+  await openDetails(page, '#detailed-analysis');
   await page.getByTestId('load-etf-example').click();
   await page.getByTestId('compare-trade').click();
   await expect(page.locator('#impact')).toContainText('51.69%');
@@ -34,7 +37,7 @@ test('purchase and replacement explain different asset and issuer effects', asyn
   await expect(page.locator('#impact')).toContainText('Same underlying exposure');
   await expect(page.locator('#impact')).toContainText('60.00%');
   await expect(page.locator('#impact')).toContainText('$10,000');
-  await page.getByLabel('Amount to replace (USD)').fill('1000');
+  await page.getByLabel('Amount to switch (USD)').fill('1000');
   await expect(page.getByRole('status').filter({ hasText: 'Trade inputs changed' })).toBeVisible();
   await page.getByTestId('compare-trade').click();
   await expect(page.locator('#impact')).toContainText('50.00%');
@@ -43,12 +46,13 @@ test('portfolio builder searches, adds, edits, removes and persists positions', 
   page,
 }) => {
   await page.goto('/');
+  await expect(page.getByTestId('try-example')).toBeEnabled();
+  await page.getByRole('button', { name: 'Clear portfolio', exact: true }).click();
   await page.getByTestId('build-portfolio').click();
   const addForm = page.locator('.add-form');
-  await addForm.getByLabel('Search underlying asset or token').fill('Apple');
-  await addForm.getByLabel('Position token', { exact: true }).selectOption('38037');
-  await addForm.getByLabel('Position value (USD)').fill('1500');
-  await addForm.getByRole('button', { name: 'Add to portfolio' }).click();
+  await chooseToken(page, 'Token you own', 'AAPLon');
+  await addForm.getByLabel('Holding value (USD)').fill('1500');
+  await addForm.getByRole('button', { name: 'Save holding' }).click();
   await expect(page.getByLabel('USD value for AAPLon')).toHaveValue('1500');
   await page.getByLabel('USD value for AAPLon').fill('1700');
   await page.getByLabel('USD value for AAPLon').press('Tab');
@@ -60,7 +64,9 @@ test('portfolio builder searches, adds, edits, removes and persists positions', 
 });
 test('evidence, allocation tabs and contribution breakdown are usable', async ({ page }) => {
   await page.goto('/');
+  await openDetails(page, '#detailed-analysis');
   await page.getByTestId('load-etf-example').click();
+  await openDetails(page, '#detailed-analysis');
   await page.locator('#explorer summary').filter({ hasText: 'NVDA' }).click();
   await expect(page.locator('#explorer')).toContainText('SPYon · indirect');
   await expect(page.locator('#explorer')).toContainText('$202.80');
@@ -73,7 +79,7 @@ test('evidence, allocation tabs and contribution breakdown are usable', async ({
   await expect(page.locator('#evidence')).toContainText('2026-12-07');
   await expect(page.locator('#evidence')).toContainText('64.21%');
   await page.getByRole('link', { name: 'Read full methodology' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Follow the exposure.');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('How exposure is calculated.');
 });
 test('unavailable API and malformed saved data recover without hiding limitations', async ({
   page,
@@ -83,8 +89,10 @@ test('unavailable API and malformed saved data recover without hiding limitation
   );
   await page.addInitScript(() => localStorage.setItem('exposure-guard:portfolio:v1', '{bad-json'));
   await page.goto('/');
-  await expect(page.locator('.data-strip')).toContainText('CMC unavailable');
-  await expect(page.getByRole('status').filter({ hasText: 'HTTP_401' })).toBeVisible();
+  await expect(page.locator('.data-strip')).toContainText('Market data unavailable');
+  await expect(
+    page.getByRole('status').filter({ hasText: 'We could not verify current market data' }),
+  ).toBeVisible();
   await expect(page.getByTestId('compare-trade')).toBeDisabled();
   await expect(page.getByTestId('load-etf-example')).toBeDisabled();
   await expect(page.locator('#impact')).toHaveCount(0);
@@ -96,6 +104,7 @@ test('layout stays within the viewport and there are no client runtime errors', 
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/');
+  await openDetails(page, '#detailed-analysis');
   await page.getByTestId('load-etf-example').click();
   await page.getByTestId('compare-trade').click();
   await expect(page.locator('#impact')).toBeVisible();

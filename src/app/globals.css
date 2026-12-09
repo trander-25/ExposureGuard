@@ -430,7 +430,7 @@ summary::marker {
 .status-dot.loading {
   background: var(--muted);
 }
-.status-dot.demo {
+.status-dot.unavailable {
   background: var(--amber);
 }
 .notice {

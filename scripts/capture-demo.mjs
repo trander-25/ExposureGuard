@@ -1,3 +1,4 @@
+import { openDetails } from './browser-actions.mjs';
 import { chromium } from '@playwright/test';
 import { mkdir, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -20,6 +21,7 @@ try {
   await page.getByText('Connecting to CoinMarketCap').waitFor({ state: 'hidden' });
   await page.screenshot({ path: 'docs/screenshots/workspace-empty.png', fullPage: false });
   await hold(20);
+  await openDetails(page, '#detailed-analysis');
   await page.getByTestId('load-etf-example').click();
   await page.locator('#workspace').scrollIntoViewIfNeeded();
   await hold(25);
@@ -34,6 +36,7 @@ try {
   await page.locator('#impact').scrollIntoViewIfNeeded();
   await page.screenshot({ path: 'docs/screenshots/replacement-impact.png' });
   await hold(20);
+  await openDetails(page, '#detailed-analysis');
   await page.locator('#explorer summary').filter({ hasText: 'NVDA' }).click();
   await page.locator('#explorer').scrollIntoViewIfNeeded();
   await hold(15);

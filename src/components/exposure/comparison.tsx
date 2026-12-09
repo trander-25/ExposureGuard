@@ -1,10 +1,16 @@
 'use client';
-import { ArrowDownToLine, ArrowRight, ArrowUpRight, GitBranch, Info } from 'lucide-react';
+import { ArrowDownToLine, ArrowRight, Info } from 'lucide-react';
 import type { AllocationChange, Catalog, SimulationResult } from '@/lib/exposure/types';
 import { money, percent, pp } from '@/lib/formatting';
 export function Comparison({ result, catalog }: { result: SimulationResult; catalog: Catalog }) {
   const known = result.underlyingChanges.filter((r) => !r.unresolved);
   const main = known[0];
+  const headline =
+    result.after.unresolvedExposureUsd > result.before.unresolvedExposureUsd
+      ? 'Part of this trade’s exposure is still unknown.'
+      : main && Math.abs(main.changePp) > 0.0001
+        ? `${main.symbol} exposure would ${main.changePp > 0 ? 'increase' : 'decrease'}.`
+        : 'Your verified underlying exposure stays the same.';
   function exportReport() {
     const report = {
       generatedAt: new Date().toISOString(),
@@ -42,34 +48,24 @@ export function Comparison({ result, catalog }: { result: SimulationResult; cata
     <section id="impact" className="impact-section" aria-labelledby="impact-title">
       <div className="section-heading">
         <div>
-          <h2 id="impact-title">Here is what would change</h2>
-          <p>Start with the asset mix and issuer mix. Then compare the percentages below.</p>
+          <h2 id="impact-title">{headline}</h2>
+          <p className="result-explanation">{result.explanation}</p>
         </div>
         <button className="button quiet" onClick={exportReport}>
           <ArrowDownToLine size={16} /> Download report
         </button>
       </div>
-      <div className="insight" role="status">
-        <div className="insight-icon">
-          <GitBranch size={25} />
-        </div>
-        <div>
-          <h3>
-            {main && main.changePp > 0
-              ? `More of your portfolio would depend on ${main.name}.`
-              : 'See how the assets and issuers behind your tokens would change.'}
-          </h3>
-          <p>{result.explanation}</p>
-        </div>
-        <span className="badge amber">Hypothetical analysis</span>
-      </div>
       <dl className="result-takeaways">
         <div>
-          <dt>Asset mix</dt>
+          <dt>{main ? `${main.symbol} share of portfolio` : 'Asset mix'}</dt>
           <dd>
-            {result.introducesUnderlying
-              ? 'Adds a new underlying asset'
-              : 'No new verified underlying asset'}
+            {main ? (
+              <>
+                {percent(main.beforePercent)} <ArrowRight size={16} /> {percent(main.afterPercent)}
+              </>
+            ) : (
+              'No verified exposure available'
+            )}
           </dd>
         </div>
         <div>
@@ -84,10 +80,11 @@ export function Comparison({ result, catalog }: { result: SimulationResult; cata
           </dd>
         </div>
       </dl>
+      <p className="comparison-unit">Changes are shown in percentage points (pp).</p>
       <div className="comparison-grid">
         <div className="panel comparison-panel">
           <div className="panel-heading">
-            <h3>Underlying exposure</h3>
+            <h3>Asset exposure</h3>
             <div className="legend">
               <span>
                 <i className="before-dot" />
@@ -107,6 +104,12 @@ export function Comparison({ result, catalog }: { result: SimulationResult; cata
               <ChangeRow key={row.id} row={row} />
             ))}
           </div>
+          {known.length > 3 && (
+            <p className="field-help">
+              Showing 3 of {known.length} verified assets. Open detailed analysis for the full
+              breakdown.
+            </p>
+          )}
           {!known.length && (
             <p className="empty-copy">
               No supported underlying exposure could be calculated. Review unresolved instruments
@@ -123,30 +126,54 @@ export function Comparison({ result, catalog }: { result: SimulationResult; cata
         </div>
         <div className="panel comparison-panel">
           <div className="panel-heading">
-            <h3>Issuer allocation</h3>
-            <Info size={17} className="muted" />
+            <h3>Issuer exposure</h3>
           </div>
           <p className="field-help">
             The share linked to each token provider. A different issuer can still offer exposure to
             the same asset.
           </p>
           <div className="comparison-rows">
-            {result.issuerChanges.map((row) => (
+            {result.issuerChanges.slice(0, 3).map((row) => (
               <ChangeRow key={row.id} row={row} />
             ))}
           </div>
-          <div className="trade-facts">
-            <span>
-              <ArrowUpRight size={15} /> New underlying:{' '}
-              <strong>{result.introducesUnderlying ? 'Yes' : 'No'}</strong>
-            </span>
-            <span>
-              <ArrowUpRight size={15} /> New issuer:{' '}
-              <strong>{result.introducesIssuer ? 'Yes' : 'No'}</strong>
-            </span>
-          </div>
+          {result.issuerChanges.length > 3 && (
+            <p className="field-help">
+              Showing 3 of {result.issuerChanges.length} issuers. Open detailed analysis for the
+              full breakdown.
+            </p>
+          )}
         </div>
       </div>
+      <div className="coverage-note">
+        <Info size={17} />
+        <p>
+          Asset coverage: <strong>{percent(result.before.dataCoveragePercent)}</strong> before →{' '}
+          <strong>{percent(result.after.dataCoveragePercent)}</strong> after. Unresolved:{' '}
+          {money(result.before.unresolvedExposureUsd)} → {money(result.after.unresolvedExposureUsd)}
+          .{' '}
+          {result.before.tokenAllocation.some((t) => t.id === '38067') ||
+          result.after.tokenAllocation.some((t) => t.id === '38067')
+            ? 'SPY includes undisclosed holdings and constituents without a verified CMC mapping.'
+            : result.after.unresolvedExposureUsd > 0
+              ? 'Positions without verified asset mappings remain unresolved.'
+              : ''}
+        </p>
+      </div>
+    </section>
+  );
+}
+export function DetailedComparison({ result }: { result: SimulationResult }) {
+  return (
+    <>
+      <details className="complete-issuers">
+        <summary>Full issuer breakdown</summary>
+        <div className="comparison-rows">
+          {result.issuerChanges.map((row) => (
+            <ChangeRow key={row.id} row={row} />
+          ))}
+        </div>
+      </details>
       <details className="advanced-measures">
         <summary>Advanced: asset counts and concentration</summary>
         <p className="field-help">
@@ -189,20 +216,6 @@ export function Comparison({ result, catalog }: { result: SimulationResult; cata
           ))}
         </div>
       </details>
-      <div className="coverage-note">
-        <Info size={17} />
-        <p>
-          Underlying exposure we can explain:{' '}
-          <strong>{percent(result.before.dataCoveragePercent)}</strong> before →{' '}
-          <strong>{percent(result.after.dataCoveragePercent)}</strong> after. Unresolved value:{' '}
-          {money(result.before.unresolvedExposureUsd)} → {money(result.after.unresolvedExposureUsd)}
-          .{' '}
-          {result.before.tokenAllocation.some((t) => t.id === '38067') ||
-          result.after.tokenAllocation.some((t) => t.id === '38067')
-            ? 'SPY includes undisclosed holdings and constituents without a verified CMC mapping.'
-            : 'Amounts without verified mappings remain unexplained; they are never assigned an invented asset.'}
-        </p>
-      </div>
       <details className="change-table">
         <summary>Inspect all exposure changes, including unresolved amounts</summary>
         <div
@@ -238,7 +251,7 @@ export function Comparison({ result, catalog }: { result: SimulationResult; cata
           </table>
         </div>
       </details>
-    </section>
+    </>
   );
 }
 function ChangeRow({ row }: { row: AllocationChange }) {
@@ -251,12 +264,14 @@ function ChangeRow({ row }: { row: AllocationChange }) {
         </span>
       </div>
       <div className="bar-line">
+        <span className="bar-phase">Before</span>
         <div className="track">
           <span className="bar before" style={{ width: `${row.beforePercent}%` }} />
         </div>
         <span>{percent(row.beforePercent)}</span>
       </div>
       <div className="bar-line">
+        <span className="bar-phase">After</span>
         <div className="track">
           <span className="bar after" style={{ width: `${row.afterPercent}%` }} />
         </div>

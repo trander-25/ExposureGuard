@@ -17,11 +17,17 @@ export default function Guide() {
         ExposureGuard shows these connections so you can see what a proposed trade adds to your
         existing portfolio.
       </p>
-      <h2>1. Add your holdings</h2>
+      <h2>Your portfolio</h2>
       <p>
-        Choose <strong>Try a sample portfolio</strong> to start with NVIDIA, Tesla and gold. The
-        sample amounts are hypothetical; the token data comes from CMC. Or choose{' '}
-        <strong>Add my holdings</strong> and select a token by its name, symbol or issuer.
+        On your first visit, a Starter portfolio is created after market data is verified: NVIDIA
+        xStock $3,000, Tesla xStock $2,000 and PAX Gold $5,000. These are preconfigured hypothetical
+        holdings, not imported personal investments. Existing saved portfolios are never replaced
+        automatically.
+      </p>
+      <p>
+        Choose <strong>Add holding</strong> to enter your own positions, or edit the values already
+        shown. Choose a token by name, asset or issuer, enter its value, then select{' '}
+        <strong>Save holding</strong>.
       </p>
       <ul>
         <li>
@@ -35,10 +41,10 @@ export default function Guide() {
       </ul>
       <p>
         Repeat for each holding. Your entries are saved in this browser. Use <strong>Undo</strong>{' '}
-        after adding, editing, removing, clearing or loading an example to restore the previous
+        after adding, editing, removing, clearing or resetting the portfolio to restore the previous
         holdings.
       </p>
-      <h2>2. Try a proposed trade</h2>
+      <h2>Your next investment</h2>
       <ul>
         <li>
           <strong>Add new money:</strong> choose the token and amount you would add. The portfolio
@@ -51,17 +57,17 @@ export default function Guide() {
         </li>
       </ul>
       <p>
-        Read the preview, then choose <strong>Compare before &amp; after</strong>. Nothing is bought
-        or sold. Fees, tax and slippage are not included.
+        Read the preview, then choose <strong>Analyze investment</strong>. Nothing is bought or
+        sold. Fees, tax and slippage are not included.
       </p>
-      <h2>3. Read the comparison</h2>
+      <h2>Reading the analysis</h2>
       <p>
         Start with the summary. It tells you whether the proposal adds a verified underlying asset,
         adds an issuer and changes the known portfolio value. The charts then show the percentage
         linked to each asset and issuer.
       </p>
       <p>
-        For example, a NVIDIA allocation changing from 30% to 41.67% rises by{' '}
+        A NVIDIA allocation changing from 30% to 41.67% rises by{' '}
         <strong>11.67 percentage points</strong>. This describes the portfolio mix, not an
         investment return or price forecast. More issuers and more exposure to an existing asset can
         happen at the same time.
@@ -71,17 +77,23 @@ export default function Guide() {
         undisclosed ETF holdings stay unresolved. Advanced counts and concentration measures are
         available in the expandable sections.
       </p>
-      <h2>4. Ask for an AI explanation, if useful</h2>
+      <h2>Investment insights</h2>
       <p>
-        Choose a question, review the DeepSeek disclosure, select the consent checkbox and choose{' '}
-        <strong>Explain this comparison</strong>. This sends the relevant hypothetical holdings and
-        comparison to DeepSeek. It does not connect a wallet.
+        Before analyzing, select <strong>Include investment insights</strong> and review the
+        disclosure. Choosing <strong>Analyze investment</strong> then sends this hypothetical
+        portfolio and comparison to DeepSeek. The calculated results appear immediately while AI is
+        pending. No wallet is connected.
       </p>
       <p>
-        The explanation discusses trade-offs and uncertainties. Its numbers come from the
-        application’s calculations. Choose <strong>Inspect supporting evidence</strong> to follow a
-        finding to its sources. A source reference does not guarantee every AI interpretation is
-        correct.
+        You can also choose <strong>Generate insights</strong> from the results. The default
+        explanation has three sections: what changed, why it matters and what remains unknown.
+        Additional questions, research and the complete findings are available through expandable
+        sections.
+      </p>
+      <p>
+        The explanation discusses trade-offs and uncertainties. Its figures come from the calculated
+        exposure analysis. Choose <strong>View sources</strong> to follow a finding to its sources.
+        A source reference does not guarantee every AI interpretation is correct.
       </p>
       <p>
         AI is optional. If an explanation is unavailable, the verified comparison remains usable.
@@ -94,7 +106,7 @@ export default function Guide() {
         <p>
           The app needs a current verified CMC response and at least one valued holding. If market
           data is unavailable, use <strong>Retry market data</strong>. Your entered holdings remain
-          saved. Demo or invented data is never substituted.
+          saved. Analysis resumes when a current verified response is available.
         </p>
       </details>
       <details>
@@ -118,7 +130,7 @@ export default function Guide() {
         <p>
           No. SPY uses a real, dated State Street top-holdings snapshot. Undisclosed holdings and
           constituents without a verified CMC mapping remain unresolved. The source and date are
-          shown in Evidence &amp; methodology.
+          shown in Data sources.
         </p>
       </details>
       <details>
