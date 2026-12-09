@@ -12,7 +12,7 @@ On the first visit, current CMC data verifies the editable **Starter portfolio**
 
 Use **Add holding** or **Edit** to manage positions, clear or **Reset portfolio** in the management dialog. Changes are saved in this browser; **Undo** restores the previous holdings and portfolio name. Starter positions are hypothetical inputs, not verified personal investments or imported wallet balances.
 
-AI is optional: select **Include investment insights** before **Analyze impact**, or consent and choose **Generate insights** from the results. Calculations appear immediately while DeepSeek works. The concise explanation covers what changes, why it matters and what remains unknown. Edits and reloads never silently make a paid AI request.
+**Analyze impact** calculates exposure and automatically requests investment insights from DeepSeek. No opt-in checkbox or second generation action is needed. Calculations appear immediately while DeepSeek works. The concise explanation covers what changes, why it matters and what remains unknown. Edits and reloads never silently make a paid AI request.
 
 Inputs and results share a bright split workspace. Changing inputs updates the deterministic preview immediately; previous insights are removed until explicitly requested again. **By asset** and **By issuer** switch the same comparison chart. **Data sources** opens a sheet with formulas, identities, allocation, relationships and export. **Help** remains separate.
 
@@ -26,7 +26,7 @@ Different token wrappers can reference the same stock. Different assets can shar
 
 ## What works
 
-- Search six reference assets and ten reviewed wrappers: NVIDIA, Tesla, Apple, Microsoft, SPY and gold.
+- Search a discovery-backed CMC catalog with more than 200 reference assets and 700 named tokens in the latest verification. Over 200 tokens have supported exposure models. Counts vary with actual upstream responses. Search paginates locally in groups of 40; unreviewed exposure is clearly labeled.
 - Add/edit/remove positions, load examples and persist positions locally.
 - Explicit **USD notional** or **token quantity × a valid current individual token quote**. Missing/stale quotes never become fabricated prices.
 - Independent token, underlying, issuer and CMC reference-category allocation, counts and documented known-exposure HHI.
@@ -51,7 +51,7 @@ On a first visit, analyze the preselected $2,000 NVDAon investment. Use **Reset 
 
 The initial positions are $3,000 NVDAx, $2,000 TSLAx and $5,000 PAXG. NVIDIA rises **11.6667 percentage points** while a new issuer is introduced. This is a trade-off, not a recommendation or proof of lower overall risk.
 
-Check the provider disclosure, then select **Generate insights**. Figures are rendered from backend metric IDs; model prose is qualitative. Expand supporting evidence and the real execution record. Optional investigation allows one planning round and at most four read-only tool calls.
+Select **Analyze impact**; insights are generated automatically. Figures are rendered from backend metric IDs; model prose is qualitative. Expand supporting evidence and the real execution record. Optional investigation allows one planning round and at most four read-only tool calls.
 
 The original **Load ETF portfolio** preserves the ETF demonstration: $4,000 NVDAx + $4,000 SPYon + $2,000 PAXG. NVIDIA goes from 42.028% to 51.69% when adding $2,000 NVDAon. Replacing $2,000 NVDAx instead preserves NVIDIA exposure and moves Ondo allocation 40% → 60%.
 
@@ -112,7 +112,7 @@ npm run security:scan
 
 The current browser E2E suite uses the actual CMC-backed app and installed Chrome. The `@live` AI test is separate because it consumes provider requests. Isolated engine/transport unit fixtures remain under tests; they are not used by the application or presented as real-provider proof.
 
-For complete production verification, start the built app on port 3001 and run `npm run verify:frontend`. It independently contacts CMC, tests the six viewport layouts, runs real DeepSeek scenarios and starts genuine missing-credential production servers. The latest run passed **30 checks**, alongside **14 actual-data E2E checks**. `verify:live` and `verify:commercial` run the same full verifier; `verify:ux` runs the 24-check path without generating AI. See [research and current verification](docs/frontend-redesign.md). Full checks consume real provider requests.
+For complete production verification, start the built app on port 3001 and run `npm run verify:polish` for current responsive, large-portfolio and real-provider checks. `npm run verify:frontend` independently contacts CMC, tests the six viewport layouts, runs real DeepSeek scenarios and starts genuine missing-credential production servers. The earlier rebuild passed 30 checks. Current polish verification is documented in [the real-data and usability report](docs/product-polish.md), alongside 14 actual-data E2E checks. `verify:live` and `verify:commercial` run the same full verifier; `verify:ux` skips extended AI scenarios; the normal interface still automatically requests insights when Analyze impact is selected. See [research and current verification](docs/frontend-redesign.md). Full checks consume real provider requests.
 
 ## Methodology and limits
 

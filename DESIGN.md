@@ -12,7 +12,7 @@ Canvas #F4F7FC, white surface, ink #14213D, secondary #475569, primary #2563EB, 
 
 Inter, self-hosted under SIL OFL. Central rem scale in src/app/globals.css: page 32px, section 20px, main value 36px, result 30px, body and inputs 16px, buttons/table 15px, secondary labels 14px. 12–13px only for metadata. Tabular numerical figures. No decorative animation or dark-mode toggle.
 
-Spacing follows 4/8px increments. Desktop page padding 32px, 24px column gap, 38/62 split, maximum width 1440px, 56px header. Inputs 48px and main action 46px. Shared Button defaults are at least 44px, including when Radix triggers change data-slot attributes. Rounded surfaces use 12px; controls 8px. Three holdings preview as rows, with all holdings in an accessible management dialog.
+Spacing follows 4/8px increments. Desktop page padding 32px, 24px column gap, 38/62 split, maximum width 1440px, 56px header. Inputs 48px and main action 46px. Shared Button defaults are at least 44px, including when Radix triggers change data-slot attributes. Rounded surfaces use 12px; controls 8px. All holdings render in a bounded native scroll area; the management dialog has its own bounded list. Large dollar values use a compact display with an exact-value tooltip.
 
 ## Component foundation
 
@@ -22,6 +22,6 @@ Horizontal Recharts comparison composes the official shadcn horizontal/multiple 
 
 ## Interaction and accessibility
 
-Native validated amount fields, explicit labels, grouped searchable assets, keyboard tabs, Escape dismissal, focus restoration to the actual management trigger, real pending/unavailable states and normal page scrolling. Returning an old input value cannot revive old authorization. Browser cancellation prevents stale reports from replacing current previews. A separate reserved insights area keeps loading away from deterministic figures. Default insights display whole validated statements with a four-sentence budget; full findings and qualifications stay in the details sheet.
+Native validated amount fields, explicit labels, grouped searchable assets, keyboard tabs, Escape dismissal, focus restoration to the actual management trigger, real pending/unavailable states and normal page scrolling. Returning an old input value cannot revive old authorization. Browser cancellation prevents stale reports from replacing current previews. Analyze impact automatically requests insights with a short disclosure. Loading and failure states stay below deterministic figures; there are no AI opt-in or research-option controls. Default insights display whole validated statements with a four-sentence budget; full findings and qualifications stay in the details sheet.
 
-Research and actual browser verification: docs/frontend-redesign.md. This is not a claim of a user study or complete WCAG certification.
+First-use copy names tokenized stocks, funds and gold, describes overlap, and labels starter amounts as examples. Current verification: docs/product-polish.md. Original rebuild research: docs/frontend-redesign.md. This is not a claim of a user study or complete WCAG certification.

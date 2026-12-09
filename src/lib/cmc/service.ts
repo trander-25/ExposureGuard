@@ -32,10 +32,22 @@ export async function getQuotes(): Promise<Catalog> {
       'quotes',
       Math.min(ttl('CMC_QUOTES_TTL_SECONDS', 300, 300), MAX_CATALOG_AGE_MS),
       async () => {
+        const map = await getAssetMap();
+        const requested = new Set(approvedRwaIds);
+        const candidates = map.assets.filter((asset) => asset.hasTokens);
+        // Reserve room for actual ETF discovery, then fill the bounded batch with ranked assets.
+        for (const asset of [
+          ...candidates.filter((a) => a.assetType === 'etf').slice(0, 40),
+          ...candidates,
+        ]) {
+          if (requested.size >= 250) break;
+          requested.add(asset.rwaId);
+        }
         budget();
         const response = await cmcRequest('/v5/real-world-assets/quotes/latest', {
-          rwa_id: approvedRwaIds.join(','),
+          rwa_id: [...requested].join(','),
           convert: 'USD',
+          skip_invalid: 'true',
         });
         return requireRealCatalog(normalizeQuotes(response.body, response.retrievedAt));
       },
@@ -49,22 +61,36 @@ export async function getQuotes(): Promise<Catalog> {
 }
 export async function getAssetMap() {
   const result = await cache.get('map', ttl('CMC_METADATA_TTL_SECONDS', 86400, 3600), async () => {
-    budget();
-    const response = await cmcRequest('/v5/real-world-assets/map', {
-      symbol: 'NVDA,GOLD,SPY,AAPL,MSFT,TSLA',
-      limit: '10',
-    });
-    const parsed = mapSchema.parse(response.body);
-    if (parsed.status.error_code !== 0) throw new CmcError('INVALID_RESPONSE', 502);
+    const queries: Record<string, string>[] = [
+      { limit: '250', sort: 'rwa_rank' },
+      { asset_type: 'etf', limit: '100', sort: 'rwa_rank' },
+      {
+        symbol: 'SPY,QQQ,IWM,VOO,IVV,TLT,GLD,IAU,SLV,SGOV,USFR,SHV,HYG,VTI,TQQQ,SQQQ',
+        limit: '100',
+      },
+    ];
+    const responses = await Promise.all(
+      queries.map(async (params) => {
+        budget();
+        const response = await cmcRequest('/v5/real-world-assets/map', params);
+        const parsed = mapSchema.parse(response.body);
+        if (parsed.status.error_code !== 0) throw new CmcError('INVALID_RESPONSE', 502);
+        return { ...response, parsed };
+      }),
+    );
+    const unique = new Map(
+      responses.flatMap((r) => r.parsed.data.rwa_assets).map((a) => [a.rwa_id, a]),
+    );
     return {
-      assets: parsed.data.rwa_assets.map((a) => ({
+      assets: [...unique.values()].map((a) => ({
         rwaId: a.rwa_id,
         name: a.name,
         symbol: a.symbol,
         assetType: a.asset_type,
+        hasTokens: a.has_tokens === true,
       })),
-      retrievedAt: response.retrievedAt,
-      responseTimestamp: parsed.status.timestamp,
+      retrievedAt: responses[responses.length - 1].retrievedAt,
+      responseTimestamp: responses[responses.length - 1].parsed.status.timestamp,
     };
   });
   return { ...result.value, state: result.cached ? 'cached' : 'live' };

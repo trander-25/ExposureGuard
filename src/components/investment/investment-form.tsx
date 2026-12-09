@@ -72,6 +72,8 @@ export function InvestmentForm({ workspace: w }: { workspace: InvestmentWorkspac
               <span aria-hidden="true">$</span>
               <Input
                 id="trade-amount"
+                name="investment-amount"
+                autoComplete="off"
                 aria-label={w.mode === 'add' ? 'Investment amount (USD)' : 'Amount to switch (USD)'}
                 type="number"
                 inputMode="decimal"
@@ -85,23 +87,6 @@ export function InvestmentForm({ workspace: w }: { workspace: InvestmentWorkspac
             </div>
           </div>
         </div>
-        <label className="insights-opt-in">
-          <input
-            type="checkbox"
-            data-testid="include-ai"
-            checked={w.includeAi}
-            onChange={(e) => w.setIncludeAi(e.target.checked)}
-          />{' '}
-          Include investment insights{' '}
-          <span title="Sends this hypothetical portfolio and comparison to DeepSeek when you analyze.">
-            using DeepSeek
-          </span>
-        </label>
-        {w.includeAi && (
-          <p className="consent-note">
-            Analyzing sends this hypothetical portfolio and comparison to DeepSeek.
-          </p>
-        )}
         {w.proposal.error && (
           <p className="field-error" role="alert">
             {w.proposal.error}
@@ -119,7 +104,7 @@ export function InvestmentForm({ workspace: w }: { workspace: InvestmentWorkspac
           {w.mode === 'add'
             ? 'Hypothetical purchase with new money.'
             : 'Hypothetical switch within your portfolio.'}{' '}
-          No trade is placed.
+          No trade is placed. Analysis includes insights from DeepSeek.
         </p>
       </form>
     </section>

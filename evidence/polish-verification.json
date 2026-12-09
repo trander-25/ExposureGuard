@@ -1,0 +1,83 @@
+{
+  "capturedAt": "2026-12-09T14:07:38.714Z",
+  "checks": [
+    {
+      "name": "Every catalog identity matches a fresh independent CMC response",
+      "detail": {
+        "assets": 231,
+        "tokens": 744,
+        "supported": 208,
+        "nullPrices": 253,
+        "message": "3 incomplete CMC token records were excluded; no names, tickers or prices were invented."
+      }
+    },
+    {
+      "name": "One Analyze impact action automatically generates a validated real DeepSeek report",
+      "detail": {
+        "snapshot": "9f26509273756f9b9bae",
+        "usage": {
+          "promptTokens": 4509,
+          "completionTokens": 712,
+          "totalTokens": 5221
+        }
+      }
+    },
+    {
+      "name": "Six responsive widths including 320px, with actual results and accessibility checks",
+      "detail": true
+    },
+    {
+      "name": "Search and pagination use the full real catalog locally, bounded to 40 options per page",
+      "detail": true
+    },
+    {
+      "name": "Mobile nested search and its focused input remain inside their containers",
+      "detail": {
+        "dialog": {
+          "left": 16,
+          "right": 304,
+          "top": 183.984375,
+          "bottom": 660.015625
+        },
+        "popup": {
+          "left": 37,
+          "right": 283,
+          "top": 412,
+          "bottom": 647.15625
+        },
+        "header": {
+          "left": 38,
+          "right": 282,
+          "top": 413,
+          "bottom": 461
+        },
+        "input": {
+          "left": 74,
+          "right": 270,
+          "top": 414.5,
+          "bottom": 458.5
+        }
+      }
+    },
+    {
+      "name": "Editing removes old insights and sends no extra AI request",
+      "detail": true
+    },
+    {
+      "name": "Longest real asset label, mobile sources and 200% reflow equivalent remain contained",
+      "detail": {
+        "symbol": "YLDEx"
+      }
+    },
+    {
+      "name": "80 genuine token identities render in bounded keyboard-scrollable portfolios; large numbers fit and AI context remains bounded",
+      "detail": {
+        "contextCharacters": 51914
+      }
+    },
+    {
+      "name": "No browser runtime errors",
+      "detail": []
+    }
+  ]
+}

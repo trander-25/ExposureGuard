@@ -82,7 +82,7 @@ export default function Methodology() {
       </p>
       <h2>AI interpretation and privacy</h2>
       <p>
-        DeepSeek Flash receives the relevant hypothetical scenario only after explicit consent.
+        DeepSeek Flash receives the relevant hypothetical scenario when you select Analyze impact.
         Figures come from the exposure calculations. Report metric and evidence IDs must belong to
         the current snapshot; invalid output is rejected. Optional investigation permits at most
         four scoped read-only tool calls. AI failure leaves the deterministic analysis usable. Valid

@@ -48,9 +48,8 @@ export function InvestmentInsights({
   trade: Trade;
   autoRequestId?: number;
 }) {
-  const [consent, setConsent] = useState(!!autoRequestId);
-  const [objective, setObjective] = useState('trade-offs');
-  const [investigate, setInvestigate] = useState(false);
+  const objective = 'trade-offs';
+  const investigate = false;
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<InsightsResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -58,7 +57,7 @@ export function InvestmentInsights({
   const started = useRef<number | undefined>(undefined);
   const run = useCallback(
     async (authorized: boolean) => {
-      if (!authorized || positions.length > 30) return;
+      if (!authorized || positions.length > 100) return;
       controller.current?.abort();
       const request = new AbortController();
       controller.current = request;
@@ -148,41 +147,18 @@ export function InvestmentInsights({
       ) : unavailable ? (
         <div className="insights-failure" role="status">
           <p>Investment insights are unavailable. Your exposure comparison is still ready.</p>
-          <Button variant="ghost" onClick={() => void run(consent)}>
+          <Button variant="ghost" onClick={() => void run(true)}>
             Retry insights
           </Button>
         </div>
       ) : (
-        <form
-          className="insights-manual"
-          onSubmit={(e) => {
-            e.preventDefault();
-            void run(consent);
-          }}
-        >
-          <label>
-            <input
-              type="checkbox"
-              data-testid="ai-consent"
-              checked={consent}
-              onChange={(e) => setConsent(e.target.checked)}
-              required
-            />{' '}
-            Send this hypothetical portfolio and comparison to DeepSeek.
-          </label>
-          <Button
-            variant="outline"
-            data-testid="ai-explain"
-            disabled={positions.length > 30}
-            type="submit"
-          >
-            Generate insights
-          </Button>
-        </form>
+        <p className="secondary-copy" role="status">
+          Preparing investment insights…
+        </p>
       )}
-      {positions.length > 30 && (
+      {positions.length > 100 && (
         <p className="secondary-copy">
-          Insights support up to 30 holdings. The full exposure comparison remains available.
+          Insights support up to 100 holdings. The full exposure comparison remains available.
         </p>
       )}
       {result && (
@@ -307,41 +283,6 @@ export function InvestmentInsights({
                     <li key={s}>{s}</li>
                   ))}
                 </ul>
-              </details>
-              <details data-testid="ai-options">
-                <summary>Ask a different question</summary>
-                <form
-                  className="research-form"
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    void run(consent);
-                  }}
-                >
-                  <label htmlFor="research-question">Focus</label>
-                  <select
-                    id="research-question"
-                    value={objective}
-                    onChange={(e) => setObjective(e.target.value)}
-                  >
-                    <option value="trade-offs">Main trade-offs</option>
-                    <option value="underlying-overlap">Asset overlap</option>
-                    <option value="issuer-dependence">Issuer dependence</option>
-                    <option value="token-versus-asset">Token and asset differences</option>
-                    <option value="missing-data">Missing data</option>
-                  </select>
-                  <label>
-                    <input
-                      data-testid="ai-investigate"
-                      type="checkbox"
-                      checked={investigate}
-                      onChange={(e) => setInvestigate(e.target.checked)}
-                    />{' '}
-                    Inspect related tokens first (one additional AI request).
-                  </label>
-                  <Button variant="outline" disabled={loading} type="submit">
-                    Generate new insights
-                  </Button>
-                </form>
               </details>
             </div>
           </SheetContent>

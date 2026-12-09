@@ -34,7 +34,7 @@ export async function generateAnalysis(
     },
   ];
   const context = JSON.stringify({ objective, ...bundle.context });
-  if (context.length > 42000)
+  if (context.length > 64000)
     return {
       state: 'unavailable' as const,
       report: null,
@@ -99,7 +99,7 @@ export async function generateAnalysis(
       });
     }
   }
-  if (JSON.stringify(investigation).length + context.length > 45000) investigation.length = 0;
+  if (JSON.stringify(investigation).length + context.length > 70000) investigation.length = 0;
   let lastCode = 'AI_UNAVAILABLE';
   for (let attempt = 0; attempt < 2; attempt++) {
     const remaining = 28000 - (Date.now() - startedAt);

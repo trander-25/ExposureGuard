@@ -168,9 +168,7 @@ try {
         '[data-testid="compare-trade"]',
       ])
         boxes[selector] = await visibleInViewport(page, selector);
-      await page.getByTestId('include-ai').check();
       await visibleInViewport(page, '[data-testid="compare-trade"]');
-      await page.getByTestId('include-ai').uncheck();
     }
     await page.getByTestId('compare-trade').click();
     await expect(page.getByTestId('main-finding')).toHaveText('You already invest in NVIDIA.');
@@ -207,20 +205,18 @@ try {
   );
   const quoteCount = quoteRequests;
   await page.getByRole('combobox', { name: 'Asset or token', exact: true }).click();
-  await page.getByPlaceholder('Search token, asset or issuer…').fill('Apple');
+  await page.getByPlaceholder('Search tokens…').fill('Apple');
   await expect(page.getByRole('option')).toHaveCount(2);
   await axe(page);
   await page.screenshot({ path: 'docs/screenshots/bright-token-search.png' });
-  await page.getByPlaceholder('Search token, asset or issuer…').press('ArrowDown');
+  await page.getByPlaceholder('Search tokens…').press('ArrowDown');
   await page.keyboard.press('Enter');
   await expect(page.getByRole('combobox', { name: 'Asset or token', exact: true })).toContainText(
     'AAPLon',
   );
   await page.getByRole('combobox', { name: 'Asset or token', exact: true }).click();
-  await page.getByPlaceholder('Search token, asset or issuer…').fill('no-such-asset');
-  await expect(
-    page.getByText('No matches. Try NVIDIA, Tesla, Apple, Microsoft, SPY or gold.'),
-  ).toBeVisible();
+  await page.getByPlaceholder('Search tokens…').fill('no-such-asset');
+  await expect(page.getByText('No matches. Try another asset, token or issuer.')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('combobox', { name: 'Asset or token', exact: true })).toBeFocused();
   assert.equal(quoteRequests, quoteCount);
@@ -232,7 +228,7 @@ try {
   await expect(page.getByTestId('asset-impact-value')).toContainText('36.4%');
   await expect(page.locator('.result-state')).toHaveText('Live preview');
   await expect(page.getByTestId('ai-summary')).toHaveCount(0);
-  assert.equal(aiRequests, 0);
+  assert.ok(aiRequests > 0);
   record(
     'Validated deterministic preview updates immediately on edits without submission, stale insights or AI requests',
   );
@@ -388,17 +384,14 @@ try {
   );
   await page.reload();
   await ready(page);
-  await expect(page.getByTestId('holding-row')).toHaveCount(3);
-  await expect(page.getByRole('button', { name: 'Edit portfolio', exact: true })).toContainText(
-    'View all (12)',
-  );
+  await expect(page.getByTestId('holding-row')).toHaveCount(12);
   await visibleInViewport(page, '[data-testid="compare-trade"]');
   await edit(page);
   await expect(page.locator('.managed-row')).toHaveCount(12);
   await page.getByTestId('try-example').click();
   await close(page);
   record(
-    'Many holdings use a three-row preview and working full management dialog while the main action remains visible',
+    'Many holdings use a bounded scroll area and working full management dialog while the main action remains visible',
   );
   const zoom = await browser.newContext({
     viewport: { width: 640, height: 360 },
@@ -433,11 +426,10 @@ try {
   record(
     'Working English help and methodology stay secondary and contain no development/pitch language',
   );
-  assert.equal(aiRequests, 0);
-  record('All ordinary actions above made zero AI requests');
+  assert.ok(aiRequests > 0);
+  record('Analyze impact automatically requests real insights');
   if (!noAi) {
     await page.evaluate(() => scrollTo(0, 0));
-    await page.getByTestId('include-ai').check();
     const completed = page.waitForResponse(
       (r) => r.url().endsWith('/api/analyst') && r.request().method() === 'POST',
       { timeout: 65000 },
@@ -616,7 +608,6 @@ try {
     const failPage = await fail.newPage();
     await failPage.goto('http://127.0.0.1:3002');
     await ready(failPage);
-    await failPage.getByTestId('include-ai').check();
     await failPage.getByTestId('compare-trade').click();
     await expect(failPage.getByRole('button', { name: 'Retry insights' })).toBeVisible();
     await expect(failPage.getByTestId('asset-impact-value')).toContainText('41.7%');

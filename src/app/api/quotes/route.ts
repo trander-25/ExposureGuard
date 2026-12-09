@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { approvedRwaIds, getQuotes } from '@/lib/cmc/service';
+import { getQuotes } from '@/lib/cmc/service';
 import { CmcError } from '@/lib/cmc/client';
 export const runtime = 'nodejs';
 export async function GET(request: NextRequest) {
@@ -7,20 +7,20 @@ export async function GET(request: NextRequest) {
   if ([...query.keys()].some((k) => k !== 'ids'))
     return NextResponse.json({ error: 'Unsupported query parameter.' }, { status: 400 });
   const ids = query.get('ids');
-  if (
-    query.getAll('ids').length > 1 ||
-    (ids &&
-      (!/^\d+(,\d+){0,5}$/.test(ids) ||
-        ids.split(',').some((id) => !approvedRwaIds.includes(Number(id)))))
-  )
+  if (query.getAll('ids').length > 1 || (ids && !/^\d+(,\d+){0,249}$/.test(ids)))
     return NextResponse.json(
-      { error: 'Use up to six supported RWA identifiers.' },
+      { error: 'Use up to 250 available RWA identifiers.' },
       { status: 400 },
     );
   try {
-    // All requests share one fixed six-asset upstream batch, preventing parameter cache busting.
+    // All requests share one discovery-backed batch; URL parameters never reach the upstream host.
     const catalog = await getQuotes();
     const selected = ids ? new Set(ids.split(',').map(Number)) : null;
+    if (selected && [...selected].some((id) => !catalog.assets.some((asset) => asset.rwaId === id)))
+      return NextResponse.json(
+        { error: 'An asset is not available in the current CMC catalog.' },
+        { status: 400 },
+      );
     return NextResponse.json(
       {
         ...catalog,

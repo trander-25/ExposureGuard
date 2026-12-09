@@ -98,7 +98,7 @@ export function buildEvidenceBundle(
   });
   sourceIds.push('input-values');
   const hasEtf = catalog.tokens.some(
-    (t) => relevantIds.has(t.cryptoId) && t.exposureSupportStatus === 'etf',
+    (t) => relevantIds.has(t.cryptoId) && compositions.some((c) => c.rwaId === t.rwaId),
   );
   const etfSources = hasEtf ? ['etf-source'] : [];
   if (hasEtf)
@@ -350,8 +350,27 @@ export function buildEvidenceBundle(
       proposedRwaId: catalog.tokens.find((t) => t.cryptoId === trade.cryptoId)!.rwaId,
       proposedToken: safeSymbol(catalog.tokens.find((t) => t.cryptoId === trade.cryptoId)!.symbol),
       mode: trade.mode,
-      metrics,
-      evidence,
+      // The model receives the same facts once; full request provenance remains in the response.
+      metrics: metrics.map((m) => ({
+        ...m,
+        evidenceIds: m.evidenceIds.filter(
+          (id) => id.startsWith('calc-') || id === 'input-values' || id === 'etf-source',
+        ),
+      })),
+      evidence: evidence.map((e) => ({
+        id: e.id,
+        provider: e.provider,
+        ...(e.formula ? { formula: e.formula } : {}),
+        fields: Object.fromEntries(
+          Object.entries(e.fields).filter(([key]) => key !== 'sourceEvidenceIds'),
+        ),
+      })),
+      marketSource: {
+        endpoint: catalog.endpoint,
+        retrievedAt: catalog.retrievedAt,
+        responseTimestamp: catalog.responseTimestamp,
+        cacheState: catalog.state,
+      },
       limitations,
     },
   };

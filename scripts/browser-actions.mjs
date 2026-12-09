@@ -7,7 +7,7 @@ export async function openDetails(page, selector) {
 /** @param {import('@playwright/test').Page} page */
 export async function chooseToken(page, label, symbol) {
   await page.getByRole('combobox', { name: label, exact: true }).click();
-  await page.getByPlaceholder('Search token, asset or issuer…').fill(symbol);
+  await page.getByPlaceholder('Search tokens…').fill(symbol);
   await page
     .getByRole('option')
     .filter({ has: page.getByText(symbol, { exact: true }) })

@@ -1,0 +1,47 @@
+{
+  "capturedAt": "2026-12-09T13:45:37.629Z",
+  "layouts": [
+    {
+      "v": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflow": false
+    },
+    {
+      "v": {
+        "width": 1280,
+        "height": 720
+      },
+      "overflow": false
+    },
+    {
+      "v": {
+        "width": 1024,
+        "height": 768
+      },
+      "overflow": false
+    },
+    {
+      "v": {
+        "width": 768,
+        "height": 1024
+      },
+      "overflow": false
+    },
+    {
+      "v": {
+        "width": 390,
+        "height": 844
+      },
+      "overflow": false
+    },
+    {
+      "v": {
+        "width": 320,
+        "height": 844
+      },
+      "overflow": false
+    }
+  ]
+}

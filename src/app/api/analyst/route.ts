@@ -62,7 +62,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         error:
-          'Use a valid hypothetical portfolio, supported transaction, research objective and explicit provider consent. Maximum thirty positions and thirty-two kilobytes.',
+          'Use a valid hypothetical portfolio, supported transaction, research objective and explicit provider consent. Maximum one hundred positions and thirty-two kilobytes.',
       },
       { status: 400 },
     );

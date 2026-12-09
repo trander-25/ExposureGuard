@@ -51,8 +51,11 @@ export function Workspace() {
       <main className="workspace-shell" id="main-content">
         <div className="workspace-intro">
           <div>
-            <h1>Plan your next investment</h1>
-            <p>See how a new token changes your portfolio.</p>
+            <h1>See what your next token adds</h1>
+            <p>
+              Different tokens can track the same asset. Compare tokenized stocks, funds and gold
+              before you invest.
+            </p>
           </div>
           <div className="market-status" role="status">
             <span className={`market-dot ${!w.marketReady ? 'pending' : ''}`} />

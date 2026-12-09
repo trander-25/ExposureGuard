@@ -21,6 +21,7 @@
     "verify:live": "tsx scripts/verify-real-system.ts",
     "verify:ux": "node scripts/verify-product-ux.mjs",
     "verify:commercial": "tsx scripts/verify-commercial-ui.ts",
+    "verify:polish": "tsx scripts/verify-polish.ts",
     "verify:frontend": "tsx scripts/verify-bright-frontend.ts"
   },
   "dependencies": {

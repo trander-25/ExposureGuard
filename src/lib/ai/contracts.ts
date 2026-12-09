@@ -10,8 +10,8 @@ export const objectives = [
 export const analystRequestSchema = z
   .object({
     positions: portfolioSchema.refine(
-      (rows) => rows.length > 0 && rows.length <= 30,
-      'AI reports support one to thirty positions.',
+      (rows) => rows.length > 0 && rows.length <= 100,
+      'AI reports support one to one hundred positions.',
     ),
     trade: z
       .object({

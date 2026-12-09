@@ -31,8 +31,8 @@ export const assetSchema = z.object({
 });
 export const tokenSchema = z.object({
   crypto_id: z.number().int().positive(),
-  symbol: z.string().min(1),
-  name: z.string().min(1),
+  symbol: nullableText,
+  name: nullableText,
   price: numeric,
   issuer_id: nullableText,
   issuer_name: nullableText,
@@ -57,6 +57,8 @@ export const quotesSchema = z.object({
 });
 export const mapSchema = z.object({
   status: statusSchema,
-  data: z.object({ rwa_assets: z.array(assetSchema).max(250) }),
+  data: z.object({
+    rwa_assets: z.array(assetSchema.extend({ has_tokens: z.boolean().optional() })).max(250),
+  }),
 });
 export type QuotesResponse = z.infer<typeof quotesSchema>;

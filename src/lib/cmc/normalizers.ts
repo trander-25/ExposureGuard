@@ -1,7 +1,7 @@
 import { quotesSchema } from './schemas';
 import type { Catalog, DataState, RwaToken, Support } from '@/lib/exposure/types';
 
-// ID allowlist is deliberately narrow. CMC relationships alone do not prove an instrument's payoff.
+// Existing reviewed identities remain pinned. Broader issuer-family coverage is explicit below.
 export const supportedTokens: Record<
   number,
   { rwaId: number; issuerId: string; support: Support }
@@ -17,6 +17,20 @@ export const supportedTokens: Record<
   37056: { rwaId: 7, issuerId: '6878977dcbbf471de3366e85', support: 'direct' },
   38086: { rwaId: 7, issuerId: '688ca4ccabae9b5b9fb3167a', support: 'direct' },
 };
+const referenceIssuers = new Set(['6878977dcbbf471de3366e85', '688ca4ccabae9b5b9fb3167a']);
+function referenceSupport(assetType: string, name: string, issuerId: string | null): Support {
+  // Reviewed xStocks/Ondo product families only. A ticker alone never establishes support.
+  if (
+    !issuerId ||
+    !referenceIssuers.has(issuerId) ||
+    /^wrapped\b/i.test(name) ||
+    /\b(derivatives|perpetual|inverse|leveraged|[23]x)\b/i.test(name)
+  )
+    return 'unsupported';
+  if (assetType === 'stock' && /tokenized stock|xstock/i.test(name)) return 'direct';
+  if (assetType === 'etf' && /tokenized etf/i.test(name)) return 'etf';
+  return 'unsupported';
+}
 export function normalizeQuotes(
   input: unknown,
   retrievedAt: string,
@@ -27,17 +41,24 @@ export function normalizeQuotes(
   const tokens: RwaToken[] = [];
   const tokenIds = new Set<number>();
   const assetIds = new Set<number>();
+  let omitted = 0;
   for (const a of response.data.rwa_assets) {
     if (assetIds.has(a.rwa_id)) throw new Error('Ambiguous duplicate RWA identifier.');
     assetIds.add(a.rwa_id);
     for (const t of a.tokens) {
       if (tokenIds.has(t.crypto_id)) throw new Error('Ambiguous token-to-asset mapping.');
       tokenIds.add(t.crypto_id);
+      // CMC occasionally returns unlabeled rows. Exclude them rather than invent a name or ticker.
+      if (!t.name || !t.symbol) {
+        omitted++;
+        continue;
+      }
       const rule = supportedTokens[t.crypto_id];
-      const exposureSupportStatus =
-        rule && rule.rwaId === a.rwa_id && rule.issuerId === t.issuer_id
+      const exposureSupportStatus = rule
+        ? rule.rwaId === a.rwa_id && rule.issuerId === t.issuer_id
           ? rule.support
-          : 'unsupported';
+          : 'unsupported'
+        : referenceSupport(a.asset_type, t.name, t.issuer_id);
       tokens.push({
         cryptoId: t.crypto_id,
         rwaId: a.rwa_id,
@@ -78,6 +99,10 @@ export function normalizeQuotes(
     creditCount: response.status.credit_count,
     endpoint: '/v5/real-world-assets/quotes/latest',
     state,
-    message: tokens.length ? null : 'CMC returned no token data for the requested assets.',
+    message: !tokens.length
+      ? 'CMC returned no labeled token data for the requested assets.'
+      : omitted
+        ? `${omitted} incomplete CMC token records were excluded; no names, tickers or prices were invented.`
+        : null,
   };
 }

@@ -120,6 +120,12 @@ export function SupportingEvidence({
                 response. Cached responses retain their original timestamps. Catalogs expire after
                 fifteen minutes.
               </p>
+              <p>
+                {w.catalog.assets.length} reference assets · {w.catalog.tokens.length} named tokens
+                · {w.catalog.tokens.filter((t) => t.exposureSupportStatus !== 'unsupported').length}{' '}
+                supported exposure models.
+              </p>
+              {w.catalog.message && <p>{w.catalog.message}</p>}
               <Button variant="outline" onClick={w.refresh} disabled={w.loading}>
                 Refresh market data
               </Button>

@@ -40,7 +40,10 @@ export function AssetIdentity({ catalog, cryptoId }: { catalog: Catalog; cryptoI
       <span>
         <strong>{name}</strong>
         <small>
-          {token?.symbol || 'Identity unavailable'} · {token?.issuerName || 'Unknown issuer'}
+          {token?.symbol || 'Identity unavailable'} ·{' '}
+          <span title={token?.issuerName || undefined}>
+            {token?.issuerName?.replace(/ Assets$/, '') || 'Unknown issuer'}
+          </span>
         </small>
       </span>
     </div>

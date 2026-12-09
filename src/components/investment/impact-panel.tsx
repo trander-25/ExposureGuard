@@ -16,6 +16,8 @@ import {
 import type { InvestmentWorkspace } from '@/hooks/use-investment-workspace';
 import { assetName } from './asset-identity';
 import { InvestmentInsights } from './investment-insights';
+import { compositions } from '@/lib/etf/registry';
+import { FinancialValue } from './financial-value';
 import { money, percent, pp } from '@/lib/formatting';
 
 export function ImpactPanel({
@@ -46,11 +48,14 @@ export function ImpactPanel({
   );
   const unresolved = token?.exposureSupportStatus === 'unsupported';
   const isFund = token?.exposureSupportStatus === 'etf';
+  const fundHoldingsAvailable = compositions.some((c) => c.rwaId === token?.rwaId);
   const headline = result
     ? unresolved
       ? 'Part of this investment remains unresolved.'
       : isFund
-        ? 'Your fund investment changes several assets.'
+        ? fundHoldingsAvailable
+          ? 'Your fund investment changes several assets.'
+          : 'This fund’s holdings are not available here.'
         : existing
           ? w.mode === 'replace' && main && Math.abs(main.changePp) < 0.00001
             ? sourceSymbol === token?.symbol
@@ -68,7 +73,9 @@ export function ImpactPanel({
       ? unresolved
         ? 'This token’s underlying exposure has not been reviewed. Its unresolved amount remains visible.'
         : isFund
-          ? `The fund changes your ${assetName(main.symbol, main.name)} allocation.${result.after.dataCoveragePercent < 100 ? ' Some fund holdings are undisclosed or unmapped.' : ''}`
+          ? !fundHoldingsAvailable
+            ? 'The fund value and issuer are included. Its underlying holdings remain unresolved.'
+            : `The fund changes your ${assetName(main.symbol, main.name)} allocation.${result.after.dataCoveragePercent < 100 ? ' Some fund holdings are undisclosed or unmapped.' : ''}`
           : w.mode === 'replace' && Math.abs(main.changePp) < 0.00001
             ? sourceSymbol === token?.symbol
               ? 'Switching within the same token leaves asset and issuer allocation unchanged.'
@@ -124,7 +131,9 @@ export function ImpactPanel({
                 )}
               </dd>
               <dd className="metric-note">
-                {main ? `${pp(main.changePp)} · percentage points` : 'Review data coverage'}
+                {main
+                  ? `${pp(main.changePp).replace(/ pp$/, '')} percentage points`
+                  : 'Review data coverage'}
               </dd>
             </div>
             <div>
@@ -140,8 +149,12 @@ export function ImpactPanel({
             </div>
             <div>
               <dt>Portfolio after</dt>
-              <dd>{money(result.after.totalValueUsd, 0)}</dd>
-              <dd className="metric-note">From {money(result.before.totalValueUsd, 0)}</dd>
+              <dd>
+                <FinancialValue value={result.after.totalValueUsd} />
+              </dd>
+              <dd className="metric-note">
+                From <FinancialValue value={result.before.totalValueUsd} />
+              </dd>
             </div>
           </dl>
           <Tabs className="comparison-tabs" value={view} onValueChange={setView}>
@@ -295,7 +308,7 @@ export function ImpactPanel({
               key={`${w.currentSubmission.key}:${w.currentSubmission.id}`}
               positions={w.positions}
               trade={w.proposal.trade}
-              autoRequestId={w.currentSubmission.includeAi ? w.currentSubmission.id : undefined}
+              autoRequestId={w.currentSubmission.id}
             />
           ) : (
             <div className="preview-insights">
@@ -313,22 +326,28 @@ export function ImpactPanel({
         <div className="impact-empty">
           <h3>
             {w.marketReady
-              ? 'Ready to compare your investment'
+              ? 'Check for overlapping investments'
               : 'Your comparison will appear here'}
           </h3>
           <p>
             {w.marketReady && w.proposal.trade
-              ? `Analyze ${money(w.proposal.trade.amountUsd, 0)} in ${name} to see how your asset and issuer exposure changes.`
+              ? `Compare a ${money(w.proposal.trade.amountUsd, 0)} investment in ${name} with your holdings. See which assets and token providers it adds.`
               : 'Once current market data and your holdings are available, choose an investment to compare.'}
           </p>
           {w.marketReady && w.proposal.result && (
             <div className="ready-values">
               <span>
-                Current portfolio<strong>{money(w.report.totalValueUsd, 0)}</strong>
+                Current portfolio
+                <strong>
+                  <FinancialValue value={w.report.totalValueUsd} />
+                </strong>
               </span>
               <ArrowRight size={20} aria-hidden="true" />
               <span>
-                After investment<strong>{money(w.proposal.result.after.totalValueUsd, 0)}</strong>
+                After investment
+                <strong>
+                  <FinancialValue value={w.proposal.result.after.totalValueUsd} />
+                </strong>
               </span>
             </div>
           )}

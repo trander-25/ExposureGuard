@@ -17,7 +17,8 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { TokenPicker } from '@/components/ui/token-picker';
 import type { InvestmentWorkspace } from '@/hooks/use-investment-workspace';
 import { AssetIdentity, assetColor, assetName } from './asset-identity';
-import { money, percent } from '@/lib/formatting';
+import { FinancialValue } from './financial-value';
+import { percent } from '@/lib/formatting';
 
 export function PortfolioCard({ workspace: w }: { workspace: InvestmentWorkspace }) {
   const returnFocus = useRef<HTMLButtonElement | null>(null);
@@ -33,12 +34,17 @@ export function PortfolioCard({ workspace: w }: { workspace: InvestmentWorkspace
           <h2 id="portfolio-title">Current portfolio</h2>
           <span className="portfolio-name">{w.portfolioName}</span>
         </div>
+        {(w.portfolioName === 'Starter portfolio' || w.portfolioName === 'ETF portfolio') && (
+          <p className="portfolio-input-note">
+            Example amounts. Edit these to match your holdings.
+          </p>
+        )}
         <div className="portfolio-total">
           <strong data-testid="portfolio-total">
             {w.loading && !w.positions.length ? (
               <Skeleton className="h-11 w-36" role="status" aria-label="Loading portfolio value" />
             ) : (
-              money(w.report.totalValueUsd, 0)
+              <FinancialValue value={w.report.totalValueUsd} />
             )}
           </strong>
           <div className="portfolio-actions">
@@ -67,7 +73,7 @@ export function PortfolioCard({ workspace: w }: { workspace: InvestmentWorkspace
                 aria-label="Edit portfolio"
               >
                 <Pencil size={15} />
-                {w.positions.length > 3 ? `View all (${w.positions.length})` : 'Edit'}
+                Edit
               </Button>
             </DialogTrigger>
           </div>
@@ -96,28 +102,45 @@ export function PortfolioCard({ workspace: w }: { workspace: InvestmentWorkspace
             ))}
           </div>
         ) : w.positions.length ? (
-          <Table aria-label="Portfolio holdings" className="holdings-table">
-            <TableBody>
-              {w.positions.slice(0, 3).map((p) => (
-                <TableRow key={p.positionId} data-testid="holding-row">
-                  <TableCell>
-                    <AssetIdentity catalog={w.catalog} cryptoId={p.cryptoId} />
-                  </TableCell>
-                  <TableCell className="holding-value">
-                    {p.inputMode === 'quantity'
-                      ? w.valuation.positions.find((v) => v.positionId === p.positionId)
-                        ? money(
-                            w.valuation.positions.find((v) => v.positionId === p.positionId)!
-                              .valueUsd,
-                            0,
-                          )
-                        : 'Unvalued'
-                      : money(p.valueUsd, 0)}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+          <div
+            className="holdings-scroll"
+            role="region"
+            aria-label="Your portfolio holdings"
+            tabIndex={w.positions.length > 3 ? 0 : undefined}
+          >
+            <Table aria-label="Portfolio holdings" className="holdings-table">
+              <TableBody>
+                {w.positions.map((p) => (
+                  <TableRow key={p.positionId} data-testid="holding-row">
+                    <TableCell>
+                      <AssetIdentity catalog={w.catalog} cryptoId={p.cryptoId} />
+                    </TableCell>
+                    <TableCell className="holding-value">
+                      {p.inputMode === 'quantity' ? (
+                        w.valuation.positions.find((v) => v.positionId === p.positionId) ? (
+                          <FinancialValue
+                            value={
+                              w.valuation.positions.find((v) => v.positionId === p.positionId)!
+                                .valueUsd
+                            }
+                          />
+                        ) : (
+                          'Unvalued'
+                        )
+                      ) : (
+                        <FinancialValue value={p.valueUsd} />
+                      )}
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+            {w.positions.length > 3 && (
+              <p className="holdings-scroll-note">
+                {w.positions.length} holdings · Scroll to view all
+              </p>
+            )}
+          </div>
         ) : (
           <p className="empty-holdings">Add your holdings to compare an investment.</p>
         )}
@@ -129,50 +152,57 @@ export function PortfolioCard({ workspace: w }: { workspace: InvestmentWorkspace
           }}
         >
           <DialogHeader>
-            <DialogTitle>Edit portfolio</DialogTitle>
+            <DialogTitle>{adding ? 'Add holding' : 'Edit portfolio'}</DialogTitle>
             <DialogDescription>
               Holdings are saved on this device. Changes can be undone.
             </DialogDescription>
           </DialogHeader>
-          <div className="managed-holdings">
-            {w.positions.map((p) => {
-              const t = w.catalog.tokens.find((t) => t.cryptoId === p.cryptoId);
-              return (
-                <div className="managed-row" key={p.positionId}>
-                  <AssetIdentity catalog={w.catalog} cryptoId={p.cryptoId} />
-                  <div className="managed-amount">
-                    <Label
-                      className="sr-only"
-                      htmlFor={`holding-${p.positionId}`}
-                    >{`${p.inputMode === 'quantity' ? 'Quantity' : 'USD value'} for ${t?.symbol || p.cryptoId}`}</Label>
-                    <Input
-                      key={`${p.positionId}:${p.quantity}:${p.valueUsd}`}
-                      id={`holding-${p.positionId}`}
-                      type="number"
-                      inputMode="decimal"
-                      min="0"
-                      max="1000000000000"
-                      step="any"
-                      defaultValue={p.inputMode === 'quantity' ? p.quantity : p.valueUsd}
-                      onBlur={(e) => w.edit(p.positionId, e.target.value)}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter') e.currentTarget.blur();
-                      }}
-                    />
-                    <span>{p.inputMode === 'quantity' ? 'tokens' : 'USD'}</span>
+          {!adding && (
+            <div
+              className="managed-holdings"
+              role="region"
+              aria-label="Manage all holdings"
+              tabIndex={w.positions.length > 3 ? 0 : undefined}
+            >
+              {w.positions.map((p) => {
+                const t = w.catalog.tokens.find((t) => t.cryptoId === p.cryptoId);
+                return (
+                  <div className="managed-row" key={p.positionId}>
+                    <AssetIdentity catalog={w.catalog} cryptoId={p.cryptoId} />
+                    <div className="managed-amount">
+                      <Label
+                        className="sr-only"
+                        htmlFor={`holding-${p.positionId}`}
+                      >{`${p.inputMode === 'quantity' ? 'Quantity' : 'USD value'} for ${t?.symbol || p.cryptoId}`}</Label>
+                      <Input
+                        key={`${p.positionId}:${p.quantity}:${p.valueUsd}`}
+                        id={`holding-${p.positionId}`}
+                        type="number"
+                        inputMode="decimal"
+                        min="0"
+                        max="1000000000000"
+                        step="any"
+                        defaultValue={p.inputMode === 'quantity' ? p.quantity : p.valueUsd}
+                        onBlur={(e) => w.edit(p.positionId, e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') e.currentTarget.blur();
+                        }}
+                      />
+                      <span>{p.inputMode === 'quantity' ? 'tokens' : 'USD'}</span>
+                    </div>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      aria-label={`Remove ${t?.symbol || p.cryptoId}`}
+                      onClick={() => w.remove(p.positionId)}
+                    >
+                      <Trash2 size={16} />
+                    </Button>
                   </div>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label={`Remove ${t?.symbol || p.cryptoId}`}
-                    onClick={() => w.remove(p.positionId)}
-                  >
-                    <Trash2 size={16} />
-                  </Button>
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
+          )}
           {w.error && (
             <p className="field-error" role="alert">
               {w.error}
@@ -196,7 +226,6 @@ export function PortfolioCard({ workspace: w }: { workspace: InvestmentWorkspace
                 }
               }}
             >
-              <h3>Add a holding</h3>
               <TokenPicker
                 catalog={w.catalog}
                 value={token}
@@ -251,24 +280,26 @@ export function PortfolioCard({ workspace: w }: { workspace: InvestmentWorkspace
               <Plus size={16} /> Add holding
             </Button>
           )}
-          <div className="management-actions">
-            <Button
-              variant="outline"
-              data-testid="try-example"
-              onClick={() => w.reset()}
-              disabled={!w.marketReady}
-            >
-              Reset portfolio
-            </Button>
-            <Button variant="ghost" onClick={w.clear} disabled={!w.positions.length}>
-              Clear portfolio
-            </Button>
-            {w.canUndo && (
-              <Button variant="outline" onClick={w.undo}>
-                Undo
+          {!adding && (
+            <div className="management-actions">
+              <Button
+                variant="outline"
+                data-testid="try-example"
+                onClick={() => w.reset()}
+                disabled={!w.marketReady}
+              >
+                Reset portfolio
               </Button>
-            )}
-          </div>
+              <Button variant="ghost" onClick={w.clear} disabled={!w.positions.length}>
+                Clear portfolio
+              </Button>
+              {w.canUndo && (
+                <Button variant="outline" onClick={w.undo}>
+                  Undo
+                </Button>
+              )}
+            </div>
+          )}
         </DialogContent>
       </section>
     </Dialog>

@@ -1,3 +1,5 @@
+> Historical rebuild report. Current coverage, automatic insights and scrolling are documented in [product polish](product-polish.md).
+
 # Bright investment-impact workspace
 
 ## Direction and recovery

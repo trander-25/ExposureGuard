@@ -22,12 +22,10 @@ export function useInvestmentWorkspace() {
   const [amount, setAmount] = useState('2000');
   const [mode, setMode] = useState<'add' | 'replace'>('add');
   const [sourceId, setSourceId] = useState('');
-  const [includeAi, setIncludeAi] = useState(false);
   const [analyzed, setAnalyzed] = useState(false);
   const [submission, setSubmission] = useState<{
     key: string;
     id: number;
-    includeAi: boolean;
   } | null>(null);
   const sequence = useRef(0);
   const [undo, setUndo] = useState<{ positions: PortfolioPosition[]; name: PortfolioName } | null>(
@@ -238,8 +236,6 @@ export function useInvestmentWorkspace() {
     amount,
     mode,
     sourceId,
-    includeAi,
-    setIncludeAi,
     analyzed,
     currentSubmission,
     scenarioKey,
@@ -272,7 +268,7 @@ export function useInvestmentWorkspace() {
     submit: () => {
       if (!proposal.result || !proposal.trade) return;
       setAnalyzed(true);
-      setSubmission({ key: scenarioKey, id: ++sequence.current, includeAi });
+      setSubmission({ key: scenarioKey, id: ++sequence.current });
       setError(null);
     },
   };

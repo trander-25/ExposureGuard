@@ -79,16 +79,14 @@ export default function Guide() {
       </p>
       <h2>Investment insights</h2>
       <p>
-        Before analyzing, select <strong>Include investment insights</strong> and review the
-        disclosure. Choosing <strong>Analyze impact</strong> then sends this hypothetical portfolio
-        and comparison to DeepSeek. The calculated results appear immediately while AI is pending.
-        No wallet is connected.
+        Select <strong>Analyze impact</strong> to calculate exposure and generate investment
+        insights together. This sends your hypothetical portfolio and comparison to DeepSeek.
+        Calculated results appear immediately while insights are prepared. No wallet is connected.
       </p>
       <p>
-        You can also choose <strong>Generate insights</strong> from the results. The default
-        explanation has three sections: what changed, why it matters and what remains unknown.
-        Additional questions, research and the complete findings are available through expandable
-        sections.
+        Insights explain what changes, why it matters and what remains unknown. Open
+        <strong> View sources &amp; insight details</strong> to review complete findings and
+        evidence.
       </p>
       <p>
         The explanation discusses trade-offs and uncertainties. Its figures come from the calculated
@@ -97,10 +95,9 @@ export default function Guide() {
         correct.
       </p>
       <p>
-        AI is optional. If an explanation is unavailable, the verified comparison remains usable.
-        Editing an investment updates the calculated preview immediately and removes previous
-        insights. Select Analyze impact to request new insights; edits never make an automatic AI
-        request.
+        If an explanation is unavailable, the verified comparison remains usable. Editing an
+        investment updates the calculated preview immediately and removes previous insights. Select
+        Analyze impact to request new insights; edits never make an automatic AI request.
       </p>
       <h2>Common questions</h2>
       <details>
@@ -140,7 +137,7 @@ export default function Guide() {
         <p>
           In this browser’s local storage. Clearing browser data removes it; it does not
           automatically sync to another device. Requesting an AI explanation sends the relevant
-          scenario to the application server and DeepSeek after your consent.
+          scenario to the application server and DeepSeek when you select Analyze impact.
         </p>
       </details>
       <details>
