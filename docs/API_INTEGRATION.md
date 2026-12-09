@@ -23,9 +23,19 @@ Normalization retains null numerical fields, excludes incomplete labels, rejects
 
 ## Security and reliability
 
-Source: src/lib/cmc/client.ts, service.ts, schemas.ts, normalizers.ts and cache.ts. Only the official CMC host and two paths are accepted. Credentials stay in ignored server environment files. Eight-second timeouts, up to three transient attempts, status validation, a cooldown and a sixteen-operation/hour process budget bound requests.
+Source: src/lib/cmc/client.ts, service.ts, schemas.ts, normalizers.ts and cache.ts. Only the official CMC host and two paths are accepted. Credentials stay in ignored server environment files. Eight-second timeouts, up to three transient attempts, status validation, a cooldown and a 64-operation/hour process budget bound requests.
 
-Maps cache for 24 hours and quotes for five minutes. Concurrent loaders deduplicate work. A failed refresh may retain a successful response only while it passes the fifteen-minute catalog rule, with original timestamps and cached/failure labeling. Missing credentials and expired data fail closed; fixtures never become current data.
+Maps cache for 24 hours and quotes for 60 seconds, matching the published RWA quote cadence. Concurrent loaders deduplicate work. A failed refresh may retain a successful response only while it passes the fifteen-minute catalog rule, with original timestamps and a delay warning. Header labels describe response age rather than transport cache state. Missing credentials and expired data fail closed; fixtures never become current data.
+
+## Judge verification
+
+1. Open the deployed `/data` route and inspect the response timestamp, HTTP/error status, request code and relevant response fields. The response age is visible; no live-stream claim is made.
+2. For an independent call, configure your own private CMC key from `.env.example` and run `node scripts/capture-cmc-evidence.mjs`. It calls map for GOLD/NVDA/CRCL, then quotes for the returned IDs in USD. Map consumes zero credits; the bounded quote call normally consumes one.
+3. Inspect `evidence/submission-api.json`: actual request parameters, HTTP status, local duration, upstream status/timestamp/credits and selected actual fields. No headers or account data are saved. Source references point to the product transport, batching and normalization files.
+4. Run `npm run verify:evidence` to validate the archived baseline response schemas, token relationships and canonical LF-normalized evidence hashes. These are sanitized-file hashes, not original HTTP-response hashes. CRLF/LF normalization does not change JSON values.
+5. Run `npm run test:e2e:live` against the local app for actual model/snapshot checks. `tests/e2e/market-freshness.spec.ts` contains a live minute-refresh case that checks newer CMC timestamps and unchanged saved quantities.
+
+The configured key's map/quote permissions have succeeded in actual requests. Endpoint documentation includes Basic; an actual downgrade and post-deadline account status remain unverified. The [published Basic allowance](https://coinmarketcap.com/api/pricing/) is 15,000 monthly credits. At one successful one-credit batch per minute, that is about 250 active hours before retries/other usage. Quotas still apply; no paid plan or overage purchase is enabled by the implementation.
 
 ## Evidence, licensing and entitlement
 

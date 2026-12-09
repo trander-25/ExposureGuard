@@ -14,7 +14,8 @@ for (const name of ['cmc-map', 'cmc-quotes', 'cmc-tesla']) {
   const payload = { status: evidence.status, data: evidence.data };
   const parsed = name === 'cmc-map' ? mapSchema.parse(payload) : quotesSchema.parse(payload);
   assert.equal(parsed.status.error_code, 0);
-  hashes[path] = createHash('sha256').update(raw).digest('hex');
+  // Git normalizes text to LF; Windows working copies can still contain CRLF.
+  hashes[path] = createHash('sha256').update(raw.replace(/\r\n/g, '\n')).digest('hex');
   if (name === 'cmc-quotes') {
     const tesla = JSON.parse(await readFile('evidence/cmc-tesla.json', 'utf8'));
     const combined = {
@@ -48,7 +49,8 @@ if (updateIntegrity) {
     JSON.stringify(
       {
         algorithm: 'sha256',
-        scope: 'Sanitized evidence file UTF-8 bytes, NOT original HTTP response bytes',
+        scope:
+          'Sanitized evidence UTF-8 bytes with canonical LF line endings, NOT original HTTP response bytes',
         files: hashes,
       },
       null,

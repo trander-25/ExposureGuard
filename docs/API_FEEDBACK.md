@@ -23,4 +23,10 @@ Explicit payoff/leverage and unit metadata, token-specific update timestamps and
 
 Authenticated map and quote requests succeeded. Both paths are published as Basic-compatible; no actual account downgrade was performed. Missing-credential production tests are separate from service incidents. Isolated fixtures test transport failures; actual-provider browser verification uses real CMC and DeepSeek responses.
 
+## Operating constraints, not observed provider incidents
+
+RWA quotes publish on a 60-second cadence, so the product shares responses for one minute and displays their original age. A healthy shared response is not a stream. Request coalescing avoids one credit per visitor interaction. The Basic monthly allowance can still be exhausted under sustained traffic; this is a capacity risk, not a claimed outage or a paid-endpoint denial observed in this integration. No automatic plan purchase is enabled.
+
+The fresh two-call submission capture is in `evidence/submission-api.json`; the map call used zero credits and the targeted quote call used one.
+
 See [integration details](API_INTEGRATION.md) and /data for limited genuine evidence. No complaint is inferred solely from an example JSON response.

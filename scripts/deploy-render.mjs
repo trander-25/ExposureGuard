@@ -41,6 +41,7 @@ if (mode === 'create' && !service) {
     NODE_VERSION: '24',
     CMC_API_KEY: process.env.CMC_API_KEY || process.env.COINMARKETCAP_API_KEY,
     CMC_BASE_URL: 'https://pro-api.coinmarketcap.com',
+    CMC_QUOTES_TTL_SECONDS: '60',
     DEEPSEEK_API_KEY: process.env.DEEPSEEK_API_KEY,
     DEEPSEEK_BASE_URL: 'https://api.deepseek.com',
     DEEPSEEK_MODEL: 'deepseek-flash',

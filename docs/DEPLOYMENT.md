@@ -1,5 +1,7 @@
 # Deploy Exposure Guard: Vercel frontend and Render backend
 
+The free backend can sleep between visits. While its first quote request waits, the frontend shows “Preparing your workspace” with automatic continuation. Initial network/502/503/504 failures receive at most three attempts, five seconds apart; the first request allows 90 seconds and later attempts 15 seconds each. Other errors and invalid response schemas are not startup-retried. Persistent failures show the ordinary retry action. This is a loading state, not an uptime guarantee or synthetic data fallback.
+
 ## Placement
 
 One Next.js codebase runs locally as a full-stack app. Production is split:
@@ -59,7 +61,7 @@ Executed URLs, commit IDs and results belong in `evidence/deployment/` and RELEA
 
 ## Operating limits
 
-Maps cache 24 hours, quotes five minutes. A bounded genuine snapshot can survive refresh failure until expiry. Cache, deduplication, cooldown and the sixteen-logical-operation/hour budget are process-local; each operation may retry. Monitor actual credit usage before broad traffic.
+Maps cache 24 hours, quotes 60 seconds. A bounded genuine snapshot can survive refresh failure until expiry, with a visible delay state. Cache, deduplication, cooldown and the 64-logical-operation/hour budget are process-local; each operation may retry. Minute refreshes can consume about 60 quote credits per active hour. Hidden tabs pause automatic requests. Monitor actual account usage before broad traffic and after the temporary hackathon tier ends.
 
 AI has a 32 KiB request cap, 100-holding limit, bounded model context/output, ten-minute private report cache and hourly session/IP/process limits. Existing provider charges can apply. No hosting subscription or credits are purchased.
 

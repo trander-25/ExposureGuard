@@ -34,14 +34,23 @@ describe('Bounded genuine-catalog snapshot binding', () => {
     expect(snapshots.get('unknown')).toBeNull();
     expect(() => snapshots.remember(demoCatalog)).toThrow();
   });
-  it('keeps at most four valid snapshots', () => {
+  it('retains fifteen minutes of minute snapshots within a sixteen-entry bound', () => {
     let now = initial;
     const snapshots = new CatalogSnapshots(() => now);
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 17; i++) {
       now = initial + i * 1000;
       snapshots.remember(catalog(now));
     }
     expect(snapshots.get(new Date(initial).toISOString())).toBeNull();
     expect(snapshots.get(new Date(now).toISOString())).not.toBeNull();
+  });
+  it('keeps an active scenario available after several minute refreshes', () => {
+    let now = initial;
+    const snapshots = new CatalogSnapshots(() => now);
+    for (let i = 0; i <= 10; i++) {
+      now = initial + i * 60000;
+      snapshots.remember(catalog(now));
+    }
+    expect(snapshots.get(new Date(initial).toISOString())).not.toBeNull();
   });
 });

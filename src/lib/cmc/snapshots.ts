@@ -1,4 +1,5 @@
-import { requireRealCatalog } from './catalog';
+import { requireRealCatalog, MAX_CATALOG_AGE_MS } from './catalog';
+import { QUOTE_REFRESH_MS } from './freshness';
 import type { Catalog } from '@/lib/exposure/types';
 
 /** Only server-retrieved catalogs enter this bounded store. Never accept client prices. */
@@ -15,7 +16,8 @@ export class CatalogSnapshots {
         this.values.delete(timestamp);
       }
     }
-    while (this.values.size > 4) this.values.delete(this.values.keys().next().value!);
+    const capacity = Math.ceil(MAX_CATALOG_AGE_MS / QUOTE_REFRESH_MS) + 1;
+    while (this.values.size > capacity) this.values.delete(this.values.keys().next().value!);
   }
   get(timestamp: string) {
     const value = this.values.get(timestamp);

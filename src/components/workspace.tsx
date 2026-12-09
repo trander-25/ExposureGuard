@@ -69,7 +69,7 @@ export function Workspace() {
           </div>
           <div>
             <dt>Token holdings</dt>
-            <dd>{w.positions.length}</dd>
+            <dd>{w.loading && !w.marketReady ? '—' : w.positions.length}</dd>
             <dd className="summary-note">Positions in your portfolio</dd>
           </div>
           <div>
@@ -81,7 +81,11 @@ export function Workspace() {
             <dt>Largest underlying exposure</dt>
             <dd>{valued && top ? percent(top.weightPercent, 1) : '—'}</dd>
             <dd className="summary-note">
-              {top ? assetName(top.symbol, top.name) : 'No known underlying exposure'}
+              {w.loading && !w.marketReady
+                ? 'Waiting for market data'
+                : top
+                  ? assetName(top.symbol, top.name)
+                  : 'No known underlying exposure'}
             </dd>
           </div>
         </dl>

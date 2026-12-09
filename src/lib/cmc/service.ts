@@ -6,6 +6,7 @@ import { normalizeQuotes } from './normalizers';
 import { mapSchema, quotesSchema } from './schemas';
 import type { Catalog } from '@/lib/exposure/types';
 import { requireRealCatalog, MAX_CATALOG_AGE_MS } from './catalog';
+import { CMC_HOURLY_OPERATIONS, QUOTE_REFRESH_MS } from './freshness';
 
 export const approvedRwaIds = [1, 2, 3, 7, 14, 86];
 const cache = new RequestCache();
@@ -20,7 +21,7 @@ function budget() {
     hourStart = Date.now();
     requestsThisHour = 0;
   }
-  if (requestsThisHour >= 16) throw new CmcError('LOCAL_CREDIT_BUDGET', 429);
+  if (requestsThisHour >= CMC_HOURLY_OPERATIONS) throw new CmcError('LOCAL_CREDIT_BUDGET', 429);
   requestsThisHour++;
 }
 function ttl(name: string, fallback: number, minimum: number) {
@@ -33,7 +34,7 @@ export async function getQuotes(): Promise<Catalog> {
   try {
     const result = await cache.get(
       'quotes',
-      Math.min(ttl('CMC_QUOTES_TTL_SECONDS', 300, 300), MAX_CATALOG_AGE_MS),
+      Math.min(ttl('CMC_QUOTES_TTL_SECONDS', QUOTE_REFRESH_MS / 1000, 60), MAX_CATALOG_AGE_MS),
       async () => {
         const map = await getAssetMap();
         const requested = new Set(approvedRwaIds);

@@ -32,10 +32,26 @@ async function walk(dir: string) {
 }
 await walk('.next/static');
 let leaks = 0;
+const credentialPatterns =
+  /(?:sk-[A-Za-z0-9]{20,}|(?:ghp_|gho_|ghs_|github_pat_|rnd_)[A-Za-z0-9_]{20,}|AKIA[A-Z0-9]{16}|AIza[0-9A-Za-z_-]{35}|-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----\s+[A-Za-z0-9+/=]{40,}|(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?):\/\/[^\s:@]+:[^\s@]+@|(?:CMC|COINMARKETCAP)_API_KEY\s*[:=]\s*["']?[a-f0-9]{32})/;
+// Deliberate low-entropy rejection fixture, not a provider-issued credential.
+// Exact configured-value checks still inspect every byte of every artifact.
+const syntheticNarrativeMarker = 'sk-' + 'a'.repeat(32);
+function hasCredentialFormat(bytes: Buffer) {
+  return credentialPatterns.test(
+    bytes
+      .toString('latin1')
+      .replaceAll(syntheticNarrativeMarker, '[synthetic narrative validation fixture]'),
+  );
+}
 for (const file of files) {
   const bytes = await readFile(file);
   if (secrets.some((key) => bytes.includes(Buffer.from(key)))) {
     console.error(`Credential found in ${file}`);
+    leaks++;
+  }
+  if (hasCredentialFormat(bytes)) {
+    console.error(`Potential credential format in ${file}; inspect privately.`);
     leaks++;
   }
 }
@@ -47,6 +63,10 @@ for (const commit of commits) {
   const archive = execFileSync('git', ['archive', commit], { maxBuffer: 100 * 1024 * 1024 });
   if (secrets.some((key) => archive.includes(Buffer.from(key)))) {
     console.error(`Credential present in commit ${commit}`);
+    leaks++;
+  }
+  if (hasCredentialFormat(archive)) {
+    console.error(`Potential credential format in commit ${commit}; inspect privately.`);
     leaks++;
   }
 }

@@ -6,13 +6,13 @@ Exposure Guard is one Next.js 16 / React 19 codebase. Production uses a Vercel f
 
 `src/lib/cmc/client.ts` restricts authenticated calls to the official CMC host and implemented map/quotes paths. It handles timeouts, validated status and bounded retries. `schemas.ts` validates response envelopes and nullable fields. `normalizers.ts` resolves distinct token, asset and issuer identities, preserves null prices, excludes incomplete labels and applies reviewed payoff support.
 
-`service.ts` combines ranked discovery, ETFs and selected symbols including Circle. Up to 250 reference IDs share one bulk USD quote request. Maps cache for 24 hours; quotes for five minutes. RequestCache deduplicates in-flight work. A still-valid successful entry can survive a failed refresh with its original timestamp. Expired catalogs fail closed. Quotas and cache are per process.
+`service.ts` combines ranked discovery, ETFs and selected symbols including Circle. Up to 250 reference IDs share one bulk USD quote request. Maps cache for 24 hours; quotes for 60 seconds. RequestCache deduplicates in-flight work. A still-valid successful entry can survive a failed refresh with its original timestamp and a visible delay warning. Expired catalogs fail closed. The 64-operation/hour quota and cache are per process.
 
 `/api/quotes` exposes a fixed validated catalog, not an unrestricted proxy. `/api/assets` filters the cached map. `/api/health` reports process/configuration state without claiming provider connectivity. A limited, whitelisted provenance excerpt powers the in-product Data & API viewer.
 
 ## Browser and financial state
 
-MarketProvider shares the catalog across routes, refreshes every five minutes and checks freshness every minute. No fake response replaces a failure. Browser storage contains user holdings and metadata, not credentials or a synthesized market catalog.
+MarketProvider shares the catalog across routes, schedules another check one minute after each completed request, pauses automatic requests in hidden tabs, and rechecks when a tab returns. This avoids polling just before the server cache expires. The UI reports original CMC response age; it does not call reused data a live stream. Sixteen bounded snapshots retain active scenarios across minute updates for the fifteen-minute validity window. No fake response replaces a failure. Browser storage contains user holdings and metadata, not credentials or a synthesized market catalog.
 
 `use-portfolio.ts` hydrates existing version-1 storage, preserves intentionally empty/malformed data and initializes only a first visit. `starter.ts` derives initial quantities once from real individual quotes. `use-investment-workspace.ts` owns edits, Undo, local simulation and submission invalidation.
 

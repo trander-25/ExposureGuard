@@ -29,11 +29,75 @@ The official organizer page assigns working product 30 points, usefulness 25, in
 
 ## Draft project description
 
+### Project name
+
+Exposure Guard
+
+### One-line description
+
+See the assets and issuers behind RWA tokens and compare a new investment before changing your portfolio.
+
+### Short description
+
+Exposure Guard uses real CoinMarketCap RWA identities and individual token quotes to reveal shared underlying and issuer exposure. Enter holdings, compare hypothetical new capital, and inspect the calculations and original data timestamps. No wallet connection or trades are required.
+
+### Detailed description
+
 Exposure Guard helps RWA investors see the assets and issuers behind their token portfolio before committing new capital. Different tokens can track the same underlying asset, so a larger token count does not necessarily mean broader exposure.
 
 The app uses actual CoinMarketCap RWA identities, issuer relationships and individual token quotes to value saved quantities and calculate underlying, issuer and asset-class concentration. A local simulator compares a proposed investment without changing the holdings. Its deterministic insight explains when overlap increases even as the largest concentration decreases. Additional DeepSeek interpretation is grounded in the same verified calculations and never blocks the core product.
 
 The initial hypothetical example holds 70% gold, 20% NVIDIA and 10% another equity across four real token identities. Adding $5,000 to another NVIDIA token takes NVIDIA to 46.67% while reducing the largest allocation from 70% to 46.67%. The UI keeps inputs and results together, retains unknown data, and exposes actual CMC evidence and methodology.
+
+### Problem statement
+
+Different token names can conceal the same reference asset. An investor holding two gold tokens still has gold concentration; adding a NVIDIA token from another issuer still adds NVIDIA exposure. Token counts alone do not answer which assets or issuers new capital increases.
+
+### Solution and target audience
+
+For people comparing tokenized equities, commodities and fund references, Exposure Guard separates underlying, issuer and asset-class allocations. Saved quantities revalue against genuine individual token quotes. A local investment preview changes the proposed allocation without modifying saved holdings. This supports checking gold overlap, comparing NVIDIA wrappers and distinguishing issuer diversification from underlying diversification. It is an informational concentration tool, not a suitability assessment.
+
+### Key features
+
+- Quantity-based holdings with add, edit, remove, Undo, Reset and browser persistence.
+- Underlying, issuer and asset-class exposure views, HHI and before/after comparisons.
+- Real-token Explorer with filters, search and direct simulator handoff.
+- Automatic grounded DeepSeek interpretation; deterministic calculations remain usable if AI fails.
+- Original CMC timestamps, visible update delays, API evidence, methodology and unknown coverage.
+- Responsive chooser, bounded holdings scrolling and an automatic startup waiting state.
+
+### Technology stack
+
+Next.js 16, React 19, TypeScript, Tailwind CSS 4, Radix/shadcn, Recharts, Zod, Node.js 24, Vitest and Playwright. Vercel hosts the frontend; Render runs the Node backend. Holdings stay in browser storage. No database, wallet integration or trade execution is claimed.
+
+### CMC integration and benefits
+
+The backend authenticates to CMC with a server-only key, discovers canonical RWA references through map, and batches individual token quotes in USD. Schema validation and normalization retain missing fields explicitly. The browser values quantities and calculates exposures; the AI endpoint reconstructs the same calculation from a retained verified snapshot before validating model output.
+
+CMC identities join different wrappers to the same reference asset, while issuer metadata supports a separate issuer view. Individual quotes avoid treating aggregate reference prices as tradable token prices. Without verified CMC data, discovery, current valuation and source-grounded AI become unavailable; no sample-price feed replaces them. Maps are retained for 24 hours; active pages check quotes each minute and show the age of the actual CMC response. The public Data & API page and [fresh authenticated call record](../evidence/submission-api.json) make this integration inspectable.
+
+### API feedback
+
+CMC's map and quotes endpoints enabled identity-aware exposure grouping and current token valuation with one bounded quote batch. Actual integration challenges included ranked-map discovery omitting Circle, quote fields without separate token-level timestamps, sparse issuer/platform metadata, and the need to distinguish wrapper prices from reference-asset prices. The implementation retains these gaps rather than inferring missing facts. Suggested improvements include explicit token-unit metadata, token-level timestamps, documented sparse-field semantics and consistent endpoint counts. [Observed evidence and detailed feedback](API_FEEDBACK.md).
+
+### New contributions for the hackathon
+
+The available repository history begins with `8fbc8c9` on 9 December 2026 and already includes the CMC client and exposure engine. Subsequent commits add grounded AI (`d14bc0e`), real-only production behavior (`b160313`), broader real-token coverage (`c6ace7b`), the quantity-based workspace and split deployment (`60f24ce`), and the current freshness/readiness improvements. No earlier non-CMC baseline or work outside this history is asserted. [Contribution details](../README.md#contributions-recorded-for-the-hackathon).
+
+### Recommended track
+
+**Real World Assets.** Canonical RWA references, issuer relationships and token quotes directly drive the main workflow. The owner still needs to select this track in the actual submission form.
+
+### Demo video outline
+
+1. Show the hypothetical $10,000 portfolio and explain why two gold tokens still mean 70% gold.
+2. Reset, explicitly select NVDAB and add $5,000: Gold/NVIDIA tie at 46.7%; bStocks becomes 40%.
+3. Show automatic AI interpretation and its actual source evidence.
+4. Change to gold, then zero; show that saved holdings remain unchanged.
+5. Edit a quantity, Undo and use Explorer to choose a real token.
+6. Open Data & API and Methodology to show timestamps, exact endpoints and limits.
+
+Use [the English narration script](DEMO_SCRIPT.md). Video URL: **OWNER ACTION — upload and verify a public URL**. DoraHacks project URL: **OWNER ACTION — create the entry and copy its actual URL**. X post URL: **OWNER ACTION — publish the required post, then paste its actual URL into the form**. These are missing deliverables, not working links.
 
 ## Exact product endpoints
 

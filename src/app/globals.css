@@ -970,6 +970,29 @@ input[type='checkbox'] {
   color: #1e40af;
   border-color: #bfdbfe;
 }
+.market-notice-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.market-notice-content > div {
+  min-width: 0;
+}
+.market-loading-icon {
+  flex: 0 0 auto;
+  animation: market-loading 1.2s linear infinite;
+}
+@keyframes market-loading {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .market-loading-icon {
+    animation: none;
+  }
+}
 .market-notice button {
   white-space: nowrap;
   font-size: 12px;

@@ -2,6 +2,8 @@
 
 Verified on 9 December 2026. This report distinguishes executed checks from scope limits. Detailed real-provider and public-deployment evidence is linked below.
 
+This report records the earlier deployed baseline and its 147-test verification. The subsequent freshness, startup recovery, portable CI integrity and submission review is documented in [Hackathon readiness review](HACKATHON-REVIEW.md), including the newer test totals and remaining submission requirements.
+
 ## Running application
 
 - Frontend: [Vercel production](https://exposure-guard-tranders-projects.vercel.app).

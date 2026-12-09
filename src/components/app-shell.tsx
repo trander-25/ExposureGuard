@@ -1,15 +1,17 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ShieldCheck, ArrowUpRight } from 'lucide-react';
+import { ShieldCheck, ArrowUpRight, LoaderCircle } from 'lucide-react';
 import { useMarketCatalog } from './market-provider';
 import { dateTime } from '@/lib/formatting';
+import { marketFreshness } from '@/lib/cmc/freshness';
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const m = useMarketCatalog();
-  const cached =
-    m.catalog.state === 'cached' || !!m.error || !!m.catalog.message?.includes('refresh failed');
+  const freshness = marketFreshness(m.catalog, m.clock);
+  const delayed = freshness.delayed || !!m.error || !!m.catalog.message?.includes('refresh failed');
+  const initialLoading = m.loading && !m.catalog.retrievedAt;
   return (
     <>
       <header className="product-header">
@@ -33,30 +35,30 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             className="cmc-status"
             href="/data"
             title={
-              m.catalog.retrievedAt
-                ? `Last successful CMC retrieval: ${dateTime(m.catalog.retrievedAt)}`
+              m.catalog.responseTimestamp
+                ? `CMC response: ${dateTime(m.catalog.responseTimestamp)}. ${delayed ? 'Update delayed.' : 'Checks for updates every minute while open.'}`
                 : 'Check CMC connection and data sources'
             }
           >
             <i
               data-state={
-                m.loading
+                initialLoading
                   ? 'loading'
                   : !m.marketReady
                     ? 'unavailable'
-                    : cached
+                    : delayed
                       ? 'cached'
                       : 'recent'
               }
             />
             <span>
-              {m.loading
+              {initialLoading
                 ? 'Checking CMC'
                 : !m.marketReady
                   ? 'CMC unavailable'
-                  : cached
-                    ? 'CMC · Cached'
-                    : 'CMC · Updated'}
+                  : delayed
+                    ? 'CMC · Update delayed'
+                    : `CMC · ${freshness.label}`}
             </span>
             <ArrowUpRight size={14} aria-hidden="true" />
           </Link>
@@ -78,24 +80,43 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 }
 export function MarketNotice() {
   const m = useMarketCatalog();
-  if (m.marketReady && !m.error && !m.catalog.message?.includes('refresh failed')) return null;
+  const freshness = marketFreshness(m.catalog, m.clock);
+  const starting = m.loading && !m.catalog.retrievedAt;
+  if (
+    m.marketReady &&
+    !freshness.delayed &&
+    !m.error &&
+    !m.catalog.message?.includes('refresh failed')
+  )
+    return null;
   return (
-    <div className={`market-notice ${m.loading ? 'is-loading' : ''}`} role="status">
-      <div>
-        <strong>
-          {m.loading
-            ? 'Loading verified CMC data…'
-            : m.marketReady
-              ? 'Using a recent CMC snapshot'
-              : 'Current market data is unavailable'}
-        </strong>
-        <p>
-          {m.loading
-            ? 'Your saved holdings stay on this device.'
-            : m.marketReady
-              ? 'Calculations use the last successful response and its original timestamp.'
-              : 'We could not verify current token quotes. Saved holdings are preserved; no sample prices are substituted.'}
-        </p>
+    <div
+      className={`market-notice ${m.loading ? 'is-loading' : ''}`}
+      role="status"
+      aria-live="polite"
+    >
+      <div className="market-notice-content">
+        {m.loading && <LoaderCircle className="market-loading-icon" size={20} aria-hidden="true" />}
+        <div>
+          <strong>
+            {starting
+              ? 'Preparing your workspace'
+              : m.loading
+                ? 'Loading verified CMC data…'
+                : m.marketReady
+                  ? 'Market data update is delayed'
+                  : 'Current market data is unavailable'}
+          </strong>
+          <p>
+            {starting
+              ? 'The market service may take a minute to start. Your portfolio will appear automatically.'
+              : m.loading
+                ? 'Checking for updated quotes. Your saved holdings stay on this device.'
+                : m.marketReady
+                  ? `Last CMC response: ${dateTime(m.catalog.responseTimestamp)}. Calculations retain that timestamp while we retry.`
+                  : 'We could not verify current token quotes. Saved holdings are preserved; no sample prices are substituted.'}
+          </p>
+        </div>
       </div>
       {!m.loading && (
         <button className="plain-button" onClick={m.refresh}>

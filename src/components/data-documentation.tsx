@@ -6,6 +6,7 @@ import { AppShell, MarketNotice } from './app-shell';
 import { useMarketCatalog } from './market-provider';
 import { Button } from './ui/button';
 import { dateTime } from '@/lib/formatting';
+import { marketFreshness } from '@/lib/cmc/freshness';
 const sampleCode = `const params = new URLSearchParams({ rwa_id: verifiedIds.join(','), convert: 'USD', skip_invalid: 'true' });
 const response = await fetch('https://pro-api.coinmarketcap.com/v5/real-world-assets/quotes/latest?' + params, {
   headers: { 'X-CMC_PRO_API_KEY': process.env.CMC_API_KEY },
@@ -15,6 +16,8 @@ const response = await fetch('https://pro-api.coinmarketcap.com/v5/real-world-as
 export function DataDocumentation() {
   const m = useMarketCatalog();
   const p = m.catalog.provenance;
+  const freshness = marketFreshness(m.catalog, m.clock);
+  const delayed = freshness.delayed || !!m.error || !!m.catalog.message?.includes('refresh failed');
   return (
     <AppShell>
       <main id="main-content" className="documentation-shell">
@@ -51,8 +54,14 @@ export function DataDocumentation() {
               </p>
               <dl className="data-metrics">
                 <div>
-                  <dt>Data state</dt>
-                  <dd>{m.marketReady ? m.catalog.state : 'Unavailable / expired'}</dd>
+                  <dt>Data status</dt>
+                  <dd>
+                    {m.marketReady
+                      ? delayed
+                        ? 'Update delayed'
+                        : `Available · ${freshness.label}`
+                      : 'Unavailable / expired'}
+                  </dd>
                 </div>
                 <div>
                   <dt>Last successful retrieval</dt>
@@ -71,8 +80,10 @@ export function DataDocumentation() {
                 </div>
               </dl>
               <p>
-                Quotes are cached for five minutes and maps for up to 24 hours. A valid response can
-                be reused after a failed refresh, with its original timestamp. Catalogs expire after
+                Market quotes are checked every minute while the app is open. CMC publishes this
+                endpoint on a 60-second cadence; prices can remain unchanged between responses.
+                Reference mappings refresh daily. A failed update retains the last successful
+                response with its original timestamp and a delay warning. Catalogs expire after
                 fifteen minutes. Quantity valuation also requires an individual token quote no older
                 than fifteen minutes.
               </p>
@@ -189,12 +200,10 @@ export function DataDocumentation() {
                       <dd>{p.errorCode}</dd>
                     </div>
                     <div>
-                      <dt>Evidence state</dt>
+                      <dt>Response source</dt>
                       <dd>
-                        {m.catalog.state === 'live'
-                          ? 'Retrieved by the current server request'
-                          : 'Previously retrieved response in server cache'}
-                        {!m.marketReady ? ' · Expired' : ''}
+                        Authenticated CMC response
+                        {!m.marketReady ? ' · Expired' : delayed ? ' · Update delayed' : ''}
                       </dd>
                     </div>
                     <div>

@@ -167,8 +167,12 @@ export function Holdings({
           </table>
         ) : (
           <div className="empty-holdings">
-            <h3>No holdings yet</h3>
-            <p>Add an asset or simulate your first investment.</p>
+            <h3>{w.loading && !w.marketReady ? 'Loading your holdings…' : 'No holdings yet'}</h3>
+            <p>
+              {w.loading && !w.marketReady
+                ? 'Waiting for verified market data.'
+                : 'Add an asset or simulate your first investment.'}
+            </p>
           </div>
         )}
       </div>

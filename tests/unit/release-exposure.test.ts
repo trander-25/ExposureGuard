@@ -103,6 +103,16 @@ describe('Release financial acceptance cases', () => {
     expect(
       explainInvestment(r, { mode: 'add', cryptoId: 40215, amountUsd: 5000 }, catalog).description,
     ).toContain('decreases');
+    expect(
+      explainInvestment(r, { mode: 'add', cryptoId: 40215, amountUsd: 5000 }, catalog).description,
+    ).toContain('Gold and NVIDIA tie at 46.7%');
+  });
+  it('does not call merely rounded-equal allocations a tie', () => {
+    const r = simulate(40215, 5000.01);
+    expect(
+      explainInvestment(r, { mode: 'add', cryptoId: 40215, amountUsd: 5000.01 }, catalog)
+        .description,
+    ).not.toContain('tie at');
   });
   it('C: adding gold raises gold concentration to 80%, a ten percentage-point increase', () => {
     const r = simulate(5176, 5000);

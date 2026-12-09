@@ -40,13 +40,27 @@ export function explainInvestment(result: SimulationResult, trade: Trade, catalo
     largestBefore?.weightPercent || 0,
     largestAfter?.weightPercent || 0,
   );
+  const tied =
+    largestAfter && largestAfter.valueUsd > 0
+      ? result.after.underlyingAllocation
+          .filter(
+            (row) =>
+              !row.unresolved && Math.abs(row.weightPercent - largestAfter.weightPercent) < 1e-8,
+          )
+          .map((row) => assetName(row.symbol, row.name))
+          .sort((a, b) => a.localeCompare(b, 'en'))
+      : [];
+  const tie =
+    tied.length > 1
+      ? `${tied.length === 2 ? tied.join(' and ') : `${tied.length} assets`} tie at ${percent(largestAfter!.weightPercent, 1)}. `
+      : '';
   return {
     title: overlap
       ? sameToken
         ? `More ${name}, same underlying asset.`
         : `Another token, shared ${name} exposure.`
       : `A new ${name} allocation.`,
-    description: `${describeChange(`${name} exposure`, target.beforePercent, target.afterPercent)} ${concentration} ${result.introducesIssuer ? 'This also introduces a new token issuer.' : 'The token issuer is already represented in your portfolio.'}`,
+    description: `${describeChange(`${name} exposure`, target.beforePercent, target.afterPercent)} ${concentration} ${tie}${result.introducesIssuer ? 'This also introduces a new token issuer.' : 'The token issuer is already represented in your portfolio.'}`,
     overlap,
   };
 }

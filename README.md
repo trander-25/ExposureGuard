@@ -22,11 +22,17 @@ Exposure Guard answers three separate questions:
 
 These are separate views of the same capital. Their values must not be added together. Concentration is a measurement, not a safety rating or recommendation.
 
+### Target users and supported use cases
+
+The workspace is for people comparing tokenized stocks, gold and fund references before adding capital. It supports checking whether another gold token adds more gold exposure, comparing NVIDIA wrappers from different issuers, inspecting issuer concentration separately from asset concentration, and editing quantities before trying another hypothetical investment.
+
+CMC supplies the reference identities, issuer relationships and individual token quotes that make those comparisons possible. Without verified CMC access, new token discovery, current quantity valuation and source-grounded AI become unavailable; the app preserves holdings and shows that state. It does not replace the market feed with example prices.
+
 ## Try the product in two minutes
 
 1. Open **Portfolio**. On a first visit, available real quotes initialize a hypothetical $10,000 portfolio: $4,000 PAX Gold, $3,000 Tether Gold, $2,000 NVIDIA xStock and $1,000 Circle bStocks. Quantities are derived once and saved in your browser.
 2. Switch **Underlying asset**, **Issuer** and **Asset class** to inspect different concentrations. The two gold tokens share a gold reference.
-3. Compare the preselected **$5,000 NVIDIA bStocks** investment. The four impact rows update locally as inputs change.
+3. Select **NVIDIA Tokenized bStocks (NVDAB)** and enter **$5,000**. The four impact rows update locally as inputs change. Returning sessions may open with a different NVIDIA wrapper, so choose NVDAB explicitly for this walkthrough.
 4. Select **Simulate investment** for automatic additional DeepSeek interpretation. The calculated comparison and deterministic insight remain available if AI fails.
 5. Select **XAUt** with $5,000 to see gold concentration increase. Enter zero to see an unchanged portfolio.
 6. Use **Add asset**, edit, remove or Undo to manage saved quantities. **Explore** searches real tokens and passes the selected identity directly into the simulator.
@@ -51,6 +57,8 @@ At the initial allocation:
 With the pinned Circle bStocks holding and NVIDIA bStocks candidate, bStocks issuer allocation changes from 10% to 40%. Adding $5,000 to gold instead raises gold to 80%. A zero investment changes nothing.
 
 These are reproducible hypothetical allocation calculations, not market forecasts. Actual saved quantities revalue when token prices change. Small nonzero weights and deltas use threshold labels rather than misleading zero values.
+
+Gold and NVIDIA tie at 46.7% in this initial example. After a quote refresh, saved quantities can produce slightly different values; reset before recording the example and explicitly select NVDAB.
 
 ## What is implemented
 
@@ -77,7 +85,7 @@ Discovery combines ranked assets, ETFs and bounded symbol resolution, including 
 
 The implementation keeps `crypto_id`, `rwa_id` and `issuer_id` distinct. Duplicate symbols do not establish identity. Tokens with incomplete labels are excluded, missing prices stay null and unreviewed payoffs remain unresolved. Stock-like support is explicitly reviewed; a shared reference does not establish identical legal rights or payoff.
 
-Maps cache for 24 hours; quotes for five minutes. Requests are deduplicated and use bounded retries, timeouts, cooldowns and a process-local hourly budget. Searching, editing and calculating previews do not request a new CMC quote for each interaction. A failed refresh can retain a still-valid genuine snapshot with its original timestamp; expired data is not called live.
+Maps cache for 24 hours; quotes are shared for 60 seconds, matching CMC's published RWA quote cadence. Open, visible tabs check every minute and recheck on return. Requests are deduplicated and use bounded retries, timeouts, cooldowns and a 64-operation/hour process budget. Searching, editing and previews do not request a new CMC quote for each interaction. The UI shows the actual response age rather than a cache implementation label. Failed refreshes retain a still-valid genuine snapshot with its original timestamp and a delay warning; expired data is not called live. Minute refreshes can use up to about 60 quote credits per active hour; account quotas still apply.
 
 ### Actual request and response evidence
 
@@ -98,6 +106,18 @@ Underlying, issuer and class HHI are separate concentration measures. Unknown gr
 DeepSeek receives a bounded hypothetical scenario, server-calculated metrics and owned evidence references. The server revalidates the genuine market snapshot and recalculates the result. Unknown snapshots are rejected before a model request. Generated output must pass structural, citation and numerical checks; invalid or unavailable output is never replaced with a canned AI report.
 
 [Full methodology](docs/METHODOLOGY.md) · [Architecture](docs/ARCHITECTURE.md).
+
+## Contributions recorded for the hackathon
+
+The available Git history starts on 9 December 2026. Its first commit, `8fbc8c9`, already contains the CMC client and exposure engine; there is no earlier non-CMC baseline in this repository.
+
+- `d14bc0e`: grounded DeepSeek analysis and verified AI workflow.
+- `b160313`: real-only CMC behavior and actual production-flow verification.
+- `c6ace7b`: broader real-token coverage and simpler analysis controls.
+- `60f24ce`: quantity-based portfolio workspace, Explorer, reference-mode comparisons and split deployment.
+- This release: minute refreshes, source-age status, exact tie explanations and a portable evidence-integrity check.
+
+These are repository-backed contribution records, not a claim about work outside the available history. Third-party component/font licenses are retained in `licenses/`.
 
 ## Architecture
 
@@ -126,6 +146,21 @@ One codebase supports both the split deployment and local full-stack use. Vercel
 | `/api/analyst` | Grounded automatic AI interpretation |
 | `/api/health` | Process/configuration health; not an upstream-connectivity test |
 
+### Project structure
+
+```text
+src/app/                 Product pages and API route handlers
+src/components/          Workspace, Explorer, documentation and UI controls
+src/hooks/               Browser holdings, valuation and simulation state
+src/lib/cmc/             Authenticated transport, normalization, cache and snapshots
+src/lib/exposure/        Valuation, grouping, simulation and deterministic insight
+src/lib/ai/              Server evidence bundles, model requests and validation
+tests/                   Fixed math fixtures, integration tests and real-browser checks
+scripts/                 Reproduction, evidence capture, security and deployment tools
+evidence/                Sanitized historical responses and executed verification
+docs/                    Architecture, methodology, demo and submission material
+```
+
 ## Run locally
 
 Use **Node.js 24** and npm.
@@ -140,12 +175,15 @@ npm run dev
 
 Open [localhost:3000](http://localhost:3000). Preserve an existing environment file.
 
+On the public free backend, the first request after inactivity can take a minute to start. The app shows “Preparing your workspace,” waits for genuine quotes and retries initial transient connection/502/503/504 failures automatically, up to three attempts. A lasting failure exposes a manual retry action; it never substitutes sample prices.
+
 ```dotenv
 CMC_API_KEY=
 CMC_BASE_URL=https://pro-api.coinmarketcap.com
 DEEPSEEK_API_KEY=
 DEEPSEEK_BASE_URL=https://api.deepseek.com
 DEEPSEEK_MODEL=deepseek-flash
+CMC_QUOTES_TTL_SECONDS=60
 APP_ORIGINS=
 BACKEND_API_ORIGIN=
 ```
@@ -173,9 +211,13 @@ $env:SECURITY_SCAN_URL='http://localhost:3001'
 npm run security:scan
 ```
 
-The current suite includes 147 unit/integration tests, the A–E financial acceptance cases, snapshot validation, CORS and split-deployment configuration. All 22 browser tests and a real DeepSeek report test passed on the public deployment. Checks cover initialization, ordinary/gold/zero scenarios, edits, quantities, empty/malformed storage, Explorer, export, selected axe accessibility checks, mobile/short-height chooser and all Methodology anchors.
+The suite includes 151 unit/integration tests, the A–E financial acceptance cases, snapshot validation, CORS and split-deployment configuration. Browser checks cover initialization, ordinary/gold/zero scenarios, edits, quantities, empty/malformed storage, Explorer, export, selected axe accessibility checks, mobile/short-height chooser, source freshness and all Methodology anchors. See the dated audit for the exact executed results rather than assuming a passing CI run.
+
+Browser tests use an installed Google Chrome browser (`channel: 'chrome'`). Unit tests and a production build can run without provider credentials; live browser and API checks require a configured key. To capture a fresh, sanitized two-endpoint response record using about one quote credit, run `node scripts/capture-cmc-evidence.mjs`. Output: [submission API evidence](evidence/submission-api.json). [Judge reproduction instructions](docs/API_INTEGRATION.md#judge-verification).
 
 The real-provider release verifier uses actual CMC/DeepSeek responses, six viewport sizes, 80 genuine token identities with hypothetical quantities and genuinely unconfigured provider servers. Math fixtures are isolated reproducible tests; they are never runtime market data. [Executed results and review scope](docs/RELEASE-REPORT.md).
+
+[Submission-readiness audit and estimated judging rubric](docs/HACKATHON-REVIEW.md) distinguish working features from remaining entry requirements.
 
 ## Deployment and demo
 
@@ -208,3 +250,7 @@ The organizer requires a public repository, working demo or recording, exact end
 - No first-time-user study or complete accessibility certification is claimed.
 
 Market data and CMC trademarks remain subject to [CMC API terms](https://coinmarketcap.com/legal/pro-api-terms-commercial/). Evidence is limited integration documentation, not a standalone redistribution service. Earlier design/verification records are marked historical; use the current release report.
+
+## Future improvements
+
+These are planned directions, not shipped features: validate the workflow with target users, share quotas/cache across replicas before scaling, expand reviewed token-unit/payoff metadata, and add fund constituents only when complete and properly sourced coverage is available. Physical-device accessibility and an additional browser matrix would strengthen the release evidence.

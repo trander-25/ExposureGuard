@@ -1,0 +1,149 @@
+{
+  "capturedAt": "2026-12-09T16:11:17.619Z",
+  "scope": "Actual authenticated CMC calls; selected relevant fields only. No headers, keys or account information. Historical evidence is not runtime fallback.",
+  "sourceFiles": [
+    "src/lib/cmc/client.ts",
+    "src/lib/cmc/service.ts",
+    "src/lib/cmc/normalizers.ts"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "endpoint": "/v5/real-world-assets/map",
+      "params": {
+        "symbol": "GOLD,NVDA,CRCL",
+        "limit": "10"
+      },
+      "httpStatus": 200,
+      "retrievedAt": "2026-12-09T16:11:16.852Z",
+      "durationMs": 1007,
+      "status": {
+        "timestamp": "2026-12-09T16:11:17.191Z",
+        "error_code": "0",
+        "elapsed": 1,
+        "credit_count": 0
+      },
+      "data": {
+        "rwa_assets": [
+          {
+            "rwa_id": 1,
+            "name": "Gold",
+            "symbol": "GOLD",
+            "asset_type": "commodity"
+          },
+          {
+            "rwa_id": 2,
+            "name": "Nvidia Corp",
+            "symbol": "NVDA",
+            "asset_type": "stock"
+          },
+          {
+            "rwa_id": 115,
+            "name": "Circle Internet Group Inc",
+            "symbol": "CRCL",
+            "asset_type": "stock"
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "endpoint": "/v5/real-world-assets/quotes/latest",
+      "params": {
+        "rwa_id": "1,2,115",
+        "convert": "USD",
+        "skip_invalid": "true"
+      },
+      "httpStatus": 200,
+      "retrievedAt": "2026-12-09T16:11:17.619Z",
+      "durationMs": 766,
+      "status": {
+        "timestamp": "2026-12-09T16:11:17.967Z",
+        "error_code": "0",
+        "elapsed": 17,
+        "credit_count": 1
+      },
+      "data": {
+        "rwa_assets": [
+          {
+            "rwa_id": 1,
+            "name": "Gold",
+            "symbol": "GOLD",
+            "asset_type": "commodity",
+            "last_updated": "2026-12-09T16:11:11.293Z",
+            "tokens": [
+              {
+                "crypto_id": 4705,
+                "name": "PAX Gold",
+                "symbol": "PAXG",
+                "issuer_id": "68904c24abae9b5b9fb35815",
+                "issuer_name": "Paxos",
+                "price": 3763.907750387769,
+                "market_cap": 1662305040.0797117,
+                "volume_24h": 96505854.6926049
+              },
+              {
+                "crypto_id": 5176,
+                "name": "Tether Gold",
+                "symbol": "XAUt",
+                "issuer_id": "68904e9cabae9b5b9fb358ac",
+                "issuer_name": "Tether Holdings",
+                "price": 3770.7876358257167,
+                "market_cap": 2825917111.133702,
+                "volume_24h": 179005073.92569244
+              }
+            ]
+          },
+          {
+            "rwa_id": 2,
+            "name": "Nvidia Corp",
+            "symbol": "NVDA",
+            "asset_type": "stock",
+            "last_updated": "2026-12-09T16:11:11.297Z",
+            "tokens": [
+              {
+                "crypto_id": 36992,
+                "name": "NVIDIA tokenized stock (xStock)",
+                "symbol": "NVDAX",
+                "issuer_id": "6878977dcbbf471de3366e85",
+                "issuer_name": "Backed Assets",
+                "price": 133.6209245131574,
+                "market_cap": 127610137.66186854,
+                "volume_24h": 53603749.769204564
+              },
+              {
+                "crypto_id": 40215,
+                "name": "NVIDIA Tokenized bStocks",
+                "symbol": "NVDAB",
+                "issuer_id": "6a2aed5097c45356b1a5f710",
+                "issuer_name": "bStocks",
+                "price": 133.51133549091347,
+                "market_cap": 208674306.89805272,
+                "volume_24h": 128537326.70062691
+              }
+            ]
+          },
+          {
+            "rwa_id": 115,
+            "name": "Circle Internet Group Inc",
+            "symbol": "CRCL",
+            "asset_type": "stock",
+            "last_updated": "2026-12-09T16:11:11.295Z",
+            "tokens": [
+              {
+                "crypto_id": 40213,
+                "name": "Circle Internet Group Tokenized bStocks",
+                "symbol": "CRCLB",
+                "issuer_id": "6a2aed5097c45356b1a5f710",
+                "issuer_name": "bStocks",
+                "price": 50.2163850191977,
+                "market_cap": 125480997.23764089,
+                "volume_24h": 20819727.938495826
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

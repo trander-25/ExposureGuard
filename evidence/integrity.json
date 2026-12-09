@@ -1,9 +1,9 @@
 {
   "algorithm": "sha256",
-  "scope": "Sanitized evidence file UTF-8 bytes, NOT original HTTP response bytes",
+  "scope": "Sanitized evidence UTF-8 bytes with canonical LF line endings, NOT original HTTP response bytes",
   "files": {
-    "evidence/cmc-map.json": "8cd2126eeaaa84745dfaf9258c08365b571dcd7653928003228cafd12f0fd4fb",
-    "evidence/cmc-quotes.json": "0c841a87f6de824f229ca2c980319599aac6ca08e844f3d8c627a79df81e0ade",
-    "evidence/cmc-tesla.json": "e5e26668845c6edf876de16ce9b9e1d7e29d8570d1b35d3b94c8a8d81615be2e"
+    "evidence/cmc-map.json": "6fef5a978badc7c202eaf17c8483e329d73af51476b2a41b79cf7164ae328958",
+    "evidence/cmc-quotes.json": "5136e8105305b7257ff43de2880c0e9cb32dd66595797496ca6eb8146a79697a",
+    "evidence/cmc-tesla.json": "e2d03fe1df35de23594b25a323287fdec00c520d5b96971ec8b80899b66f40ef"
   }
 }
