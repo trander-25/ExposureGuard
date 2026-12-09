@@ -6,7 +6,18 @@ Exposure Guard is a portfolio exposure workspace powered by real CoinMarketCap R
 
 Built for **Build with CMC: API Hackathon (Plushie), Round 2 — Real World Assets track**. [Official event](https://coinmarketcap.com/api/resources/api-hackathon-2026-11/) · [Submission checklist](docs/HACKATHON-SUBMISSION.md).
 
-[Live application](https://exposure-guard-tranders-projects.vercel.app) · [Render API health](https://exposure-guard-api.onrender.com/api/health) · [Public source](https://github.com/trander-25/ExposureGuard) · [Verified release report](docs/RELEASE-REPORT.md)
+## Project Links
+
+- [Live Application](https://exposure-guard-flame.vercel.app/)
+- [Demo Video](https://www.youtube.com/watch?v=IfY7aHAR28g)
+- [DoraHacks Submission](https://dorahacks.io/build/53880)
+- [X/Twitter Post](https://x.com/Ramboo2525/status/2130715360404050226)
+
+**Hackathon:** Build with CMC: API Hackathon
+
+**Track:** Real World Assets (RWA)
+
+[Render API health](https://exposure-guard-api.onrender.com/api/health) · [Public source](https://github.com/trander-25/ExposureGuard) · [Verified release report](docs/RELEASE-REPORT.md)
 
 ![Public Exposure Guard workspace using actual CMC data](docs/screenshots/deployment/portfolio-1440.png)
 
@@ -227,7 +238,7 @@ Both services are connected to the public GitHub repository's main branch. [Publ
 
 [Current screenshots](docs/screenshots/release/) · [English walkthrough](docs/DEMO_SCRIPT.md) · [UI review](docs/RELEASE-UI-REVIEW.md).
 
-A 62.44-second silent recording of the actual CMC/DeepSeek workflow is available locally at `docs/demo-recording/exposure-guard-release.mp4`; recordings are Git-ignored. [Recording evidence](evidence/release-demo-recording.json). No uploaded video URL is claimed until verified.
+Watch the [demo video](https://www.youtube.com/watch?v=IfY7aHAR28g) for the product walkthrough. Earlier local recordings remain Git-ignored; [recording evidence](evidence/release-demo-recording.json) documents the historical baseline.
 
 ## Hackathon fit
 
@@ -235,7 +246,7 @@ The Real World Assets track is the closest fit: canonical RWA identities, issuer
 
 The organizer requires a public repository, working demo or recording, exact endpoints, visible real-call code/response, API feedback, one selected track and an X post linking the DoraHacks entry and demo video with `#BuildwithCMC`. The submission deadline is **9 December 2026, 23:59 UTC**. [Official requirements](https://coinmarketcap.com/api/resources/api-hackathon-2026-11/).
 
-[Submission checklist and draft description/X post](docs/HACKATHON-SUBMISSION.md). Video upload, social posting and DoraHacks submission remain separate owner actions. No entry, award or acceptance is claimed.
+[Submission checklist and draft description/X post](docs/HACKATHON-SUBMISSION.md). The demo video, DoraHacks entry and X post URLs are listed under [Project Links](#project-links). The dated checklist records the earlier preparation and verification scope; submission acceptance and awards are not claimed.
 
 ## Limits
 
